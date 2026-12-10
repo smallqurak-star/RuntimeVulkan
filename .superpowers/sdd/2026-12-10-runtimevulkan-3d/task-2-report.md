@@ -24,3 +24,8 @@ The override was needed because the installed MSVC STL requires Clang 22 or newe
 ## Scope and repository state
 
 Only the requested utility header, implementation, focused test, and this report are included in the task commit. CMake and runtime core files were not changed by this task. An unrelated pre-existing deletion/modification in `runtime/include/runtime/math.hpp` and `tests/runtime_core_tests.cpp`, plus untracked `build-core/`, were preserved and excluded from the commit.
+
+
+## Variant review fix
+
+Fix commit: `7c0ccb69e6c40c3ad338c6b61f5f0b08f8e5d8cf`. Loader negotiation now rejects nonzero API variants with the explicit `kUnsupportedVulkanVersion` result (zero), and compares only decoded core version fields. Device compatibility requires variant 0 as well as API version >= 1.0. Added regression checks for `makeVersion(0, 0, 0, 1)` device incompatibility and nonzero-variant loader rejection. Re-ran the direct Clang build with warnings enabled and the focused executable; it passed with `vulkan api version: focused checks passed`.
