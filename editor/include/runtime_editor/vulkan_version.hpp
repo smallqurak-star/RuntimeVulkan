@@ -21,13 +21,17 @@ constexpr std::uint32_t versionPatch(VulkanVersion version) noexcept { return ve
 
 constexpr VulkanVersion kMinimumVulkanVersion = makeVersion(1, 0);
 constexpr VulkanVersion kMaximumVulkanVersion = makeVersion(1, 4);
+// Zero is not a supported Vulkan API version and signals unsupported variant.
+constexpr VulkanVersion kUnsupportedVulkanVersion = makeVersion(0, 0);
 
 // The caller supplies whether vkEnumerateInstanceVersion was available and,
 // when available, the loader's reported version. Missing enumeration means 1.0.
+// A nonzero variant returns kUnsupportedVulkanVersion (never compare variants
+// as if they were newer core API versions).
 VulkanVersion negotiateLoaderVersion(VulkanVersion reportedVersion,
                                      bool enumerationAvailable) noexcept;
 
-// Device API versions below the editor's Vulkan 1.0 baseline are unsupported.
+// Device API versions must use core variant 0 and meet the Vulkan 1.0 baseline.
 bool isDeviceCompatible(VulkanVersion deviceVersion) noexcept;
 
 } // namespace runtime_editor

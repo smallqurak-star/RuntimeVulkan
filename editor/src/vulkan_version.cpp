@@ -7,13 +7,19 @@ VulkanVersion negotiateLoaderVersion(VulkanVersion reportedVersion,
     if (!enumerationAvailable) {
         return kMinimumVulkanVersion;
     }
-    return reportedVersion < kMinimumVulkanVersion
+    if (versionVariant(reportedVersion) != 0) {
+        return kUnsupportedVulkanVersion;
+    }
+    const VulkanVersion coreVersion = makeVersion(
+        versionMajor(reportedVersion), versionMinor(reportedVersion), versionPatch(reportedVersion));
+    return coreVersion < kMinimumVulkanVersion
         ? kMinimumVulkanVersion
-        : (reportedVersion > kMaximumVulkanVersion ? kMaximumVulkanVersion : reportedVersion);
+        : (coreVersion > kMaximumVulkanVersion ? kMaximumVulkanVersion : coreVersion);
 }
 
 bool isDeviceCompatible(VulkanVersion deviceVersion) noexcept {
-    return deviceVersion >= kMinimumVulkanVersion;
+    return versionVariant(deviceVersion) == 0 &&
+           deviceVersion >= kMinimumVulkanVersion;
 }
 
 } // namespace runtime_editor

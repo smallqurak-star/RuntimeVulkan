@@ -17,6 +17,8 @@ int main() {
   CHECK(negotiateLoaderVersion(makeVersion(1, 0), false) == makeVersion(1, 0));
   CHECK(isDeviceCompatible(makeVersion(1, 0))); CHECK(isDeviceCompatible(makeVersion(1, 4)));
   CHECK(!isDeviceCompatible(makeVersion(0, 9))); CHECK(!isDeviceCompatible(makeVersion(0, 0)));
+  CHECK(!isDeviceCompatible(makeVersion(0, 0, 0, 1)));
+  CHECK(negotiateLoaderVersion(makeVersion(1, 0, 0, 1), true) == kUnsupportedVulkanVersion);
   std::cout << "vulkan api version: focused checks passed\n"; return EXIT_SUCCESS;
  } catch (const std::exception& error) { std::cerr << error.what() << '\n'; return EXIT_FAILURE; }
 }
