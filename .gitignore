@@ -1,5 +1,6 @@
 # Ignore generated Visual Studio, CMake, editor and diagnostic files
 build/
+build-core/
 cmake-build-*/
 .vs/
 .vscode/

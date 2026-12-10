@@ -14,6 +14,7 @@ add_library(runtime_core STATIC
     runtime/src/audio.cpp
     runtime/src/diagnostics.cpp
     runtime/src/input.cpp
+    runtime/src/math.cpp
     runtime/src/physics.cpp
     runtime/src/render.cpp
     runtime/src/scene.cpp

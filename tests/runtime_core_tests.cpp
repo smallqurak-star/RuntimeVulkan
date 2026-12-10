@@ -1,27 +1,168 @@
 #include "runtime/assets.hpp"
+#include "runtime/audio.hpp"
+#include "runtime/diagnostics.hpp"
 #include "runtime/input.hpp"
 #include "runtime/render.hpp"
 #include "runtime/scene.hpp"
-#include "runtime/scheduler.hpp"
-#include "runtime/diagnostics.hpp"
-#include <cstdlib>
+#include "runtime/systems.hpp"
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <vector>
+
 using namespace runtime;
-#define CHECK(expression) do { if(!(expression)) throw std::runtime_error(std::string("CHECK failed at ")+__FILE__+":"+std::to_string(__LINE__)+": "+ #expression); } while(false)
 namespace {
-struct Probe final:ISystem {std::vector<int>&order;int value;Probe(std::vector<int>&o,int v):order(o),value(v){}void update(World&,const FrameContext&)override{order.push_back(value);}};
-void testGenerationAndComponents(){World w;auto old=w.create("recycled");w.emplace<Transform>(old,Transform{{12,24},{30,40},0});CHECK(w.isAlive(old));CHECK(w.tryGet<Transform>(old)->position.x==12);CHECK(w.destroy(old));CHECK(!w.isAlive(old));CHECK(!w.tryGet<Transform>(old));auto replacement=w.create("replacement");CHECK(replacement.index==old.index);CHECK(replacement.generation!=old.generation);CHECK(!w.remove<Transform>(old));CHECK(w.tryGet<Transform>(replacement)==nullptr);}
-void testScheduler(){World w;Scheduler s;s.fixedStep=0.1f;s.maxFrameDelta=0.25f;s.maxSubSteps=2;std::vector<int>order;s.add<Probe>(SystemPhase::Frame,10,order,2);s.add<Probe>(SystemPhase::Frame,-5,order,1);s.add<Probe>(SystemPhase::Fixed,0,order,0);s.advance(w,0.25f);CHECK((order==std::vector<int>{0,0,1,2}));CHECK(s.stats().fixedStepsLastFrame==2);CHECK(s.stats().droppedFrames==0);s.advance(w,1.0f);CHECK(s.stats().droppedFrames==1);CHECK(s.stats().fixedStepsLastFrame==2);}
-void testAnimation(){World w;const auto e=w.create("anim");w.emplace<SpriteRenderer>(e,SpriteRenderer{{0,0,0,255},0,0,true});AnimationClip clip{{{255,0,0,255},{0,255,0,255},{0,0,255,255}},2.0f,true};w.emplace<Animator>(e,Animator{clip,0,0,true});AnimationSystem s;s.update(w,FrameContext{0.75f});CHECK(w.tryGet<Animator>(e)->frame==1);CHECK(w.tryGet<SpriteRenderer>(e)->color==Color{0,255,0,255});s.update(w,FrameContext{0.75f});CHECK(w.tryGet<Animator>(e)->frame==0);CHECK(w.tryGet<SpriteRenderer>(e)->color==Color{255,0,0,255});}
-void testPhysics(){World w;auto floor=w.create("floor");w.emplace<Transform>(floor,Transform{{0,100},{200,20},0});w.emplace<Rigidbody>(floor,Rigidbody{{},{},0,0,.5f,true});w.emplace<BoxCollider>(floor,BoxCollider{{200,20},{},false,true});auto box=w.create("box");w.emplace<Transform>(box,Transform{{0,0},{20,20},0});w.emplace<Rigidbody>(box,Rigidbody{{0,140},{},1,0,.5f,false});w.emplace<BoxCollider>(box,BoxCollider{{20,20},{},false,true});PhysicsSystem physics;physics.update(w,FrameContext{0.1f,0.1f});CHECK(w.tryGet<Transform>(box)->position.y<100);for(int i=0;i<80;++i)physics.update(w,FrameContext{1.0f/60.0f,1.0f/60.0f});const auto* transform=w.tryGet<Transform>(box);const auto* body=w.tryGet<Rigidbody>(box);CHECK(transform->position.y<=89.99f);CHECK(body->velocity.y<=0);CHECK(physics.collisionCount>0);}
-void testInputEdges(){InputState input;input.beginFrame();input.keyEvent(static_cast<std::uint16_t>(Key::W),true);CHECK(input.pressed(Key::W));CHECK(input.isDown(Key::W));input.beginFrame();CHECK(input.isDown(Key::W));CHECK(!input.pressed(Key::W));input.keyEvent(static_cast<std::uint16_t>(Key::W),false);CHECK(input.released(Key::W));input.mouseMove(40,60);input.mouseButton(true);CHECK(input.mousePressed());CHECK(input.mouseX()==40&&input.mouseY()==60);input.focus(false);CHECK(!input.isDown(Key::W));}
-void testAssetHandles(const std::filesystem::path&root){std::filesystem::create_directories(root/"scenes");std::ofstream(root/"scenes"/"tiny.scene",std::ios::binary)<<"tiny";AssetStore s(root);const auto h=s.load("scenes/tiny.scene",AssetKind::Scene);CHECK(h);CHECK(s.valid(h));CHECK(s.text(h)==std::optional<std::string_view>{"tiny"});CHECK(s.retain(h));CHECK(s.list().front().references==1);CHECK(s.load("scenes/tiny.scene",AssetKind::Scene)==h);CHECK(!s.load("../tiny.scene",AssetKind::Scene));CHECK(!s.load("scenes/tiny.scene",AssetKind::Material));const auto old=h;CHECK(s.unload(h));CHECK(!s.valid(old));const auto replacement=s.load("scenes/tiny.scene",AssetKind::Scene);CHECK(replacement);CHECK(replacement.id==old.id);CHECK(replacement.generation!=old.generation);}
-void testSceneFormat(){World w;AssetStore assets(RUNTIME_TEST_ASSET_DIR);SceneLoader loader;auto result=loader.load(w,assets);CHECK(result.success);CHECK(result.objects>=5);CHECK(w.aliveCount()==result.objects);bool found=false;for(Entity e:w.entities()){auto*name=w.name(e);if(name&&*name=="动画演示")found=true;CHECK(w.tryGet<Transform>(e));CHECK(w.tryGet<SpriteRenderer>(e));}CHECK(found);}
-void testDrawCommandsAndIds(){DrawList d;d.rectangle({{10,20},{50,40}},{1,2,3,255});d.line({1,2},{3,4},2,{4,5,6,255});d.text({8,9},14,{255,255,255,255},"hello");CHECK(d.rectangles().size()==1);CHECK(d.lines().size()==1);CHECK(d.texts().front().text=="hello");CHECK(stableStringId("runtime")!=0);CHECK(stableStringId("runtime")==stableStringId("runtime"));}
-void testDiagnostics(){DiagnosticLog log(3);log.write(LogLevel::Info,"test","started");log.write(LogLevel::Warning,"test","slow");log.write(LogLevel::Error,"vk","VK_ERROR_DEVICE_LOST");CHECK(log.errors()==1);log.write(LogLevel::Error,"vk","next");CHECK(log.entries().size()==3);CHECK(log.entries().back().sequence==4);}
+int checks = 0;
+#define CHECK(...) do { ++checks; if (!(__VA_ARGS__)) throw std::runtime_error(std::string("CHECK failed: ") + #__VA_ARGS__ + " at line " + std::to_string(__LINE__)); } while (false)
+bool near(float a, float b, float eps = 1e-4f) { return std::abs(a - b) <= eps; }
+
+struct Probe final : ISystem {
+    std::vector<int>& order; int id;
+    Probe(std::vector<int>& o, int i) : order(o), id(i) {}
+    void update(World&, const FrameContext& c) override { CHECK(c.deltaSeconds >= 0.0f); order.push_back(id); }
+};
+
+void mathAndCamera() {
+    const Vec3 a{1, 2, 3}, b{3, 2, 1};
+    CHECK(a + b == Vec3{4, 4, 4});
+    CHECK(near(dot(a, b), 10));
+    CHECK(near(length(Vec3{3, 4, 0}), 5));
+    CHECK(normalized(Vec3{}) == Vec3{});
+    Transform3D t; t.position = {2, 3, 4}; t.rotationRadians = {0, 0, 0}; t.scale = {2, 2, 2};
+    const Vec4 p = t.matrix() * Vec4{1, 1, 1, 1};
+    CHECK(p == Vec4{4, 5, 6, 1});
+    Camera camera; camera.verticalFovRadians = 1.57079632679f; camera.aspectRatio = 2; camera.nearPlane = 1; camera.farPlane = 11;
+    const Mat4 projection = camera.projectionMatrix();
+    const Vec4 nearClip = projection * Vec4{0, 0, -1, 1};
+    const Vec4 farClip = projection * Vec4{0, 0, -11, 1};
+    CHECK(near(nearClip.z / nearClip.w, 0));
+    CHECK(near(farClip.z / farClip.w, 1));
+    CHECK(near(projection.at(1, 1) / projection.at(0, 0), 2));
+    Transform3D turned; turned.rotationRadians.z = 1.57079632679f;
+    const Vec4 rotated = turned.matrix() * Vec4{1, 0, 0, 1};
+    CHECK(near(rotated.x, 0)); CHECK(near(rotated.y, 1));
+    Transform3D cameraTransform; cameraTransform.position = {3, 4, 5};
+    const Vec4 cameraOrigin = camera.viewMatrix(cameraTransform) * Vec4{3, 4, 5, 1};
+    CHECK(near(cameraOrigin.x, 0) && near(cameraOrigin.y, 0) && near(cameraOrigin.z, 0));
 }
-int main(){try{testGenerationAndComponents();testScheduler();testAnimation();testPhysics();testInputEdges();const auto temp=std::filesystem::temp_directory_path()/"runtimevulkan_core_test";std::filesystem::remove_all(temp);testAssetHandles(temp);testSceneFormat();testDrawCommandsAndIds();testDiagnostics();std::filesystem::remove_all(temp);std::cout<<"runtime core: 9 checks passed\\n";return 0;}catch(const std::exception&e){std::cerr<<e.what()<<'\\n';return 1;}}
+
+void entityLifecycle() {
+    World world; const Entity old = world.create("old");
+    world.emplace<Transform3D>(old); CHECK(world.tryGet<Transform3D>(old) != nullptr);
+    CHECK(world.destroy(old)); CHECK(world.tryGet<Transform3D>(old) == nullptr);
+    const Entity replacement = world.create("replacement");
+    CHECK(replacement.index == old.index); CHECK(replacement.generation != old.generation);
+    CHECK(!world.destroy(old)); CHECK(world.name(old) == nullptr);
+}
+
+void schedulerContract() {
+    World world; Scheduler scheduler; scheduler.fixedStep = 0.1f; scheduler.maxFrameDelta = 0.25f; scheduler.maxSubSteps = 2;
+    std::vector<int> order;
+    scheduler.add<Probe>(SystemPhase::Frame, 10, order, 2);
+    scheduler.add<Probe>(SystemPhase::Frame, -5, order, 1);
+    scheduler.add<Probe>(SystemPhase::Fixed, 0, order, 0);
+    scheduler.advance(world, 0.25f);
+    CHECK((order == std::vector<int>{0, 0, 1, 2}));
+    CHECK(scheduler.stats().fixedStepsLastFrame == 2);
+    scheduler.advance(world, 1.0f);
+    CHECK(scheduler.stats().fixedStepsLastFrame == 2);
+    CHECK(scheduler.stats().droppedFrames == 1);
+}
+
+void inputEdges() {
+    InputState input; input.beginFrame(); input.keyEvent(Key::W, true);
+    CHECK(input.down(Key::W)); CHECK(input.pressed(Key::W));
+    input.beginFrame(); CHECK(input.down(Key::W)); CHECK(!input.pressed(Key::W));
+    input.keyEvent(Key::W, false); CHECK(input.released(Key::W));
+    input.focusLost(); CHECK(!input.down(Key::W));
+}
+
+void assets(const std::filesystem::path& root) {
+    std::filesystem::create_directories(root / "assets");
+    { std::ofstream f(root / "assets" / "mesh.bin", std::ios::binary); f << "mesh"; }
+    AssetStore store(root); const AssetHandle old = store.load("assets/mesh.bin", AssetKind::Mesh);
+    CHECK(old); CHECK(store.valid(old)); CHECK(store.retain(old)); CHECK(store.referenceCount(old) == 2);
+    CHECK(store.release(old)); CHECK(store.unload(old)); CHECK(!store.valid(old));
+    const AssetHandle fresh = store.load("assets/mesh.bin", AssetKind::Mesh);
+    CHECK(fresh.id == old.id); CHECK(fresh.generation != old.generation);
+    CHECK(!store.load("../outside.bin", AssetKind::Mesh));
+    CHECK(!store.load("assets/mesh.bin", AssetKind::Texture));
+}
+
+void sceneRoundTrip(const std::filesystem::path& root) {
+    std::filesystem::create_directories(root);
+    World source; const Entity entity = source.create("sculpture");
+    Transform3D transform; transform.position = {1.25f, -2.0f, 3.5f}; transform.rotationRadians = {0.1f, 0.2f, 0.3f};
+    transform.scale = {2, 1, 0.5f}; source.emplace<Transform3D>(entity, transform);
+    source.emplace<MeshRenderer>(entity, MeshRenderer{MeshPrimitive::Sphere, {}, true});
+    SceneSerializer serializer; const auto file = root / "roundtrip.scene";
+    CHECK(serializer.save(source, file).success);
+    World restored; const auto result = serializer.load(restored, file);
+    CHECK(result.success); CHECK(restored.aliveCount() == 1);
+    CHECK(*restored.name(restored.entities().front()) == "sculpture");
+    const auto* actual = restored.tryGet<Transform3D>(restored.entities().front());
+    CHECK(actual && actual->position == transform.position && actual->rotationRadians == transform.rotationRadians && actual->scale == transform.scale);
+    CHECK(restored.tryGet<MeshRenderer>(restored.entities().front()) != nullptr);
+    { std::ofstream malformed(file, std::ios::binary | std::ios::trunc); malformed << "RUNTIME_SCENE 99\n"; }
+    CHECK(!serializer.load(restored, file).success);
+    CHECK(restored.aliveCount() == 1 && *restored.name(restored.entities().front()) == "sculpture");
+}
+
+void animationPhysicsAndSnapshot() {
+    World world; Entity moving = world.create("moving");
+    world.emplace<Transform3D>(moving);
+    AnimationClip clip; clip.durationSeconds = 1.0f;
+    clip.position = {{0.0f, {0, 0, 0}}, {1.0f, {10, 0, 0}}};
+    world.emplace<Animator>(moving, Animator{clip, 0, true});
+    AnimationSystem animation; animation.update(world, FrameContext{0.5f, 0.5f});
+    CHECK(near(world.tryGet<Transform3D>(moving)->position.x, 5));
+
+    Entity floor = world.create("floor"); Transform3D ft; ft.position = {0, -1, 0}; world.emplace<Transform3D>(floor, ft);
+    world.emplace<BoxCollider3D>(floor, BoxCollider3D{{10, 1, 10}, true, false});
+    Entity box = world.create("box"); Transform3D bt; bt.position = {0, 0.19f, 0}; world.emplace<Transform3D>(box, bt);
+    world.emplace<Rigidbody3D>(box, Rigidbody3D{{0, -1, 0}, 1, false});
+    world.emplace<BoxCollider3D>(box, BoxCollider3D{{1, 1, 1}, true, false});
+    world.emplace<MeshRenderer>(box, MeshRenderer{});
+    PhysicsSystem physics({0, -9.81f, 0}); physics.update(world, FrameContext{0.1f, 0.1f});
+    CHECK(world.tryGet<Transform3D>(box)->position.y >= -0.001f);
+    CHECK(world.tryGet<Rigidbody3D>(box)->velocity.y >= 0);
+    CHECK(physics.collisionCount > 0);
+
+    World cornerWorld; const Entity cube = cornerWorld.create("cube");
+    Transform3D cubeTransform; cornerWorld.emplace<Transform3D>(cube, cubeTransform);
+    cornerWorld.emplace<BoxCollider3D>(cube, BoxCollider3D{{1, 1, 1}, true, false});
+    const Entity ball = cornerWorld.create("ball"); Transform3D ballTransform; ballTransform.position = {0.9f, 0.9f, 0};
+    cornerWorld.emplace<Transform3D>(ball, ballTransform); cornerWorld.emplace<Rigidbody3D>(ball, Rigidbody3D{{}, 1, false});
+    cornerWorld.emplace<SphereCollider3D>(ball, SphereCollider3D{0.5f, true, false});
+    PhysicsSystem noGravity({}); noGravity.update(cornerWorld, FrameContext{0.01f, 0.01f});
+    CHECK(noGravity.collisionCount == 0);
+
+    Entity cameraEntity = world.create("camera"); world.emplace<Transform3D>(cameraEntity);
+    Camera camera; cameraEntity = cameraEntity;
+    const RenderSnapshot snapshot = buildRenderSnapshot(world, cameraEntity, camera);
+    CHECK(snapshot.camera.projection.at(2, 3) != 0.0f);
+    CHECK(snapshot.objects.size() == 1);
+    CHECK(snapshot.objects.front().entity == box);
+}
+
+void diagnosticsAndAudio() {
+    DiagnosticLog log(2); log.write(LogLevel::Info, "core", "ready"); log.write(LogLevel::Error, "core", "failure");
+    CHECK(log.errorCount() == 1); CHECK(log.entries().size() == 2);
+    NullAudioDevice audio; CHECK(audio.initialize()); CHECK(audio.play({1, 1}, 0.5f)); audio.stopAll(); audio.shutdown();
+}
+}
+
+int main() {
+    try {
+        mathAndCamera(); entityLifecycle(); schedulerContract(); inputEdges(); diagnosticsAndAudio();
+        const auto root = std::filesystem::temp_directory_path() / "runtimevulkan_core_contract";
+        std::filesystem::remove_all(root); assets(root / "assets-root"); sceneRoundTrip(root / "scenes"); animationPhysicsAndSnapshot();
+        std::filesystem::remove_all(root);
+        std::cout << "runtime core contract: " << checks << " checks passed\n"; return 0;
+    } catch (const std::exception& error) {
+        std::cerr << error.what() << '\n'; return 1;
+    }
+}
