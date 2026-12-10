@@ -1,0 +1,14 @@
+# Ignore generated Visual Studio, CMake, editor and diagnostic files
+build/
+cmake-build-*/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.exe
+*.dll
+*.log
+*.spv
