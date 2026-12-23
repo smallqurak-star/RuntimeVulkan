@@ -1,0 +1,11 @@
+Stage 4 landscape rotation attempt
+
+Device: V2417A, Android 16 / API 36
+Build: Android Debug APK, arm64-v8a
+Orientation request: `sensorLandscape` in both the Activity and manifest (portrait remains excluded).
+
+Attempted to force reverse landscape with `adb shell cmd window user-rotation lock 3`. WindowManager remained at `ROTATION_90`; the app stayed landscape and its runtime panel remained responsive, but no reverse-orientation transition or extent change occurred. This does not count as rotation coverage.
+
+Restoration: `cmd window user-rotation free`; `accelerometer_rotation=1`; `user_rotation=0`; display size returned to Physical size 1260x2800. The app process remained running.
+
+The test environment could not cause the device sensor/WindowManager to enter `ROTATION_270`; a physical sensor-driven rotation test remains required. Screenshot captured during the attempt: `stage4-reverse-landscape-final.png`.

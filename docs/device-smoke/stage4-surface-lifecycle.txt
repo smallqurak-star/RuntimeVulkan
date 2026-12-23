@@ -1,0 +1,19 @@
+Device: V2417A (Android 16 / API 36)
+GPU: Mali-G720-Immortalis MC12
+Surface extent: 2800x1260
+
+Runtime log observations:
+- TextureView availability queued native attach off the UI thread.
+- Swapchain recreated at 2800x1260; native continuous frame loop started.
+- Sending Home delivered Activity ON_STOP; the render loop stopped after 295 frames.
+- Returning to the app delivered Activity ON_START; a new Surface attached, the swapchain was recreated at 2800x1260, and the frame loop restarted.
+- The runtime panel after resume showed about 49 FPS. Separate runtime diagnostics identify Vulkan 1.3 and the Mali-G720 device.
+- Explicit Stop returned to the editor; Surface detach completed after 7905 frames.
+- Test Cube was removed and saved; the editor reports 0 scene objects.
+
+Automated checks:
+- NativeSurfaceQueueTest.surfaceOperationsRunOffCallerThreadInLifecycleOrder
+- NativeSurfaceQueueTest.replacementDetachesOldSurfaceBeforeAttachingNewSurface
+- NativeSurfaceQueueTest.backgroundStopsSurfaceAndForegroundReattachesAtLatestSize
+
+Not covered by this check: API 31, rotation-driven Surface replacement, low-memory callbacks, injected VK_ERROR_SURFACE_LOST_KHR, device loss, and GPU hardware timestamps.

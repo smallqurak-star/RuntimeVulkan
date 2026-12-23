@@ -66,6 +66,15 @@ bool Window::pollEvent(WindowEvent& event) {
 
 void Window::enqueue(WindowEvent event) { events_.push_back(event); }
 
+void Window::enqueueText(const detail::Utf16Output& output) {
+    for (std::uint8_t i = 0; i < output.count; ++i) {
+        WindowEvent event{};
+        event.type = WindowEventType::TextInput;
+        event.text = output.values[i];
+        enqueue(event);
+    }
+}
+
 LRESULT CALLBACK Window::windowProcedure(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) {
     auto* window = reinterpret_cast<Window*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
     if (message == WM_NCCREATE) {
@@ -104,9 +113,23 @@ LRESULT Window::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
     case WM_KEYUP: case WM_SYSKEYUP:
         enqueue({WindowEventType::KeyUp, static_cast<std::uint32_t>(wParam)});
         break;
+    case WM_CHAR:
+        enqueueText(textDecoder_.push(static_cast<char16_t>(wParam)));
+        return 0;
     case WM_MOUSEMOVE:
         enqueue({WindowEventType::MouseMove, 0, 0, signedLowWord(lParam), signedHighWord(lParam)});
         return 0;
+    case WM_MOUSEWHEEL: {
+        POINT position{signedLowWord(lParam), signedHighWord(lParam)};
+        ScreenToClient(hwnd_, &position);
+        WindowEvent event{};
+        event.type = WindowEventType::MouseWheel;
+        event.x = position.x;
+        event.y = position.y;
+        event.wheelDelta = static_cast<std::int16_t>(HIWORD(wParam));
+        enqueue(event);
+        return 0;
+    }
     case WM_LBUTTONDOWN: case WM_RBUTTONDOWN: case WM_MBUTTONDOWN: {
         const std::uint8_t button = message == WM_LBUTTONDOWN ? 0 : message == WM_RBUTTONDOWN ? 1 : 2;
         SetCapture(hwnd_);
@@ -120,7 +143,13 @@ LRESULT Window::handleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         return 0;
     }
     case WM_SETFOCUS: enqueue({WindowEventType::FocusGained}); return 0;
-    case WM_KILLFOCUS: enqueue({WindowEventType::FocusLost}); return 0;
+    case WM_KILLFOCUS:
+        enqueueText(textDecoder_.flush());
+        enqueue({WindowEventType::FocusLost});
+        return 0;
+    case WM_NCDESTROY:
+        enqueueText(textDecoder_.flush());
+        break;
     default: break;
     }
     return DefWindowProcW(hwnd_, message, wParam, lParam);

@@ -8,13 +8,15 @@
 #endif
 #include <Windows.h>
 
+#include "runtime_editor/detail/utf16_decoder.hpp"
+
 #include <cstdint>
 #include <deque>
 
 namespace runtime_editor {
 
 enum class WindowEventType : std::uint8_t {
-    Close, Resize, KeyDown, KeyUp, MouseMove, MouseButtonDown, MouseButtonUp,
+    Close, Resize, KeyDown, KeyUp, TextInput, MouseMove, MouseButtonDown, MouseButtonUp, MouseWheel,
     FocusGained, FocusLost
 };
 
@@ -25,6 +27,8 @@ struct WindowEvent {
     std::int32_t x{};
     std::int32_t y{};
     bool repeat{};
+    char32_t text{};
+    std::int32_t wheelDelta{};
 };
 
 class Window final {
@@ -49,10 +53,12 @@ private:
     static LRESULT CALLBACK windowProcedure(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
     LRESULT handleMessage(UINT message, WPARAM wParam, LPARAM lParam);
     void enqueue(WindowEvent event);
+    void enqueueText(const detail::Utf16Output& output);
 
     HINSTANCE instance_{};
     HWND hwnd_{};
     std::deque<WindowEvent> events_;
+    detail::Utf16Decoder textDecoder_;
 };
 
 } // namespace runtime_editor

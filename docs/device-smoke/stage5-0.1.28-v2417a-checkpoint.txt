@@ -1,0 +1,34 @@
+RuntimeVulkan Stage 5 / viewport continuation checkpoint
+Date: 2026-12-08 (Asia/Shanghai)
+Device: V2417A / serial 10CF4B10ZD002U8 / Android 16 (API 36)
+APK: com.runtimevulkan.android 0.1.28 / versionCode 29
+Orientation: landscape, app viewport 2800x1260
+
+Build and deployment:
+- :app:testDebugUnitTest passed.
+- :app:assembleDebug passed.
+- :app:assembleRelease passed.
+- :engine-runtime:externalNativeBuildDebug passed for arm64-v8a and x86_64.
+- :engine-runtime:packageEnginePatch passed; runtimevulkan-engine-0.1.28-26.rvengine created.
+- Gradle daemons were stopped after each build.
+- Existing ADB listener was reused. No adb kill-server/start-server, network changes, or command-window restart were issued.
+
+Stage 5 contract:
+- runtime/script_abi.h is C/C#-friendly and fixed-width.
+- runtime/scripting.hpp validates generation-safe handles and ABI layouts.
+- runtime/script_host.hpp provides NullScriptHost ABI negotiation and diagnostics only; no CLR/Mono runtime is claimed.
+- Android runtime_android.cpp includes the contract and compile-time ABI check.
+
+Viewport check:
+- Installed the Debug APK with adb install -r and reopened MainActivity.
+- Opened the existing project without saving scene data.
+- Performed a real single-pointer upward orbit swipe and a real left orbit swipe.
+- The expanded 65-line-per-axis reference grid remained visible after both view changes.
+- World-origin XYZ axes and arrowheads remained visible; no object/floor was added or removed.
+- Stock adb shell input cannot inject physical multi-touch, so two-finger, pointer-transition, close-pinch, and physical gizmo drag remain open.
+
+Evidence:
+- stage5-0.1.28-v2417a-installed-20261208.png
+- stage5-0.1.28-v2417a-editor-20261208.png
+- stage5-0.1.28-v2417a-up-swipe-grid-20261208.png
+- stage5-0.1.28-v2417a-left-swipe-grid-20261208.png

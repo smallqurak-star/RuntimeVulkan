@@ -1,0 +1,35 @@
+Stage 5 CoreCLR Android Activity probe
+Date: 2026-12-23
+Device: V2417A / 10CF4B10ZD002U8
+ADB: existing D:\pcsuite\adb_41\adb.exe service; no restart performed
+
+Probe APK:
+  package: com.runtimevulkan.coreclrhostprobe
+  versionName: 0.0.1
+  versionCode: 1
+  size: 45,225,752 bytes
+  SHA-256: 37A118C5646780F00444D42D6F71632BC65B703E720F53F7D41FC95713CAF1AB
+
+Install: success
+Launch: success via monkey
+
+Activity UI result:
+  CORECLR_INITIALIZE_OK
+  MANAGED_EXIT_CODE=0
+  MANAGED_MARKER_OK
+  HOST_PROBE_EXIT=0
+
+Private runtime layout verified with run-as:
+  files/runtime/android-arm64/native/libcoreclr.so (4,846,728 bytes)
+  files/runtime/android-arm64/native/System.Private.CoreLib.dll (18,919,720 bytes)
+  files/app/CoreClrManagedProbe.ok (25 bytes)
+
+Evidence screenshot:
+  stage5-coreclr-host-probe-activity-success-20261223.png
+  SHA-256: D5E90761597D6FA17A55FD136D43DA4393DB887C1E45DD170A522295A638A995
+
+Cleanup:
+  com.runtimevulkan.coreclrhostprobe uninstalled successfully
+  /data/local/tmp/runtimevulkan-coreclr-init-probe-20261208-a42 removed
+  /data/local/tmp/runtimevulkan-coreclr-diag-20261208-b01 removed
+  RuntimeVulkan main package remained installed and was not modified

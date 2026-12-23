@@ -1,0 +1,29 @@
+Stage 4 API 31 Native Vulkan Smoke
+Date: 2026-12-08 (project/client date)
+Device: RuntimeVulkan_API31 AVD, Android API 31, x86_64, SwiftShader
+Scope: Debug APK only; do not treat this as physical-device driver acceptance.
+
+Command:
+  adb -s emulator-5554 shell am instrument -w -e class com.runtimevulkan.android.NativeVulkanSmokeTest com.runtimevulkan.android.test/androidx.test.runner.AndroidJUnitRunner
+
+Observed test path:
+  1. Bind the separate :runtime EngineServiceClient and check engine/API metadata.
+  2. Query a non-zero Vulkan instance version.
+  3. Create a SurfaceTexture-backed Surface, attach it to the native renderer, and confirm a Vulkan scene-renderer swapchain.
+  4. Wait for Renderer=running and a non-zero rendered-frame count.
+  5. Resize to 800x450 and confirm both Surface and Swapchain diagnostics report 800x450.
+  6. Detach and wait for Renderer=stopped.
+  7. Release the first Surface, attach a new 960x540 Surface, and confirm rendering resumes.
+  8. Always detach and release both Surface/SurfaceTexture resources in test cleanup.
+
+Result:
+  - Full API 31 instrumentation suite: OK (9 tests).
+  - Native Vulkan smoke test: passed as part of the full suite and then passed three additional consecutive invocations.
+  - Unit suite: 79 tests passed.
+  - Debug APK includes arm64-v8a and x86_64 native libraries.
+  - Unsigned Release APK includes arm64-v8a only.
+  - Engine hot-update archive includes only lib/arm64-v8a/libruntime_android.so.
+  - No matching FATAL EXCEPTION, SIGSEGV, Vulkan device creation failure, or vkCreateDevice failure appeared in the checked emulator logcat window.
+
+Limitations:
+  SwiftShader is a software Vulkan implementation. This smoke proves the API 31 service, surface, render-loop, resize, detach and reattach path on the emulator only. It does not prove Mali/Adreno behavior, physical rotation, genuine memory pressure, or real driver-reported device/surface loss. V2417A was not connected or modified during this check.

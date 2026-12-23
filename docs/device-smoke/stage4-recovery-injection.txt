@@ -1,0 +1,25 @@
+Stage 4 Vulkan recovery fault-injection record
+
+Device: V2417A, Android 16 / API 36, Mali-G720-Immortalis MC12
+Build: Android Debug APK, arm64-v8a
+Surface extent after recovery: 2800x1260
+Vulkan teardown waits for device idle before destroying device resources; VK_ERROR_DEVICE_LOST from that wait is tolerated during cleanup.
+
+Surface-loss injection
+1. Debug diagnostics control queued a synthetic VK_ERROR_SURFACE_LOST_KHR for the next native frame.
+2. Logcat reported: "Debug-injected VK_ERROR_SURFACE_LOST_KHR; awaiting lifecycle reattach".
+3. The native frame loop stopped, the lifecycle observer detected Renderer=stopped, and a fresh Android Surface was attached.
+4. Logcat reported a new Vulkan device/queue and "Scene swapchain recreated at 2800x1260".
+5. The native continuous frame loop started again. Evidence: stage4-surface-loss-recovered.png.
+
+Device-loss injection
+1. Debug diagnostics control queued a synthetic VK_ERROR_DEVICE_LOST for the next native frame.
+2. Logcat reported: "Native frame failed: Debug-injected VK_ERROR_DEVICE_LOST".
+3. The native frame loop stopped, the lifecycle observer attached a fresh Surface, and Vulkan device/queue creation succeeded.
+4. Logcat reported "Scene swapchain recreated at 2800x1260" and "Native continuous frame loop started".
+5. Evidence: stage4-device-loss-recovered.png.
+
+Limitations
+- These are deterministic injected VkResult values. They verify the renderer stop/rebuild/restart policy; they do not reproduce driver-originated Surface loss or a physically lost GPU device.
+- API 31, rotation, low-memory pressure, TextureView destruction/recreation, and a real driver-reported failure remain unverified.
+- The project scene remained empty; no project or app data was deleted or reset during this check.

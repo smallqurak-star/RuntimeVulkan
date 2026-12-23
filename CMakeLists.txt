@@ -1,8 +1,11 @@
 cmake_minimum_required(VERSION 3.25)
-project(RuntimeVulkan VERSION 0.1.0 LANGUAGES CXX)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/version.properties" RUNTIME_ENGINE_VERSION_LINE REGEX "^engineVersion=")
+string(REGEX REPLACE "^engineVersion=" "" RUNTIME_ENGINE_VERSION "${RUNTIME_ENGINE_VERSION_LINE}")
+project(RuntimeVulkan VERSION ${RUNTIME_ENGINE_VERSION} LANGUAGES CXX)
 
 option(RUNTIME_BUILD_EDITOR "Build the Vulkan desktop editor host" ON)
 option(RUNTIME_BUILD_TESTS "Build headless runtime tests" ON)
+find_package(Threads REQUIRED)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,6 +25,7 @@ add_library(runtime_core STATIC
     runtime/src/world.cpp
 )
 target_include_directories(runtime_core PUBLIC runtime/include)
+target_link_libraries(runtime_core PUBLIC Threads::Threads)
 if(MSVC)
     target_compile_options(runtime_core PRIVATE /W4 /permissive- /Zc:preprocessor /utf-8)
     target_compile_definitions(runtime_core PUBLIC UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
@@ -32,8 +36,24 @@ endif()
 if(RUNTIME_BUILD_TESTS)
     include(CTest)
     add_executable(runtime_core_tests tests/runtime_core_tests.cpp)
-    target_link_libraries(runtime_core_tests PRIVATE runtime_core)
+    target_link_libraries(runtime_core_tests PRIVATE runtime_core Threads::Threads)
+    target_compile_definitions(runtime_core_tests PRIVATE RUNTIME_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME runtime.core COMMAND runtime_core_tests)
+
+    add_executable(vulkan_api_version_tests
+        tests/vulkan_api_version_tests.cpp
+        editor/src/vulkan_version.cpp
+    )
+    target_include_directories(vulkan_api_version_tests PRIVATE editor/include)
+    add_test(NAME editor.vulkan_api_version COMMAND vulkan_api_version_tests)
+
+    add_executable(window_text_decoder_tests tests/window_text_decoder_tests.cpp)
+    if(MSVC)
+        target_compile_options(window_text_decoder_tests PRIVATE /UNDEBUG)
+    else()
+        target_compile_options(window_text_decoder_tests PRIVATE -UNDEBUG)
+    endif()
+    add_test(NAME editor.window_text_decoder COMMAND window_text_decoder_tests)
 endif()
 
 if(RUNTIME_BUILD_EDITOR)

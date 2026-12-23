@@ -1,0 +1,45 @@
+RuntimeVulkan Stage 5 continuation checkpoint
+Date: 2026-12-08 (client date)
+Device: V2417A / serial 10CF4B10ZD002U8
+
+Build identity
+- APP version: 0.1.35
+- Engine version: 0.1.35
+- versionCode: 36
+- App patch revision: r35
+- Engine patch revision: 33
+- Patch date in version.properties: 2026-12-08
+- Debug APK SHA-256: F60B7EA10A016BCDD81617A5A47B82761D44FEB3D1092E36F50E50BFC97C9545
+- Unsigned Release APK SHA-256: 292EB533A6830FC3FE99C6FED4D0CA3CE9C11DBEF4C09F724C4D8B6D30308299
+- Engine patch SHA-256: 415939C65E392025DDB6931B2042E633F806B79E1315C65A76ACABACDECCD562
+
+Build and test evidence
+- :app:testDebugUnitTest passed; 107 JVM tests were reported.
+- :app:assembleDebug passed.
+- :app:assembleRelease passed.
+- :engine-runtime:externalNativeBuildDebug passed; the C++ runtime package ABI header was compiled by the Android NDK.
+- :engine-runtime:packageEnginePatch passed.
+- gradlew.bat --stop was run after the build; jps -lv showed only Jps.
+- Desktop CTest remains blocked by the local Visual Studio environment missing Windows CRT headers/runtime DLLs and is not counted as a pass.
+
+V2417A verification
+- ADB was already online and was not restarted; no network configuration was changed.
+- The synchronized Debug APK installed successfully with install -r -d.
+- package inspection reported versionCode 36 and versionName 0.1.35.
+- MainActivity was the top resumed activity after launch.
+- The project library screenshot is stage5-0.1.35-v2417a-home-20261208.png.
+- The editor screenshot is stage5-0.1.35-v2417a-editor-20261208.png.
+- A real single-pointer upward swipe changed the camera view; the world-origin depth-tested grid, X/Y/Z labels, and arrowheads remained visible. Evidence is stage5-0.1.35-v2417a-up-swipe-grid-20261208.png.
+- No scene object was changed or saved during this verification.
+
+Stage 5 implementation in this checkpoint
+- ScriptRuntimeDeploymentPolicy resolves a persisted project choice against explicit package and compiler registries only.
+- Native-only projects resolve to NATIVE_ONLY without a managed package.
+- Managed projects require an available package, expected script ABI, target path runtime-packages/<target-abi>/, matching runtime ID, compiler ID, compiler version, and an explicitly registered compiler adapter.
+- The policy returns a deterministic READY or failure plan containing the pinned artifact identity; it does not scan, extract, load, execute, or hot-reload any managed code.
+- docs/SCRIPTING-RUNTIME-ADR.md records the future signed installer, atomic publication, rollback, ABI negotiation, and failure behavior.
+
+Known limits and next task
+- No CLR, Mono, CoreCLR, C# compiler, assembly loader, debugger, or managed hot reload is shipped.
+- Physical two-finger/pointer-transition/close-pinch, physical gizmo/ring drags, rotation, real low-memory recovery, and real driver-fault acceptance remain open.
+- The next Stage 5 increment must select and pin one real managed runtime/compiler combination and produce signed Android packages for each supported ABI before execution is exposed.

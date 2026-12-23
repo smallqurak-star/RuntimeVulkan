@@ -1,0 +1,52 @@
+RuntimeVulkan Stage 5 compiler-adapter production boundary
+Patch date: 2026-12-08
+Built and verified during the 2026-12-23 workspace session.
+
+Implementation
+- Added ScriptCompilerProductionPolicy.
+- Production admission requires the pinned runtime/compiler identity from
+  ScriptRuntimePins.dotnet11CoreClrAndroid.
+- The adapter target must match android-<ABI> and the ABI must be supported by
+  the pin.
+- Compile requests must use net11.0-android before an adapter is invoked.
+- ScriptRuntimeDeploymentPolicy now rejects a compiler target mismatch before
+  returning READY.
+- No directory scanning, newest-tool selection, dynamic loading, or fallback to
+  native-only is permitted.
+
+Verification
+- :app:testDebugUnitTest --offline --no-daemon: BUILD SUCCESSFUL.
+- JVM tests: 176 total, 0 failures, 0 errors.
+- New policy tests cover native-only skip, missing adapter, runtime/compiler/
+  version/target mismatches, target-framework rejection, and transactional
+  matching-adapter publication.
+- :app:assembleDebug: BUILD SUCCESSFUL.
+- :app:assembleRelease: BUILD SUCCESSFUL.
+- :engine-runtime:packageEnginePatch: BUILD SUCCESSFUL.
+- checkReleaseTrustRoot: release trust root intentionally unconfigured;
+  managed execution remains disabled.
+
+Artifacts
+- APP/engine: 0.1.56, versionCode 57.
+- Debug APK SHA-256:
+  83E5C6CDEAD73E7C620AA636C35B37B7297F5F366ED583F7A25055938A7403A8.
+- Unsigned Release APK SHA-256:
+  CE4FFFBBF6CD6049F240CF81CA3ABCB933FD8845D04C65C4E481957952B6A856.
+- Engine patch SHA-256:
+  0FCA32F5A0FE1D9E4857CE2C3C9C7C6345A7DADBFE5F1CE5D6BC432EFCC10FDD.
+
+V2417A device
+- Serial: 10CF4B10ZD002U8.
+- ADB state after validation: device.
+- Package inspection: versionCode 57, versionName 0.1.56.
+- APK installed with adb install -r and app launched successfully.
+- Saved Main.scene hashes before/after installation:
+  94346279ad69af87ae478058f24771350382bb8103b52efc6e4e4061057923c8
+  5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+- Screenshot: stage5-0.1.56-v2417a-home-20261223.png.
+
+Boundary status
+- The compiler policy is admission-only; it does not ship a compiler process.
+- The release trust root is not configured, the Android bridge is not proven,
+  no production adapter is registered at startup, and managed execution is
+  intentionally disabled.

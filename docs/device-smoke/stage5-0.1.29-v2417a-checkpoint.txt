@@ -1,0 +1,36 @@
+Stage 5 physical checkpoint
+Date: 2026-12-08 (Asia/Shanghai)
+Device: V2417A / serial 10CF4B10ZD002U8
+ADB policy: reused the existing online ADB service; no adb restart/reconnect command was issued and no network configuration was changed.
+
+Build:
+- APP / built-in engine: 0.1.29
+- versionCode: 30
+- app patch revision: r29
+- engine patch revision: 27
+- debug APK: android/app/build/outputs/apk/debug/app-debug.apk
+- engine patch: android/engine-runtime/build/outputs/engine-patch/runtimevulkan-engine-0.1.29-27.rvengine
+- debug APK SHA-256: CA04AD0F181035F38EBF8D26250DAC1FC66A80FB48AB3C7A05C02EF7ABFF3D8A
+- unsigned release APK SHA-256: A27C7995C4057F21BEFF5078D5F47BBAF4AE838E3B5B179501185BD0827C3895
+- engine patch SHA-256: 189C3710CACC9CE3F99722EB1E92AC7CA43E735DD1BD3663B5117A110F9217A7
+
+Build and test results:
+- :app:testDebugUnitTest: passed
+- :app:assembleDebug: passed
+- :app:assembleRelease: passed
+- :engine-runtime:externalNativeBuildDebug: passed for arm64-v8a and x86_64
+- :engine-runtime:packageEnginePatch: passed
+- gradlew.bat --stop: executed; no Gradle daemon remained in jps output
+
+Physical evidence:
+- Installed APK and opened the editor without changing or saving Main.scene.
+- Initial editor view: stage5-0.1.29-v2417a-editor-20261208.png
+- Real single-pointer upward orbit: stage5-0.1.29-v2417a-up-swipe-grid-20261208.png
+- Real single-pointer left orbit: stage5-0.1.29-v2417a-left-swipe-grid-20261208.png
+- Grid remains visible in close/horizontal views after the 65-lines-per-axis correction.
+- World y=0, depth-tested scene occlusion, origin axes, XYZ labels and arrowheads remain visible.
+
+Known limits:
+- Stock ADB shell input on this phone injects only one pointer; physical two-finger, pointer-transition and close-pinch acceptance remain open.
+- Physical gizmo/ring drag, rotation, memory-pressure and real driver-fault acceptance remain open.
+- Stage 5 is foundation only: no CLR/Mono/CoreCLR runtime, compiler, debugger or hot reload is shipped yet.

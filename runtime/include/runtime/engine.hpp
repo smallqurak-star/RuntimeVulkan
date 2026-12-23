@@ -5,4 +5,6 @@
 #include "runtime/input.hpp"
 #include "runtime/render.hpp"
 #include "runtime/scene.hpp"
+#include "runtime/script_host.hpp"
+#include "runtime/scripting.hpp"
 #include "runtime/systems.hpp"

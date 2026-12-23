@@ -1,0 +1,56 @@
+RuntimeVulkan Stage 5 continuation checkpoint
+Date: 2026-12-08
+Device: V2417A / serial 10CF4B10ZD002U8
+Application: com.runtimevulkan.android
+
+Build identity
+--------------
+APP version: 0.1.34
+APP versionCode: 35
+Engine version: 0.1.34
+Engine versionCode: 35
+App patch revision: r34
+Engine patch revision: r32
+Debug APK SHA-256: 6585F1C0861079C3C9010C20127AE6DBCA62E3A5999E8BCAE5D0E259A167C1EC
+Unsigned Release APK SHA-256: 44D21511A41C2AF19B0F1C8CA7F550FEB3FBFEEC264EC16FB89F2E46606F0203
+Engine patch SHA-256: D4F5B07A18636F5B080D6EADB924AAA142537236CDF1F2A85869C5A2CE942892
+
+Build and test evidence
+-----------------------
+- :app:testDebugUnitTest passed with 102 JVM tests.
+- Android native Debug build passed; the JNI translation unit compiled the new C runtime package header and ABI assertion.
+- Debug APK, unsigned Release APK, and engine patch packaging passed.
+- Gradle was stopped with gradlew.bat --stop after the build; jps showed only Jps.
+- The Debug APK was installed on V2417A without restarting ADB and without changing network configuration.
+- Package inspection reported versionCode 35 and versionName 0.1.34.
+- A desktop CTest attempt was not counted as a pass: the local Visual Studio environment could not find Windows CRT headers
+  (`crtdbg.h`, `stddef.h`, `math.h`) and existing test binaries returned `0xc0000135` because the runtime DLLs were unavailable.
+
+Stage 5 implementation in this checkpoint
+------------------------------------------
+- `runtime/script_runtime_package.h` defines a fixed-width descriptor for a future managed runtime/compiler package.
+- Metadata includes package ABI, script ABI, runtime/compiler IDs and versions, artifact SHA-256, license ID, availability,
+  and a safe relative artifact path.
+- C and Kotlin validators reject ABI mismatches, missing identity, malformed SHA-256, unsafe paths, invalid availability,
+  and duplicate runtime IDs.
+- The Android JNI translation unit includes the header and pins its package ABI with a compile-time assertion.
+- This is metadata validation only. No package is loaded and no CLR, Mono, CoreCLR, C# compiler, assembly loader, debugger,
+  or hot reload is bundled or invoked.
+
+Physical V2417A evidence
+-----------------------
+- The editor reopened in landscape after installation.
+- A non-saving single-pointer upward orbit changed the camera view while the expanded world-origin grid remained present.
+- World y=0, depth-tested scene occlusion policy, origin axes, XYZ labels, and arrowheads remained visible:
+  - stage5-0.1.34-v2417a-home-20261208.png
+  - stage5-0.1.34-v2417a-editor-20261208.png
+  - stage5-0.1.34-v2417a-up-swipe-grid-20261208.png
+- No scene was saved or replaced during this check.
+
+Known limits and next task
+--------------------------
+- Stock ADB input on this device cannot inject physical two-finger events; physical multi-touch, pointer transitions,
+  close pinch, physical gizmo/ring drags, safe-area/layout-width acceptance, real rotation, real low-memory recovery,
+  and real driver-fault coverage remain open.
+- The next Stage 5 increment must select and pin a real managed runtime/compiler package, define its deployment contract,
+  and only then expose gameplay script execution. The descriptor and registry are not that runtime.

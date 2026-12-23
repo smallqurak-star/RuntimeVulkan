@@ -7,10 +7,19 @@ RuntimeVulkan is a modular 3D runtime and editor foundation for individual devel
 ## Version and platform contract
 
 - Windows x64 editor host, C++20 runtime, CMake build.
-- Vulkan 1.0 is the minimum. At startup, query the loader version through `vkEnumerateInstanceVersion` when the function exists; otherwise treat the loader as 1.0. Request the lesser of the loader version and 1.4.
+- Vulkan 1.0 is the minimum and Vulkan 1.3 is the primary development target. At startup, query the loader version through `vkEnumerateInstanceVersion` when the function exists; otherwise treat the loader as 1.0. Request no more than Vulkan 1.4.
 - Query each physical device's `apiVersion`; use only functionality available at the device's negotiated level. The initial renderer uses the Vulkan 1.0 core API and KHR Win32 surface/swapchain extensions, avoiding 1.1–1.4-only requirements.
 - Compile shaders for Vulkan 1.0 / SPIR-V 1.0.
 - Version support is a compatibility range, not a requirement that a machine expose every API revision simultaneously. Newer API features may be enabled only after extension/feature checks.
+
+## Implementation languages (required architecture)
+
+- The engine runtime and engine-facing platform adapters are implemented in C++20. Android, Windows, headless tools, and tests share native runtime contracts wherever the platform supports them.
+- C is allowed for stable C ABI boundaries, operating-system APIs, vendor SDKs, and third-party libraries. It does not replace the C++ engine architecture.
+- Kotlin is restricted to the Android application shell, Android UI/editor presentation, and JNI host. The current Compose Canvas viewport is an editor preview; it must not become the shipped game renderer or simulation runtime. Android gameplay rendering and simulation must use the native C++ engine, with Vulkan as the Android graphics backend.
+- C# is an optional game scripting layer hosted by the C++ runtime. It is not the engine implementation language and cannot replace native engine systems.
+
+These are product constraints, not examples. Moving core world state, simulation, rendering, resource ownership, or scheduling into Kotlin or C# requires an explicit architecture change and user approval.
 
 ## Coordinate and data contract
 

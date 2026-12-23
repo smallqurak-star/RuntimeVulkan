@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="790" viewBox="0 0 1880 790" role="img" aria-labelledby="title desc">
+  <title id="title">Unity Hub 风格项目配置页布局对比</title>
+  <desc id="desc">三种项目名称和位置配置页面布局，右下显示创建按钮。</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14171b"/><stop offset="1" stop-color="#20252a"/></linearGradient>
+    <linearGradient id="preview" x2="0" y2="1"><stop stop-color="#657b89"/><stop offset="1" stop-color="#253039"/></linearGradient>
+    <style>
+      .font{font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+      .title{fill:#f4f6f8;font-size:28px;font-weight:700}
+      .sub{fill:#aeb8c1;font-size:15px}
+      .option{fill:#e9eef2;font-size:20px;font-weight:650}
+      .caption{fill:#aeb8c1;font-size:14px}
+      .small{fill:#c5cdd3;font-size:10px}
+      .tiny{fill:#b9c3ca;font-size:8px}
+      .micro{fill:#aeb7be;font-size:7px}
+      .panel{fill:#20262c;stroke:#39424a;stroke-width:1}
+      .head{fill:#293139}
+      .card{fill:#1c2227;stroke:#3b454d;stroke-width:1.2}
+      .selected{fill:#253e3a;stroke:#4ecab3;stroke-width:1.2}
+      .line{stroke:#3b454e;stroke-width:1}
+      .field{fill:#161b1f;stroke:#46515a;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1880" height="790" rx="28" fill="url(#bg)"/>
+  <text class="font title" x="48" y="55">新建项目：名称与保存位置</text>
+  <text class="font sub" x="48" y="82">项目模式和模板已选好；在这里确认项目名、保存位置，再创建。</text>
+
+  <!-- 1: left form, right summary -->
+  <g transform="translate(40 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">1</text>
+    <text class="font option" x="55" y="36">左侧填写 + 右侧摘要</text>
+    <text class="font caption" x="20" y="67">接近 Unity Hub：输入信息时模板始终可见</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project</text><text class="font micro" x="331" y="19">Mode  ✓    Template  ✓    Configure  3</text>
+      <rect x="1" y="31" width="318" height="272" fill="#1b2126"/>
+      <text class="font small" x="19" y="54">Project settings</text>
+      <text class="font micro" x="19" y="76">Project name</text><rect class="field" x="19" y="82" width="281" height="27" rx="4"/><text class="font tiny" x="29" y="99">My Mobile Game</text>
+      <text class="font micro" x="19" y="130">Location</text><rect class="field" x="19" y="136" width="229" height="27" rx="4"/><text class="font micro" x="29" y="153">App Storage / Projects</text><rect x="255" y="136" width="45" height="27" rx="4" fill="#303a41"/><text class="font micro" x="265" y="153">Browse</text>
+      <text class="font micro" x="19" y="185">Package ID</text><rect class="field" x="19" y="191" width="281" height="27" rx="4"/><text class="font micro" x="29" y="208">com.studio.mymobilegame</text>
+      <rect x="19" y="237" width="12" height="12" rx="2" fill="#79d8c5"/><path d="M22 243l3 3 5-7" fill="none" stroke="#17302b" stroke-width="1.3"/><text class="font micro" x="38" y="247">Create desktop shortcut</text>
+      <rect x="319" y="31" width="220" height="272" class="panel"/><text class="font small" x="337" y="54">Project summary</text>
+      <rect x="337" y="66" width="184" height="84" rx="5" fill="url(#preview)"/><path d="M337 128L521 111M337 140L521 123M355 150L372 66M389 150L401 66M423 150L430 66M457 150L459 66M491 150L488 66" stroke="#c6d0d6" stroke-opacity=".18"/><path d="M414 106l14-8 14 8-14 8z" fill="#dce3e7"/><path d="M414 106l14 8v19l-14-8z" fill="#929fa7"/><path d="M428 114l14-8v19l-14 8z" fill="#65747d"/>
+      <text class="font micro" x="337" y="170">Android 独立 · Mobile Touch 3D</text><text class="font micro" x="337" y="187">Vulkan · Android 12+</text><text class="font micro" x="337" y="204">Location: App Storage</text>
+      <path d="M337 216H520" class="line"/><text class="font micro" x="337" y="235">Estimated initial size: 42 MB</text>
+      <rect x="424" y="263" width="97" height="25" rx="6" fill="#4ecab3"/><text class="font tiny" x="447" y="280" fill="#10211e">Create</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">表单在左，模板和平台摘要在右。</text><text class="font caption" x="20" y="450">创建前能复核项目模式和模板内容。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/><text class="font tiny" x="38" y="514">左：项目名、位置、包标识</text><text class="font tiny" x="38" y="538">右：模板预览与目标平台摘要</text><text class="font tiny" x="38" y="562">右下：Create 按钮</text>
+  </g>
+
+  <!-- 2: centered form -->
+  <g transform="translate(650 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">2</text>
+    <text class="font option" x="55" y="36">居中单列表单</text>
+    <text class="font caption" x="20" y="67">步骤清晰，横屏手机也能轻松填写</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project</text><text class="font micro" x="331" y="19">Mode  ✓    Template  ✓    Configure  3</text>
+      <rect x="25" y="43" width="490" height="47" rx="6" class="panel"/><text class="font tiny" x="39" y="62">Android 独立 · Mobile Touch 3D</text><text class="font micro" x="39" y="78">Vulkan · Android 12+ · sample scene included</text>
+      <text class="font micro" x="45" y="116">Project name</text><rect class="field" x="45" y="122" width="450" height="27" rx="4"/><text class="font tiny" x="56" y="139">My Mobile Game</text>
+      <text class="font micro" x="45" y="169">Location</text><rect class="field" x="45" y="175" width="361" height="27" rx="4"/><text class="font micro" x="56" y="192">App Storage / Projects</text><rect x="413" y="175" width="82" height="27" rx="4" fill="#303a41"/><text class="font micro" x="434" y="192">Browse</text>
+      <text class="font micro" x="45" y="222">Package ID</text><rect class="field" x="45" y="228" width="450" height="27" rx="4"/><text class="font micro" x="56" y="245">com.studio.mymobilegame</text>
+      <rect x="45" y="268" width="12" height="12" rx="2" fill="#79d8c5"/><path d="M48 274l3 3 5-7" fill="none" stroke="#17302b" stroke-width="1.3"/><text class="font micro" x="64" y="278">Create desktop shortcut</text>
+      <rect x="410" y="263" width="85" height="25" rx="6" fill="#4ecab3"/><text class="font tiny" x="430" y="280" fill="#10211e">Create</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">所有内容沿中间一列从上往下填写。</text><text class="font caption" x="20" y="450">不用在窄屏里同时挤出多个面板。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/><text class="font tiny" x="38" y="514">顶部：已选择模式和模板摘要</text><text class="font tiny" x="38" y="538">中间：名称、位置、包标识</text><text class="font tiny" x="38" y="562">底部：创建按钮</text>
+  </g>
+
+  <!-- 3: form with live folder preview -->
+  <g transform="translate(1260 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">3</text>
+    <text class="font option" x="55" y="36">配置 + 文件结构预览</text>
+    <text class="font caption" x="20" y="67">左侧填写，右侧预览将创建的项目目录</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project</text><text class="font micro" x="331" y="19">Mode  ✓    Template  ✓    Configure  3</text>
+      <rect x="1" y="31" width="306" height="272" fill="#1b2126"/><text class="font small" x="18" y="53">Project settings</text>
+      <text class="font micro" x="18" y="77">Project name</text><rect class="field" x="18" y="83" width="273" height="27" rx="4"/><text class="font tiny" x="28" y="100">My Mobile Game</text>
+      <text class="font micro" x="18" y="131">Location</text><rect class="field" x="18" y="137" width="218" height="27" rx="4"/><text class="font micro" x="28" y="154">App Storage / Projects</text><rect x="243" y="137" width="48" height="27" rx="4" fill="#303a41"/><text class="font micro" x="253" y="154">Browse</text>
+      <text class="font micro" x="18" y="186">Package ID</text><rect class="field" x="18" y="192" width="273" height="27" rx="4"/><text class="font micro" x="28" y="209">com.studio.mymobilegame</text>
+      <rect x="18" y="238" width="12" height="12" rx="2" fill="#79d8c5"/><path d="M21 244l3 3 5-7" fill="none" stroke="#17302b" stroke-width="1.3"/><text class="font micro" x="37" y="248">Add shortcut</text>
+      <rect x="308" y="31" width="231" height="272" class="panel"/><text class="font small" x="324" y="53">Project preview</text>
+      <text class="font micro" x="324" y="75">My Mobile Game/</text><text class="font micro" x="338" y="92">Assets/</text><text class="font micro" x="352" y="109">Scenes/</text><text class="font micro" x="366" y="126">Main.scene</text><text class="font micro" x="352" y="143">Materials/</text><text class="font micro" x="338" y="160">ProjectSettings/</text><text class="font micro" x="338" y="177">Packages/</text><text class="font micro" x="338" y="194">Library/  (generated later)</text>
+      <path d="M324 207H521" class="line"/><text class="font micro" x="324" y="226">Android · Vulkan · Landscape</text>
+      <rect x="427" y="263" width="94" height="25" rx="6" fill="#4ecab3"/><text class="font tiny" x="450" y="280" fill="#10211e">Create</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">创建前能看到实际项目目录结构。</text><text class="font caption" x="20" y="450">适合希望掌握文件组织的开发者。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/><text class="font tiny" x="38" y="514">左：名称、位置、包标识</text><text class="font tiny" x="38" y="538">右：目录结构与目标平台</text><text class="font tiny" x="38" y="562">创建前检查资源会放在哪里</text>
+  </g>
+  <text class="font sub" x="48" y="773">选 1 / 2 / 3；新建后会直接打开项目编辑器。</text>
+</svg>

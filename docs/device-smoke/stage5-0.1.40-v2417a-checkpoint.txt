@@ -1,0 +1,41 @@
+RuntimeVulkan Stage 5 device checkpoint
+Date: 2026-12-08
+Device: V2417A / serial 10CF4B10ZD002U8 / arm64-v8a
+ADB service: existing server reused; not restarted
+
+Application and engine versions:
+- APP: 0.1.40, versionCode 41, app patch revision r40
+- Built-in engine: 0.1.40, versionCode 41
+- Engine patch: 0.1.40-38
+- Patch date: 2026-12-08
+
+Build artifacts:
+- Debug APK: android/app/build/outputs/apk/debug/app-debug.apk
+- Debug APK SHA-256: C2128BDB1AA16C5D534809C2497FBAAB5E40A937E420D2AE4AEAB571BCF74113
+- Engine patch: android/engine-runtime/build/outputs/engine-patch/runtimevulkan-engine-0.1.40-38.rvengine
+- Engine patch SHA-256: 993889217672C18601ED4ABBF6B3C6B0FB49D0BAE8F041F8617C2C8A1FD32502
+
+Validation:
+- :app:testDebugUnitTest: 129 tests, 0 failures, 0 errors, 1 skipped because Windows did not permit the symlink fixture.
+- :app:assembleDebug passed.
+- Android native Debug build passed for arm64-v8a and x86_64.
+- :engine-runtime:packageEnginePatch passed.
+- Device package inspection: versionName 0.1.40, versionCode 41, primaryCpuAbi arm64-v8a.
+- RuntimeVulkan launched after adb install -r; the existing ADB server remained online.
+- No project scene was edited or saved.
+
+Scene data before and after installation:
+- files/projects/0614bcd1-9d55-4c31-b67b-301db0e47a55/Scenes/Main.scene
+  SHA-256: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450
+- files/projects/e941d760-2f0f-4f4a-83dd-87be768a0ccb/Scenes/Main.scene
+  SHA-256: 5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+
+Stage 5 change in this increment:
+- The installer copies the source to a bounded private staging file, verifies and extracts through the same opened ZIP handle, re-hashes payloads while writing, publishes an immutable content-addressed version directory, and atomically switches an active pointer while retaining the previous pointer for rollback.
+- Four installer transaction tests cover verified install, version switch/rollback, invalid signature rejection, and pointer-write failure preserving the old active package.
+- RuntimeVulkan still has no production release trust anchor, notice-producing runtime package pipeline, CoreCLR host, registered compiler adapter, or project script execution.
+- The .NET Android smoke APKs remain local-only debug artifacts and are not redistributable runtime packages.
+
+Process and network handling:
+- No ADB service restart or network-setting changes were made.
+- Gradle ran with --no-daemon and stopped at build completion.

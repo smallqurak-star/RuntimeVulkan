@@ -8,7 +8,7 @@
 
 ## Vulkan 版本
 
-最低要求 Vulkan 1.0，启动时协商 loader 与物理设备可用版本，最高请求至 1.4。首版渲染器使用 Vulkan 1.0 基础 API 与 KHR surface/swapchain 扩展，不依赖新版本专属功能；着色器按 Vulkan 1.0 / SPIR-V 1.0 编译。用户的驱动不需要同时暴露 1.0 到 1.4 所有版本，支持其中任一兼容版本即可。
+最低要求 Vulkan 1.0，以 Vulkan 1.3 为当前主要开发目标；启动时协商 loader 与物理设备可用版本，兼容范围延伸至 1.4。首版渲染器使用 Vulkan 1.0 基础 API 与 KHR surface/swapchain 扩展，不依赖新版本专属功能；着色器按 Vulkan 1.0 / SPIR-V 1.0 编译。用户的驱动不需要同时暴露 1.0 到 1.4 所有版本，支持其中任一兼容版本即可。
 
 ## 环境
 

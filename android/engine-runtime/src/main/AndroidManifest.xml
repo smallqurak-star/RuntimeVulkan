@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:supportsRtl="true">
+        <meta-data
+            android:name="com.runtimevulkan.engine.PATCH_DATE"
+            android:value="${patchDate}" />
+        <service
+            android:name=".RuntimeEngineService"
+            android:exported="false"
+            android:process=":runtime" />
+    </application>
+</manifest>

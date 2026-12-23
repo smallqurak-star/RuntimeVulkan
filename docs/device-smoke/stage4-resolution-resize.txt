@@ -1,0 +1,26 @@
+Stage 4 Android Surface resize and swapchain extent check
+
+Device: V2417A, Android 16 / API 36, Mali-G720-Immortalis MC12
+Build: Android Debug APK, arm64-v8a
+Project: existing "My 3D Project"; scene data was not edited
+
+Baseline display override was absent. The landscape TextureView and Vulkan swapchain were 2800x1260.
+Temporarily set the Android display size to 1125x2500 (landscape app viewport 2500x1125), then reset it.
+
+Observed during reduction:
+- TextureView callback and JNI resize request: 2500x1125.
+- Android native window: 2500x1125.
+- Vulkan surface capabilities still reported currentExtent=2800x1260 at that callback.
+- The renderer selected the clamped TextureView extent and recreated the swapchain at 2500x1125.
+- Runtime diagnostics remained active; screenshot showed 47 FPS and the app remained responsive.
+
+Observed after restoring the display:
+- TextureView callback and JNI resize request: 2800x1260.
+- Android native window: 2800x1260.
+- Vulkan capabilities briefly still reported currentExtent=2500x1125.
+- The renderer recreated the swapchain at 2800x1260 and continued rendering.
+- `adb shell wm size` returned to Physical size 1260x2800 with no override; the app process remained alive.
+
+This device/driver reports a one-resize-old `currentExtent` briefly during TextureView buffer changes. The Android backend uses the current view-pixel dimensions, clamped to the surface min/max, and separately reports Surface and Swapchain extents. Evidence: `stage4-resolution-resize-final.png` and `stage4-runtime-diagnostics-final.png`.
+
+Limitations: this is a display-size override on one Android 16 device, not physical rotation coverage, API 31 coverage, low-memory pressure, or a real driver-reported Vulkan fault.

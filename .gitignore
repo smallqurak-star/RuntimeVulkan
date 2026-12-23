@@ -13,3 +13,15 @@ cmake-build-*/
 *.dll
 *.log
 *.spv
+/android/.gradle/
+/android/local.properties
+/android/**/build/
+# Ignore generated Android, .NET, and native build trees
+bin/
+obj/
+.cxx/
+*.apk
+*.aab
+
+# Ignore Gradle caches
+.gradle/

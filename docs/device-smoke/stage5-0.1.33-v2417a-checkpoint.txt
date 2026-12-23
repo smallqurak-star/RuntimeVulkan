@@ -1,0 +1,52 @@
+RuntimeVulkan Stage 5 continuation checkpoint
+Date: 2026-12-08
+Device: V2417A / serial 10CF4B10ZD002U8
+Application: com.runtimevulkan.android
+
+Build identity
+--------------
+APP version: 0.1.33
+APP versionCode: 34
+Engine version: 0.1.33
+Engine versionCode: 34
+App patch revision: r33
+Engine patch revision: r31
+Debug APK SHA-256: CA624B58E46F5FF357ECB3FC15B2276B92FAB1D301C078EE9E02B16209D30813
+Unsigned Release APK SHA-256: 3C665307DCB1C0D893025D9FC0E533323E03AEA294077D7CCC7421B8DA0E98E2
+Engine patch SHA-256: 44D7A97485B04FE3D334534A3ED66C3D7369170B56280122ACDEFCD04D670EB6
+
+Build and test evidence
+-----------------------
+- :app:testDebugUnitTest passed with 97 JVM tests.
+- Android native Debug build passed.
+- Debug APK, unsigned Release APK, and engine patch packaging passed.
+- Gradle was stopped with gradlew.bat --stop after the build; jps showed only Jps.
+- The Debug APK was installed on V2417A without restarting ADB and without changing network configuration.
+- Package inspection reported versionCode 34 and versionName 0.1.33.
+
+Stage 5 implementation in this checkpoint
+------------------------------------------
+- `ScriptCompilerRegistry` explicitly registers adapters by their descriptor `runtimeId`.
+- `ProjectScriptRuntime.NONE` returns `SKIPPED` with an informational diagnostic and does not invoke an adapter.
+- `ProjectScriptRuntime.MANAGED_ADAPTER` requires a matching registered runtime ID; otherwise the service returns
+  `SCRIPT_COMPILER_UNAVAILABLE` during validation before loading or invoking external code.
+- Duplicate runtime IDs are rejected. The registry does not scan arbitrary files or load a runtime.
+- No CLR, Mono, CoreCLR, C# compiler, assembly loader, debugger, or hot reload is bundled or invoked.
+
+Physical V2417A evidence
+-----------------------
+- The editor reopened in landscape after installation.
+- A non-saving single-pointer upward orbit changed the camera view while the expanded world-origin grid remained present.
+- World y=0, depth-tested scene occlusion policy, origin axes, XYZ labels, and arrowheads remained visible:
+  - stage5-0.1.33-v2417a-home-20261208.png
+  - stage5-0.1.33-v2417a-editor-20261208.png
+  - stage5-0.1.33-v2417a-up-swipe-grid-20261208.png
+- No scene was saved or replaced during this check.
+
+Known limits and next task
+--------------------------
+- Stock ADB input on this device cannot inject physical two-finger events; physical multi-touch, pointer transitions,
+  close pinch, physical gizmo/ring drags, safe-area/layout-width acceptance, real rotation, real low-memory recovery,
+  and real driver-fault coverage remain open.
+- The next Stage 5 increment must select and pin a real managed runtime/compiler implementation, define its package,
+  license, ABI, and deployment contract, and only then expose gameplay script execution. The registry is not that runtime.

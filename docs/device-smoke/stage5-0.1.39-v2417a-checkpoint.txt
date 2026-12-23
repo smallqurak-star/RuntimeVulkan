@@ -1,0 +1,44 @@
+Stage 5 .1.39 V2417A checkpoint
+Date: 2026-12-08
+
+Build identity
+- APP: 0.1.39, versionCode 40, patch revision r39.
+- Built-in engine: 0.1.39, versionCode 40, patch revision 37.
+- Patch date: 2026-12-08.
+- Debug APK SHA-256: CC91B9A5B207794D32F298C5031FC0EA6D2621D1E599401669CC480A5BE64B27.
+- Engine patch runtimevulkan-engine-0.1.39-37.rvengine SHA-256:
+  5541E885A0CA25A05D37E7B8A62FBA0AA1CB3F422C37C7A8945989A607308A73.
+
+Validation
+- Offline Gradle tasks: :app:testDebugUnitTest, :app:assembleDebug, and
+  :engine-runtime:packageEnginePatch.
+- Result: BUILD SUCCESSFUL.
+- JVM suite: 125 tests, 0 failures, 0 errors, 1 skip. The skipped test needs
+  Windows symlink creation, which the current host does not permit.
+- Native Android Debug libraries were built for arm64-v8a and x86_64.
+- The .rvengine output uses the local Debug signing key and is not a release
+  artifact.
+- The .rvpackage verifier has nine tests using ephemeral generated RSA keys.
+  No production trust anchor is configured.
+
+Device and data check
+- Device: V2417A, serial 10CF4B10ZD002U8, arm64-v8a.
+- Installed with adb install -r using the already-running ADB service.
+- Package reports versionName 0.1.39 and versionCode 40.
+- MainActivity is the top resumed Activity.
+- Scene hashes before and after installation:
+  0614bcd1-9d55-4c31-b67b-301db0e47a55/Scenes/Main.scene
+  3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450
+  e941d760-2f0f-4f4a-83dd-87be768a0ccb/Scenes/Main.scene
+  5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+- The separate .NET smoke app was removed after its earlier test.
+- ADB remains connected. No ADB server restart or network-setting change was
+  performed. No Java or Gradle process remains after the build.
+- No new screenshot was captured because the editor UI did not change; the
+  device check covers installation, launch, and saved-project preservation.
+
+Historical next step as of `.1.39` (completed in `.1.40`)
+- Implement bounded extraction into a versioned private directory, an atomic
+  active-package pointer, and rollback tests. Add required license notices to
+  the package producer and keep product script execution disabled until the
+  release trust key and native runtime/compiler host are connected.

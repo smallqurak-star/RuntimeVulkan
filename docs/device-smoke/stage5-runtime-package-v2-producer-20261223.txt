@@ -1,0 +1,31 @@
+Stage 5 signed runtime package producer v2
+Date: 2026-12-23
+Scope: offline tools-only producer; no package installed in RuntimeVulkan
+
+Source inputs:
+  runtime package: Microsoft.NETCore.App.Runtime.android-arm64 11.0.1
+  source SHA-256: 1dff3d2fe49fbcfc298399eaee44dd4e7c19a47bebcdcfd701831f2cc30f5a71
+  host-root: copied from the same pinned NuGet runtime tree
+
+Producer command mode:
+  --abi arm64-v8a
+  --host-root <temporary native/framework root>
+
+Result:
+  manifest: RVPKG-MANIFEST-2
+  hostLayout: android-coreclr-v1
+  host files: 191
+  ZIP entries: 196
+  package size: 126,404,951 bytes
+  package SHA-256: 5143F499F48EC383345EE5B76EF007A31229B10AB370A4779D95029DEA0235F8
+  manifest SHA-256: 9ef829dc98d343150e8be314b1da9c1fcb1a7e49788979d1a025c02263fbf485
+
+Required records observed:
+  CORECLR -> runtime-host/arm64-v8a/native/libcoreclr.so
+  CORELIB -> runtime-host/arm64-v8a/native/System.Private.CoreLib.dll
+
+The producer collects only native `.so` files and framework `.dll`/`.json`
+files. `System.Private.CoreLib.dll` is emitted beside `libcoreclr.so`; the
+optional bridge directory remains available but is not required by the proven
+Activity probe. The temporary package, host-root, and ephemeral signing key
+were removed after the check. No production public key is embedded or pinned.

@@ -1,0 +1,65 @@
+.NET Android CoreCLR packaging and device smoke
+Date: 2026-12-08 (client timezone Asia/Shanghai)
+
+Environment
+- SDK selected by tools/dotnet-runtime-smoke/global.json: 11.0.101
+- Installed workload: android, manifest/runtime pack 37.2.31/11.0.100
+- JDK: Microsoft OpenJDK 21.0.13.0.2
+- Android SDK platforms: android-37.0 and android-37.2
+- Build-tools present: 34.0.0, 36.0.0, 36.1.0
+- Project TFM: net11.0-android; RIDs: android-arm64 and android-x64
+- PublishAot=false; PublishReadyToRun=false
+- Restore succeeded; both Release APK publishes completed
+
+Signed APK artifacts
+- arm64-v8a: 10,635,096 bytes
+  SHA-256 35FA3BA27CB2B35E884784A5F2E282D17559170903D25A27C752946ED82703B3
+- x86_64: 10,635,096 bytes
+  SHA-256 EB0EA2A8947FBF001EA48055181C41E35FEC189C103C54DE9818AC34E8901489
+- Both pass apksigner v3 verification.
+- Both use Android Debug certificate SHA-256
+  069ee53874d7568838f7d5dc63c2af50022b1524b306e6516f1f2292dfb8d2da.
+- This is a test/debug signature, not the RuntimeVulkan release signing key.
+
+Native APK entries
+- arm64-v8a/libcoreclr.so
+  a82948f9957904bdacf5a31455ead586684b147b442b0b4ba43e6aebf98e9bd3
+- arm64-v8a/libclrjit.so
+  fedd90852426b434b6360fca7c31f9676735f9ebd763ea24260cebb514d5dc43
+- arm64-v8a/libmonodroid.so
+  cfe98332f4420700519050c49686ffdd717add84521a783fa556be7cec41c736
+- arm64-v8a/libassembly-store.so
+  4f623e02fe35774400741dfd96a352289e59d05190b371cd1abe01755b79955a
+- x86_64/libcoreclr.so
+  4ede95276ead652e4af3bc87e2e7ba40a34e109a80426672cf3d7d0f37e4aac7
+- x86_64/libclrjit.so
+  b0352a287d9bf5f0803a236b7d07510e6041e4a1e794800c538d90ec82f0af14
+- x86_64/libmonodroid.so
+  cb6c26610ecd23989bbd3b01163ce848dd30f4854f681e50864e54eb0ea7e877
+- x86_64/libassembly-store.so
+  a9de616d310f1d81d119c6fdeadc0e0a01aca3e98954674270a10124c15221e3
+
+License evidence
+- Microsoft.Android.Sdk.Windows/37.2.31/LICENSE.TXT SHA-256
+  CFC21F5E8BD655AE997EEC916138B707B1D290B83272C02A95C9F821B8C87310
+- Microsoft.Android.Sdk.Windows/37.2.31/THIRD-PARTY-NOTICES.TXT SHA-256
+  D3E41BD50B15FAA3C403532BB601C28A3F93BC8DE6D7C02C316872182BE435A6
+- Runtime NuGet package metadata for arm64/x64 version 11.0.1 points to MIT.
+- Neither APK contains a license/notice file. Keep them as local smoke outputs;
+  add and review required license texts before making an engine runtime package.
+
+Physical device check
+- Device: V2417A, serial 10CF4B10ZD002U8, ABI arm64-v8a
+- Package: com.runtimevulkan.android.runtimesmoke, version 1.0.0, target API 37
+- Installed as a separate package and launched. The C# Activity rendered
+  "CoreCLR Android package smoke"; its process was present and the UI hierarchy
+  reported that TextView. The screenshot is
+  dotnet-android-runtime-smoke-v2417a-20261208.png.
+- RuntimeVulkan remains version 0.1.38/versionCode 39; its project data was not
+  accessed by the smoke app. This does not test C++ engine-host integration,
+  script compilation inside RuntimeVulkan, debugging, hot reload, or .rvpackage
+  signature verification.
+
+Build warnings
+- XA0033 reports that the Android tool could not parse the Microsoft JDK
+  version string 21.0.13.0.2. The JDK is present and both builds succeeded.

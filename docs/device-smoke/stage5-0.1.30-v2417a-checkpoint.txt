@@ -1,0 +1,45 @@
+Stage 5 physical checkpoint
+Date: 2026-12-08 (Asia/Shanghai)
+Device: V2417A / serial 10CF4B10ZD002U8
+ADB policy: reused the existing online ADB service; no adb restart/reconnect command was issued and no network configuration was changed.
+
+Build:
+- APP / built-in engine: 0.1.30
+- versionCode: 31
+- app patch revision: r30
+- engine patch revision: 28
+- debug APK: android/app/build/outputs/apk/debug/app-debug.apk
+- unsigned release APK: android/app/build/outputs/apk/release/app-release-unsigned.apk
+- engine patch: android/engine-runtime/build/outputs/engine-patch/runtimevulkan-engine-0.1.30-28.rvengine
+- debug APK SHA-256: AA6A48A3615A28A1D2E6EE3A3BEDA07404A4CF0B9E608244F28359EBA00F758D
+- unsigned release APK SHA-256: 575A9909403E125E44A52BDB1F126DE7E644A946990AD40E9FF2CE9B9B3CFA6F
+- engine patch SHA-256: 79067189D1D84BB881CE740B757413DACD33001949438191B8F364893D084D00
+
+Build and test results:
+- :app:testDebugUnitTest: passed (49 Android JVM tests)
+- :app:assembleDebug: passed
+- :app:assembleRelease: passed
+- :engine-runtime:externalNativeBuildDebug: passed for arm64-v8a and x86_64
+- :engine-runtime:packageEnginePatch: passed
+- gradlew.bat --stop: executed; jps shows only Jps
+
+Stage 5 project configuration:
+- ProjectRecord/project.json manifest schema is 3.
+- `scriptRuntime` is `none` by default or `managed-adapter` as an explicit reserved choice.
+- Schema 1/2 manifests migrate to schema 3 with `none`.
+- Duplicate, ZIP export/import and repository tests preserve the selected value.
+- Step 3 of the project creation wizard shows both choices on the physical device; no project was created during the check.
+- Evidence: stage5-0.1.30-script-config-runtime-options-20261208.png.
+
+Physical viewport evidence:
+- Installed APK and opened the editor without changing or saving Main.scene.
+- Initial editor view: stage5-0.1.30-v2417a-editor-20261208.png
+- Real single-pointer upward orbit: stage5-0.1.30-v2417a-up-swipe-grid-20261208.png
+- Real single-pointer left orbit: stage5-0.1.30-v2417a-left-swipe-grid-20261208.png
+- Grid remains visible in close/horizontal views after the 65-lines-per-axis correction.
+- World y=0, depth-tested scene occlusion, origin axes, XYZ labels and arrowheads remain visible.
+
+Known limits:
+- Stock ADB shell input on this phone injects only one pointer; physical two-finger, pointer-transition and close-pinch acceptance remain open.
+- Physical gizmo/ring drag, rotation, memory-pressure and real driver-fault acceptance remain open.
+- Stage 5 is foundation/configuration only: no CLR/Mono/CoreCLR runtime, compiler, debugger or hot reload is shipped yet.

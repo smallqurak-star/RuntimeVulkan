@@ -1,0 +1,43 @@
+RuntimeVulkan Stage 5 device checkpoint
+Date: 2026-12-08
+Device: V2417A / serial 10CF4B10ZD002U8 / arm64-v8a
+ADB service: existing server reused; not restarted
+
+Application and engine versions:
+- APP: 0.1.41, versionCode 42, app patch revision r41
+- Built-in engine: 0.1.41, versionCode 42
+- Engine patch: 0.1.41-39
+- Patch date: 2026-12-08
+
+Build artifacts:
+- Debug APK: android/app/build/outputs/apk/debug/app-debug.apk
+- Debug APK SHA-256: B7FEF880A2D6EDEB1160DA49A23E9B5916D9AA8E412CC26E4B6DE6954D1B2EB3
+- Engine patch: android/engine-runtime/build/outputs/engine-patch/runtimevulkan-engine-0.1.41-39.rvengine
+- Engine patch SHA-256: 72FADBB98483992D01FFB6E1D341600D90625FBBDA1400FB356D5539D1ABE7E8
+
+Validation:
+- :app:testDebugUnitTest: 132 tests, 0 failures, 0 errors, 2 skipped because Windows did not permit the symlink fixtures.
+- :app:assembleDebug passed.
+- Android native Debug build passed for arm64-v8a and x86_64.
+- :engine-runtime:packageEnginePatch passed.
+- Device package inspection: versionName 0.1.41, versionCode 42, primaryCpuAbi arm64-v8a.
+- RuntimeVulkan launched after adb install -r; the existing ADB server remained online.
+- Gradle used --no-daemon and no Java/Gradle process remained after completion.
+- No project scene was edited or saved.
+
+Scene data before and after installation:
+- files/projects/0614bcd1-9d55-4c31-b67b-301db0e47a55/Scenes/Main.scene
+  SHA-256: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450
+- files/projects/e941d760-2f0f-4f4a-83dd-87be768a0ccb/Scenes/Main.scene
+  SHA-256: 5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+
+Stage 5 change in this increment:
+- Install and rollback both validate the active-pointer directory path beneath the private package root and reject symbolic-link traversal.
+- Runtime/compiler pin identity, version, ABI, and path-segment lengths are checked before storage is touched; version syntax matches archive verification rules.
+- A script ABI upgrade can activate the new verified package. An old active package with an incompatible script ABI is not retained as a rollback target, preventing a permanent upgrade deadlock.
+- Seven installer transaction tests cover verified install, version switch/rollback, pointer-write failure, bad signature, ABI migration, invalid policy path, and symlink rejection when supported by the test host.
+- The installer still accepts a public key as constructor input; no APK-pinned production trust anchor or notice-complete package producer exists. No CoreCLR host or managed project script execution is integrated.
+
+Process and network handling:
+- No ADB service restart or network-setting changes were made.
+- Gradle ran with --no-daemon and stopped at build completion.

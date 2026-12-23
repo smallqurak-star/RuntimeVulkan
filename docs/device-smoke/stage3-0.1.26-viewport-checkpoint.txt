@@ -1,0 +1,47 @@
+Stage 3 viewport checkpoint
+Patch date: 2026-12-08
+APP/engine: 0.1.26, versionCode 27
+App patch revision: r26
+Engine patch revision: r24
+
+Source changes
+- The production viewport gesture coroutine is no longer keyed to the changing scene object list.
+- A gizmo drag remains active through scene recompositions; cancellation closes the transform transaction exactly once.
+- Object tap picking reads the latest scene, camera, and selection callback after recomposition.
+- The pointer-count test fixture starts at pitch 0.5, inside the production 0.12..1.35 range.
+
+Build and automated validation
+- :app:testDebugUnitTest: 81/81 passed.
+- :app:assembleDebug: passed.
+- :app:assembleDebugAndroidTest: passed after the viewport fixture correction.
+- :app:assembleRelease: passed (unsigned release artifact).
+- :engine-runtime:externalNativeBuildDebug: passed.
+- :engine-runtime:packageEnginePatch: passed.
+- ViewportTouchInputUiTest: 9/9 passed on RuntimeVulkan_API31 (API 31, x86_64, SwiftShader), including selected-object cancellation, Rotate-ring drag, Scale-axis drag, and exactly-once transaction close.
+- Full instrumentation suite: 18/18 passed on emulator-5554, using an explicit serial. V2417A was not selected for instrumentation.
+- No ADB server restart or network configuration change was performed.
+
+Artifacts
+- Debug APK: android/app/build/outputs/apk/debug/app-debug.apk
+- Debug APK SHA-256: A157C22800D586B99BBB1C08A375FFC844930FB36E8553FB229AAC788703C6E3
+- Unsigned Release APK SHA-256: 5433781D5A7E6B40463BFE6C95EB5A88C2A47814CA51754490FB9416B0C2C7B7
+- Engine patch: android/engine-runtime/build/outputs/engine-patch/runtimevulkan-engine-0.1.26-24.rvengine
+- Engine patch SHA-256: 9EABD1A9282C28DDECF42B09497ED8F499C2ECD020572EBABF9B8380A9FA3A7
+
+V2417A data-preservation check
+- Device: V2417A / 10CF4B10ZD002U8, Android 16/API 36, arm64-v8a.
+- Installed app version: 0.1.26, versionCode 27.
+- Main.scene SHA-256 after install/open: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450.
+- MainActivity was resumed and the editor was open.
+- A single-pointer left swipe in blank viewport space changed the orbit view without saving a scene transform.
+- A large upward swipe moved the grid toward the horizon without flipping the camera. No scene transform was saved.
+- Main.scene SHA-256 after both swipes: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450.
+- The origin-centered sphere cannot visually prove the projected direction of an off-center object; production-input AVD tests cover horizontal and vertical direction.
+- No phone instrumentation was run. The up-swipe screenshot in this checkpoint was captured on .1.26; older .1.25 up-swipe evidence remains separately historical.
+- Screenshots: stage3-0.1.26-editor-installed.png, stage3-0.1.26-editor-open.png, stage3-0.1.26-after-left-swipe.png, stage3-0.1.26-after-up-swipe.png.
+- Additional live-device UI check on 2026-12-08 reused the already-running ADB service. The Rotate tool was selected on V2417A and the three projected rotation rings appeared; the UI was returned to Layout A, Move, World axes, and the Resources panel. No gizmo was dragged and no scene save was requested. The saved Main.scene hash was rechecked afterward and remained `3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450`.
+- Additional screenshots: `stage3-0.1.26-v2417a-live-20261208.png`, `stage3-0.1.26-v2417a-rotate-tool-20261208.png`, and `stage3-0.1.26-v2417a-final-world-20261208.png`. These prove viewport and ring visibility only, not physical ring hit/drag behavior.
+
+Stage status
+- Stage 3 remains open for physical two-finger and pointer-transition checks, gizmo/ring drag accuracy, close zoom, safe areas, alternate viewport widths, and touch false-hit acceptance.
+- Stage 4 remains open for physical rotation, real memory-pressure recovery, and real driver-reported fault coverage.

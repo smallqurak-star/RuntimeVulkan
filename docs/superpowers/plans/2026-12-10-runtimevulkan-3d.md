@@ -2,18 +2,19 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a clean, blank-by-default 3D editor/runtime foundation for individual and enterprise projects, using Vulkan 1.0 as the minimum and negotiating support through Vulkan 1.4.
+**Goal:** Build a clean, blank-by-default 3D editor/runtime foundation for individual and enterprise projects, with a Vulkan 1.0 minimum, Vulkan 1.3 as the primary development target, and compatibility through Vulkan 1.4.
 
-**Architecture:** Keep portable engine state and deterministic systems in `runtime_core`; isolate Win32, Vulkan, and XAudio2 in `runtime_editor`. Use generation-checked runtime handles, an explicit text scene format, fixed-step simulation, a perspective 3D camera, depth-tested mesh rendering, and a Vulkan-rendered editor overlay. No demo scene or demo assets ship with the project.
+**Architecture:** Keep portable engine state and deterministic systems in `runtime_core`; isolate Win32, Vulkan, and XAudio2 in `runtime_editor`. Use generation-checked runtime handles, a versioned scene format, fixed-step simulation, a perspective 3D camera, depth-tested mesh rendering, and a Vulkan-rendered editor overlay. No demo scene or demo assets ship with the project.
 
-**Tech Stack:** C++20, CMake, MSVC/Windows SDK, Win32, Vulkan-Headers, runtime-loaded `vulkan-1.dll`, SPIR-V 1.0 shaders, XAudio2, CTest.
+**Tech Stack:** C++20, CMake, MSVC/Windows SDK, Vulkan-Headers, runtime-loaded `vulkan-1.dll`, SPIR-V 1.0 shaders, XAudio2, CTest.
 
 **Spec:** `docs/RUNTIME-DESIGN.md`
 
 ## Global Constraints
 
-- Vulkan 1.0 is the minimum supported API; loader and physical-device API versions are negotiated and capped at Vulkan 1.4.
-- Rendering shaders target Vulkan 1.0 / SPIR-V 1.0 and use Vulkan 1.0 core functionality plus required KHR surface/swapchain extensions.
+- Vulkan 1.0 is the minimum supported API; Vulkan 1.3 is the primary development target; compatibility extends through Vulkan 1.4.
+- Loader and physical-device API versions are queried; requested API version is never lower than 1.0 or higher than 1.4.
+- Rendering shaders target Vulkan 1.0 / SPIR-V 1.0 and renderer calls use Vulkan 1.0 core functionality plus required KHR surface/swapchain extensions.
 - Engine world coordinates are right-handed, meters, +Y up; rotations are radians internally; simulation uses seconds; Vulkan depth uses 0..1.
 - The initial workspace is blank; no demo scenes, demo meshes, demo audio, or demo assets are installed or copied into the product.
 - Tests may generate temporary fixtures and must clean them up.
@@ -27,44 +28,71 @@
 - Modify: `runtime/include/runtime/*.hpp`
 - Create: `runtime/src/*.cpp`
 - Modify: `tests/runtime_core_tests.cpp`
-- Modify: `assets/scenes/runtime.scene` (remove bundled demo)
+- Ensure: no bundled demo scene/assets
 - Test: `runtime_core_tests` through CTest
 
 **Interfaces:**
-- Provide `Vec3`, quaternion or documented Euler rotation, `Transform3D`, perspective `Camera`, 3D mesh/collider components, generation-checked `Entity` and `AssetHandle`, fixed-step `Scheduler`, input edge state, asset lifetime management, scene load/save, animation, diagnostics, and render snapshots.
+- Provide `Vec3`, documented Euler rotation in radians, `Transform`, perspective `Camera`, 3D mesh/collider components, generation-checked `Entity` and `AssetHandle`, fixed-step `Scheduler`, input edge state, asset lifetime management, scene load/save, transform animation, diagnostics, audio interface, and render snapshots.
 - Scene and project creation start empty; scene tests construct temporary fixtures.
 
-- [ ] Write 3D contract tests for vector/quaternion/matrix and perspective behavior.
+- [ ] Write 3D contract tests for vector/matrix and perspective behavior.
 - [ ] Verify stale entity and asset handles fail after slot reuse.
 - [ ] Verify deterministic fixed-step scheduling and capped catch-up.
 - [ ] Verify 3D collider response, animation tracks, input press/release edges, safe asset paths, and scene round-trip.
-- [ ] Run the focused tests and confirm they fail for missing 3D contracts.
+- [ ] Run focused tests and confirm they fail for missing 3D contracts.
 - [ ] Implement the portable core to satisfy the tests.
-- [ ] Run all core tests and inspect the build output.
+- [ ] Run all core tests and inspect build output.
 
-### Task 2: Build the blank-by-default Vulkan editor host
+### Task 2: Add Vulkan API version negotiation
+
+**Files:**
+- Create: `editor/include/runtime_editor/vulkan_version.hpp`
+- Create: `editor/src/vulkan_version.cpp`
+- Create: `tests/vulkan_api_version_tests.cpp`
+
+**Interfaces:**
+- Provide Vulkan-compatible packed-version parsing/comparison, loader negotiation with 1.0 fallback when `vkEnumerateInstanceVersion` is unavailable, a 1.4 upper cap, and physical-device compatibility checks.
+- Keep this helper free of Vulkan headers so tests do not require a GPU or SDK.
+
+- [ ] Write tests for 1.0–1.4 versions, above-cap clamping, unavailable enumeration fallback, and rejecting devices below 1.0.
+- [ ] Verify tests fail before the implementation.
+- [ ] Implement the version utility and run its focused tests.
+
+### Task 3: Add the Win32 window and input-event adapter
+
+**Files:**
+- Create: `editor/include/runtime_editor/window.hpp`
+- Create: `editor/src/window_win32.cpp`
+
+**Interfaces:**
+- Expose a resizable HWND, queued close/resize/key/mouse/focus events, and a message pump for the editor application.
+- Keep window/platform details inside `runtime_editor`.
+
+- [ ] Implement safe HWND association and teardown, message queueing, and resize reporting.
+- [ ] Compile the platform source with the installed Windows SDK.
+- [ ] Verify window event creation and keyboard/mouse input manually after editor integration.
+
+### Task 4: Build the blank-by-default Vulkan 3D editor
 
 **Files:**
 - Create: `editor/include/runtime_editor/*.hpp`
 - Create: `editor/src/*.cpp`
 - Modify: `assets/shaders/*`
 - Modify: `CMakeLists.txt`
-- Test: editor Vulkan smoke mode
 
 **Interfaces:**
-- `EditorHost` owns a resizable Win32 window and initializes Vulkan through the system loader.
-- API negotiation chooses the highest supported version up to 1.4, falling back to 1.0 when `vkEnumerateInstanceVersion` is unavailable; code paths use 1.0 APIs and required extensions unless a capability was explicitly checked.
-- A Vulkan 1.0-compatible pipeline draws depth-tested 3D primitives and a 2D editor overlay; UI text is rendered through a Vulkan texture atlas.
-- Editor starts with an empty world and supports new/open/save scene, object creation/deletion/selection, transform editing, play/stop/step, viewport camera controls, and visible diagnostics.
+- `EditorHost` owns the resizable window and initializes Vulkan through the system loader.
+- Request the lesser of loader support and Vulkan 1.4, report the selected version, and require only Vulkan 1.0 rendering functionality plus KHR Win32 surface/swapchain extensions.
+- A Vulkan 1.0-compatible pipeline draws depth-tested 3D primitives and a 2D editor overlay; text rasterization may use a CPU glyph atlas, but the final UI composition is rendered through Vulkan.
+- Start with an empty world. Provide new/open/save scene, object create/delete/select, transform editing, play/stop/step, viewport camera controls, and diagnostics.
 
-- [ ] Write testable API-version selection tests before the Vulkan host implementation.
-- [ ] Confirm version selection clamps at 1.4 and falls back to 1.0 when enumeration is unavailable.
-- [ ] Implement loader/version/device/extension checks and error reporting.
-- [ ] Implement swapchain, depth image, frame synchronization, 3D mesh draw, and Vulkan overlay.
-- [ ] Implement blank editor workflow and scene persistence.
-- [ ] Build and run the actual Windows editor, then use it through the complete blank-project workflow.
+- [ ] Compile shaders for Vulkan 1.0 / SPIR-V 1.0.
+- [ ] Implement loader/instance/device/extension checks and useful error messages.
+- [ ] Implement swapchain, depth image, frame synchronization, 3D mesh drawing, and Vulkan overlay.
+- [ ] Implement the blank editor workflow and scene persistence.
+- [ ] Run the Windows editor and test a complete user journey.
 
-### Task 3: Complete runtime service wiring and end-to-end verification
+### Task 5: Wire runtime services and complete end-to-end verification
 
 **Files:**
 - Modify: `runtime/src/engine.cpp`, `editor/src/application.cpp`, `editor/src/xaudio2_audio.cpp`
@@ -72,8 +100,8 @@
 - Test: CTest, Vulkan smoke test, full manual editor journey
 
 - [ ] Wire animation, physics, audio, input, resources, rendering, and diagnostics into play/stop lifecycle.
-- [ ] Implement XAudio2 device initialization and a small generated test tone (no bundled audio asset).
-- [ ] Configure and build using the installed Visual Studio generator; document exact commands.
-- [ ] Run all CTest checks and the Vulkan 1.0-path smoke test on the available device.
-- [ ] Manually create a blank project, add a 3D object, edit and save its transform, close/reopen it, run/stop/step the world, inspect diagnostics, and close cleanly.
-- [ ] Record any unsupported GPU/driver combinations and distinguish runtime-tested behavior from version-negotiation coverage.
+- [ ] Implement XAudio2 lifecycle and a generated test tone (no bundled audio asset).
+- [ ] Configure and build with the installed Visual Studio generator; document exact commands.
+- [ ] Run all CTest checks and the Vulkan smoke path on the available device.
+- [ ] Manually open a blank project, create a scene and 3D object, edit and save its transform, close/reopen it, run/stop/step the world, inspect diagnostics, and close cleanly.
+- [ ] Record which version paths were exercised on hardware and which were validated by version-negotiation tests.

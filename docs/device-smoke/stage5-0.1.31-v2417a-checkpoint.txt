@@ -1,0 +1,54 @@
+RuntimeVulkan Stage 5 continuation checkpoint
+Date: 2026-12-08
+Device: V2417A / serial 10CF4B10ZD002U8
+Application: com.runtimevulkan.android
+
+Build identity
+--------------
+APP version: 0.1.31
+APP versionCode: 32
+Engine version: 0.1.31
+Engine versionCode: 32
+App patch revision: r31
+Engine patch revision: r29
+Debug APK SHA-256: BBD5641E9C3505469C3851B0BC1E8F7086441E77561F915CC7FE8B805C1D24B2
+Unsigned Release APK SHA-256: 198FAE7A4C1D9573A788D5FD4E1A12AEA361BBC20CB10E94F967CF604F84F36C
+Engine patch SHA-256: 6C7FF9CEA7378A46389B6C4F6901D479FE1AFE6B9A6E2901A21CEAA6293EAA13
+
+Build and test evidence
+-----------------------
+- :app:testDebugUnitTest passed with 65 JVM tests.
+- Android native Debug build passed.
+- Debug APK, unsigned Release APK, and engine patch packaging passed.
+- Gradle was stopped with gradlew.bat --stop after the build; no JDK daemon was intentionally left running.
+- The Debug APK was installed on V2417A without restarting ADB and without changing network configuration.
+
+Stage 5 implementation in this checkpoint
+------------------------------------------
+- The native C++20 runtime exposes a fixed-width C/C#-friendly script ABI and generation-checked handles.
+- NullScriptHost performs ABI/runtime negotiation and rejects a managed runtime that is not installed.
+- Project manifests persist the explicit script runtime selection in schema 3; native-only remains the default.
+- ScriptBuildPlanner discovers project-relative .cs and .dll inputs, rejects canonical path escapes,
+  records byte counts and SHA-256 values, creates a deterministic fingerprint, reports UP_TO_DATE,
+  and returns structured cancellation/failure diagnostics.
+- The planner is contract and planning infrastructure only. It does not compile C#, load assemblies,
+  execute managed code, provide a debugger, or perform hot reload.
+
+Physical V2417A evidence
+-----------------------
+- The editor reopened in landscape at 2800x1260.
+- A non-saving single-pointer upward orbit changed the view while the expanded world-origin grid
+  remained present. World y=0, depth-tested scene occlusion, origin axes, XYZ labels, and arrowheads
+  remained visible in the retained screenshots:
+  - stage5-0.1.31-v2417a-installed-20261208.png
+  - stage5-0.1.31-v2417a-editor-20261208.png
+  - stage5-0.1.31-v2417a-up-swipe-grid-20261208.png
+- No scene was saved or replaced during this check.
+
+Known limits and next task
+--------------------------
+- Stock ADB input on this device cannot inject physical two-finger events; physical multi-touch,
+  pointer transitions, close pinch, physical gizmo/ring drags, safe-area/layout-width acceptance,
+  real rotation, real low-memory recovery, and real driver-fault coverage remain open.
+- The next Stage 5 increment is a compiler-adapter interface plus transactional output and structured
+  diagnostic publication contract. CLR/Mono/CoreCLR and a C# compiler remain unselected and unimplemented.

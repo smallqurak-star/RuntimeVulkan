@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="840" viewBox="0 0 1580 840" role="img" aria-labelledby="title desc">
+  <title id="title">游戏运行控制面板与浮动菜单按钮状态</title>
+  <desc id="desc">左侧显示居中的控制面板，右上角有关闭按钮；右侧显示关闭后的全屏游戏，左上角圆形菜单按钮显示三秒后变为百分之五十不透明，并浮在游戏上层。</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14171b"/><stop offset="1" stop-color="#20252a"/></linearGradient>
+    <linearGradient id="game" x2="0" y2="1"><stop stop-color="#698692"/><stop offset="1" stop-color="#19282d"/></linearGradient>
+    <style>
+      .font{font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+      .title{fill:#f4f6f8;font-size:27px;font-weight:700}
+      .sub{fill:#aeb8c1;font-size:14px}
+      .label{fill:#e9eef2;font-size:18px;font-weight:650}
+      .tiny{fill:#c1cad0;font-size:10px}
+      .small{fill:#aeb7be;font-size:13px}
+      .line{stroke:#4a565e;stroke-width:1}
+    </style>
+    <g id="world">
+      <rect width="700" height="394" fill="url(#game)"/>
+      <circle cx="535" cy="91" r="40" fill="#c5d3b1" opacity=".78"/>
+      <path d="M0 233Q105 192 210 230T420 218T700 226V394H0Z" fill="#344c48"/>
+      <path d="M0 274Q125 232 250 268T500 260T700 267V394H0Z" fill="#263d3b"/>
+      <path d="M0 315Q145 273 290 312T560 299T700 310V394H0Z" fill="#1d3034"/>
+      <path d="M83 252l34-81 39 81M590 248l24-62 29 62" fill="#47635b"/>
+      <circle cx="351" cy="196" r="14" fill="#e1e6d9"/><path d="M342 212q9-9 19 0l10 34-8 4-8-19-2 38h-11l1-38-9 20-8-5 15-34z" fill="#8fd9c9"/>
+      <path d="M346 267l-7 38m23-38 8 38" stroke="#d8e0da" stroke-width="8" stroke-linecap="round"/>
+      <path d="M0 355H700" stroke="#9db0ae" stroke-opacity=".12"/>
+    </g>
+  </defs>
+  <rect width="1580" height="840" rx="28" fill="url(#bg)"/>
+  <text class="font title" x="48" y="56">运行控制：打开与关闭状态</text>
+  <text class="font sub" x="48" y="83">关闭面板后，菜单键悬浮在游戏画面之上；3 秒后保持显示并变为 50% 不透明度。</text>
+
+  <text class="font label" x="48" y="132">控制面板打开</text>
+  <text class="font label" x="822" y="132">控制面板关闭</text>
+  <g transform="translate(48 155)">
+    <rect width="700" height="394" rx="12" fill="#101518" stroke="#52616a"/><use href="#world"/>
+    <rect x="209" y="46" width="282" height="300" rx="14" fill="#252c32" stroke="#66737c"/>
+    <text class="font tiny" x="231" y="75" fill="#e8eef1">Running · Runtime Controls</text>
+    <rect x="454" y="56" width="25" height="25" rx="7" fill="#38434a"/>
+    <path d="M462 64l9 9m0-9-9 9" stroke="#f0f3f5" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M231 91H469" class="line"/>
+    <rect x="231" y="108" width="108" height="38" rx="7" fill="#4ecab3"/><text class="font tiny" x="263" y="132" fill="#10211e">Pause</text>
+    <rect x="348" y="108" width="121" height="38" rx="7" fill="#30383e" opacity=".62"/><text class="font tiny" x="377" y="132" opacity=".62">Step (paused)</text>
+    <rect x="231" y="156" width="238" height="34" rx="7" fill="#3a454c"/><text class="font tiny" x="332" y="178">Stop Runtime</text>
+    <rect x="231" y="205" width="238" height="46" rx="7" fill="#1c2227"/><text class="font tiny" x="245" y="224">Performance</text><text class="font tiny" x="245" y="241">60 FPS · 16.7 ms</text>
+    <rect x="231" y="261" width="238" height="46" rx="7" fill="#1c2227"/><text class="font tiny" x="245" y="280">Diagnostics</text><text class="font tiny" x="245" y="297">0 errors · 2 warnings</text>
+    <rect x="1" y="1" width="698" height="392" rx="12" fill="none" stroke="#52616a"/>
+  </g>
+  <g transform="translate(822 155)">
+    <rect width="700" height="394" rx="12" fill="#101518" stroke="#52616a"/><use href="#world"/>
+    <rect x="16" y="16" width="42" height="42" rx="21" fill="#172127" fill-opacity=".50" stroke="#dce6ea" stroke-opacity=".50" stroke-width="1.2"/>
+    <path d="M28 29H46M28 37H46M28 45H41" stroke="#f0f4f5" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+    <rect x="16" y="16" width="42" height="42" rx="21" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-dasharray="3 3"/>
+    <text class="font tiny" x="77" y="31" fill="#edf2f4">Floating menu</text>
+    <text class="font tiny" x="77" y="47" fill="#c7d0d5">50% opacity · overlay above game</text>
+    <rect x="1" y="1" width="698" height="392" rx="12" fill="none" stroke="#52616a"/>
+  </g>
+  <path d="M750 347H805" stroke="#79d8c5" stroke-width="2"/><path d="M799 340l8 7-8 7" fill="none" stroke="#79d8c5" stroke-width="2"/>
+  <rect x="48" y="581" width="1474" height="161" rx="14" fill="#242c32"/>
+  <text class="font label" x="75" y="619">按钮行为</text>
+  <circle cx="91" cy="666" r="7" fill="#79d8c5"/><text class="font small" x="111" y="671">面板打开时游戏继续运行，可点 Pause</text>
+  <circle cx="495" cy="666" r="7" fill="#79d8c5"/><text class="font small" x="515" y="671">左上角小圆菜单键立即出现</text>
+  <circle cx="956" cy="666" r="7" fill="#79d8c5"/><text class="font small" x="976" y="671">显示 3 秒后降为 50% 不透明度</text>
+  <text class="font sub" x="75" y="714">菜单键保持可见且位于游戏画面之上；点它重新打开控制面板。</text>
+</svg>

@@ -1,0 +1,39 @@
+Stage 3 viewport touch checkpoint
+Patch date: 2026-12-08
+Latest source/build: APP/engine 0.1.24, versionCode 25
+App patch revision: r24
+Engine patch revision: r22
+Physical device: V2417A, Android 16/API 36, arm64-v8a
+
+Build and automated validation
+- :app:testDebugUnitTest: 80/80 passed.
+- :app:assembleDebug: passed.
+- :app:assembleDebugAndroidTest: passed.
+- :app:assembleRelease: passed (unsigned release artifact).
+- :app:connectedDebugAndroidTest: 13/13 passed on RuntimeVulkan_API31 (API 31, x86_64, SwiftShader).
+- :engine-runtime:externalNativeBuildDebug: passed.
+- :engine-runtime:packageEnginePatch: passed.
+- Four viewport Compose tests send actual pointer events through the production modifier: horizontal orbit direction, vertical orbit direction, two-finger pan/pinch without yaw/pitch orbit, and single-to-two-to-single pointer rebaselining.
+- Pointer-transition test found that the first one-finger movement after down was discarded because the gesture tracker lacked a down-coordinate baseline. Production now seeds the tracker from `awaitFirstDown`; the regression passes.
+
+Artifacts
+- Debug APK SHA-256: 806DDA3FED09F126FD0663FEF5BD57860356EAA7FFEB834BA594F08882F11E40
+- Unsigned Release APK SHA-256: 644D197C281CE3019AE10FEE90565D00F8CEA2E6A1258C377340A82A894C1582
+- Engine patch SHA-256: EB8FBE0E9EBD83EDB109E329ECC500BFA4FA7875EE139FFAC21C0A05BBE78A47
+- `.1.24` APK and engine patch were built and tested; at this checkpoint `.1.24` had not yet been installed on V2417A.
+- V2417A's last verified install is APP/engine `.1.23`, versionCode 24. ADB has since re-enumerated the phone; `.1.24` installation is pending.
+- Current-project archive: `android/build/device-backup/stage3-before-app023-update-2026-12-08.tar`.
+- Extracted pre-install scene: `android/build/device-backup/stage3-before-app023-Main.scene`.
+- Screenshot: `docs/device-smoke/stage3-0.1.23-home.png`.
+
+Project preservation
+- V2417A `Main.scene` SHA-256 before `.1.23` install: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450
+- V2417A `Main.scene` SHA-256 after `.1.23` install/open: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450
+- No editor input was injected and no project file was saved during this checkpoint.
+- An older recovery artifact had a different scene hash; it was retained and not imported to replace the current project.
+
+Physical touch status
+- Not tested at this checkpoint. After `.1.23` install and screenshot capture, V2417A repeatedly became ADB-offline.
+- ADB server recovery failed with `failed to create fdevent interrupt socketpair: no buffer space`; after stopping the API 31 emulator, ADB no longer listed V2417A. The device has now re-enumerated; subsequent install/gesture outcomes must be recorded separately.
+- Screenshots establish app/editor display only, not orbit, pan, pinch, pointer transitions, or gizmo behavior.
+- Next: restore/reauthorize ADB; verify the current scene hash; install `.1.24`; then test left/right and up/down orbit, two-finger pan/pinch and pointer transitions without dragging gizmos or saving the scene.

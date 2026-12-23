@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="790" viewBox="0 0 1880 790" role="img" aria-labelledby="title desc">
+  <title id="title">项目模式必选页排版对比</title>
+  <desc id="desc">新建项目时选择 Android 独立项目或 Android 与 Windows 互通项目的三种横屏布局。</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14171b"/><stop offset="1" stop-color="#20252a"/></linearGradient>
+    <style>
+      .font{font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+      .title{fill:#f4f6f8;font-size:28px;font-weight:700}
+      .sub{fill:#aeb8c1;font-size:15px}
+      .option{fill:#e9eef2;font-size:20px;font-weight:650}
+      .caption{fill:#aeb8c1;font-size:14px}
+      .small{fill:#c5cdd3;font-size:10px}
+      .tiny{fill:#b9c3ca;font-size:8px}
+      .micro{fill:#aeb7be;font-size:7px}
+      .panel{fill:#20262c;stroke:#39424a;stroke-width:1}
+      .head{fill:#293139}
+      .card{fill:#1c2227;stroke:#3b454d;stroke-width:1.2}
+      .selected{fill:#253e3a;stroke:#4ecab3;stroke-width:1.2}
+      .line{stroke:#3b454e;stroke-width:1}
+    </style>
+    <g id="androidIcon">
+      <rect x="7" y="8" width="42" height="53" rx="8" fill="#79d8c5"/>
+      <rect x="12" y="14" width="32" height="38" rx="4" fill="#20332f"/>
+      <circle cx="20" cy="20" r="2" fill="#79d8c5"/><circle cx="36" cy="20" r="2" fill="#79d8c5"/>
+      <path d="M20 33h16M20 40h12" stroke="#79d8c5" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="28" cy="57" r="2" fill="#20332f"/>
+    </g>
+    <g id="windowsIcon">
+      <path d="M7 11l24-4v23H7zM34 6l25-4v28H34zM7 34h24v24L7 54zM34 34h25v28l-25-4z" fill="#86a9df"/>
+    </g>
+  </defs>
+  <rect width="1880" height="790" rx="28" fill="url(#bg)"/>
+  <text class="font title" x="48" y="55">新建项目：先选项目模式</text>
+  <text class="font sub" x="48" y="82">必须选 Android 独立，或 Android + Windows 互通；未选时继续按钮不可用。</text>
+
+  <!-- 1: two cards -->
+  <g transform="translate(40 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">1</text>
+    <text class="font option" x="55" y="36">并排模式卡片</text>
+    <text class="font caption" x="20" y="67">两种方式同屏比较，选中后继续</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project · Choose project mode</text>
+      <rect x="27" y="53" width="226" height="197" rx="9" class="selected"/>
+      <circle cx="234" cy="69" r="8" fill="#4ecab3"/><path d="M230 69l3 3 5-6" fill="none" stroke="#10211e" stroke-width="1.6"/>
+      <use href="#androidIcon" x="48" y="74" transform="scale(.72) translate(20 28)"/>
+      <text class="font small" x="48" y="142" fill="#e7f4f1">Android 独立项目</text>
+      <text class="font micro" x="48" y="161">只在 Android 设备上打开与编辑</text>
+      <text class="font micro" x="48" y="176">项目保存在应用目录，可导入/导出</text>
+      <text class="font micro" x="48" y="191">Android 本机运行，Vulkan</text>
+      <rect x="270" y="53" width="243" height="197" rx="9" class="panel"/>
+      <use href="#androidIcon" x="290" y="83" transform="scale(.58) translate(215 61)"/>
+      <path d="M333 116H366" stroke="#9aabb5" stroke-width="2"/><path d="M361 111l6 5-6 5" fill="none" stroke="#9aabb5" stroke-width="2"/>
+      <use href="#windowsIcon" x="369" y="82" transform="scale(.66) translate(190 42)"/>
+      <text class="font small" x="290" y="142">Android + Windows 互通</text>
+      <text class="font micro" x="290" y="161">同一项目格式，可在两端继续编辑</text>
+      <text class="font micro" x="290" y="176">场景与资源可导入/导出</text>
+      <text class="font micro" x="290" y="191">运行时能力按平台适配</text>
+      <rect x="416" y="263" width="96" height="25" rx="6" fill="#4ecab3"/><text class="font tiny" x="440" y="280" fill="#10211e">Continue</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">最直观：两种模式差异同屏展示。</text>
+    <text class="font caption" x="20" y="450">适合首次创建项目时做明确选择。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">两张大卡片并排</text><text class="font tiny" x="38" y="538">点卡片选择，选中状态明显</text><text class="font tiny" x="38" y="562">底部 Continue 才进入模板页</text>
+  </g>
+
+  <!-- 2: list and detail -->
+  <g transform="translate(650 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">2</text>
+    <text class="font option" x="55" y="36">列表选择 + 说明区</text>
+    <text class="font caption" x="20" y="67">左侧点模式，右侧显示差异和约束</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project · Choose project mode</text>
+      <rect x="1" y="31" width="220" height="272" class="panel"/>
+      <rect x="12" y="47" width="198" height="55" rx="6" class="selected"/><use href="#androidIcon" x="18" y="50" transform="scale(.42) translate(25 68)"/><text class="font tiny" x="58" y="69" fill="#e7f4f1">Android 独立项目</text><text class="font micro" x="58" y="84">Android only</text>
+      <rect x="12" y="112" width="198" height="55" rx="6" class="panel"/><text class="font tiny" x="58" y="134">Android + Windows 互通</text><text class="font micro" x="58" y="149">Shared project format</text>
+      <rect x="222" y="31" width="317" height="272" fill="#1a2025"/>
+      <text class="font small" x="241" y="59" fill="#e7f4f1">Android 独立项目</text>
+      <use href="#androidIcon" x="472" y="43" transform="scale(.46) translate(556 52)"/>
+      <text class="font tiny" x="241" y="91">项目可在 Android 设备上创建、编辑和运行。</text>
+      <text class="font tiny" x="241" y="111">支持应用私有存储，也可使用系统文件选择器</text>
+      <text class="font tiny" x="241" y="126">导入或导出项目包。</text>
+      <path d="M241 143H520" class="line"/>
+      <text class="font micro" x="241" y="164">运行目标    Android 12+ · Vulkan</text>
+      <text class="font micro" x="241" y="182">项目格式    Android 专用</text>
+      <text class="font micro" x="241" y="200">模板        Mobile / Physics / Animation</text>
+      <rect x="433" y="263" width="86" height="25" rx="6" fill="#4ecab3"/><text class="font tiny" x="453" y="280" fill="#10211e">Continue</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">像设置向导：模式说明更完整。</text>
+    <text class="font caption" x="20" y="450">适合互通模式有更多限制需要说明。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">左：项目模式选项</text><text class="font tiny" x="38" y="538">右：平台、格式和支持范围</text><text class="font tiny" x="38" y="562">底部按钮进入模板选择</text>
+  </g>
+
+  <!-- 3: stacked cards -->
+  <g transform="translate(1260 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">3</text>
+    <text class="font option" x="55" y="36">纵向选择卡片</text>
+    <text class="font caption" x="20" y="67">选项上下排列，信息直给，按钮固定底部</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project · Choose project mode</text>
+      <text class="font small" x="24" y="54">Choose where this project can be used</text>
+      <rect x="24" y="68" width="492" height="73" rx="7" class="selected"/><circle cx="493" cy="87" r="8" fill="none" stroke="#79d8c5" stroke-width="1.5"/><circle cx="493" cy="87" r="4" fill="#79d8c5"/>
+      <use href="#androidIcon" x="36" y="72" transform="scale(.47) translate(39 82)"/><text class="font tiny" x="81" y="94" fill="#e7f4f1">Android 独立项目</text><text class="font micro" x="81" y="111">Create and run this project on Android devices.</text><text class="font micro" x="81" y="126">Private storage with import/export support.</text>
+      <rect x="24" y="151" width="492" height="73" rx="7" class="panel"/><circle cx="493" cy="170" r="8" fill="none" stroke="#72808a" stroke-width="1.5"/>
+      <text class="font tiny" x="81" y="177">Android + Windows 互通</text><text class="font micro" x="81" y="194">Share scenes and assets between Android and Windows.</text><text class="font micro" x="81" y="209">Choose this if the same project must open on both.</text>
+      <text class="font micro" x="24" y="249">This choice is required for every new project.</text>
+      <rect x="416" y="263" width="100" height="25" rx="6" fill="#4ecab3"/><text class="font tiny" x="440" y="280" fill="#10211e">Continue</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">更省横向空间，阅读顺序从上到下。</text>
+    <text class="font caption" x="20" y="450">小屏横屏也容易点选。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">上下两张宽卡片</text><text class="font tiny" x="38" y="538">每张卡片显示简短解释</text><text class="font tiny" x="38" y="562">固定底栏放 Continue</text>
+  </g>
+  <text class="font sub" x="48" y="773">选 1 / 2 / 3；这个选择会在每次新建项目时强制出现。</text>
+</svg>

@@ -1,0 +1,26 @@
+Date: 2026-12-08 (client timezone Asia/Shanghai)
+Device: V2417A, serial 10CF4B10ZD002U8, arm64-v8a
+Install: adb install -r, existing ADB service; no service restart or network change
+Package: com.runtimevulkan.android, versionName 0.1.38, versionCode 39
+
+Opened the project library and My 3D Project editor after installation. Later single-pointer swipes changed the camera view, but the centered scene does not prove exact projected direction. A drag over the selected large Cube in My 3D Project briefly changed its in-memory transform; no scene was saved. Force-stopping and relaunching the app discarded that transient state and returned to the project library.
+
+Saved scene hashes before install and after editor open:
+3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450  files/projects/0614bcd1-9d55-4c31-b67b-301db0e47a55/Scenes/Main.scene
+5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06  files/projects/e941d760-2f0f-4f4a-83dd-87be768a0ccb/Scenes/Main.scene
+Both hashes were rechecked after the relaunch and remain unchanged. The separate Sphere project also received blank-area camera swipes; the view changed, but the centered Sphere and gizmo do not establish an off-center direction result.
+
+Evidence:
+stage5-0.1.38-v2417a-home-20261208.png
+stage5-0.1.38-v2417a-editor-20261208.png
+stage3-0.1.38-v2417a-relaunched-20261208.png
+
+Build: Gradle offline mode
+Tests: 116 total, 0 failures, 0 errors, 1 skipped because the Windows host did not permit creating a symbolic link
+Other tasks: assembleDebug, assembleRelease, externalNativeBuildDebug, packageEnginePatch passed
+JDK cleanup: gradlew --stop; jps -lv showed only Jps
+
+Scope note: this verifies app update, project preservation, and initial rendering only. It does not validate physical gesture behavior, managed runtime installation, package signature verification, or C# execution.
+
+Current Stage 5 result: runtime artifact verification checks canonical target-root and ABI containment, file size, and actual SHA-256. Compiler output publication has regression coverage for backup-move and staging-move failures. The .NET 11 Android smoke project is published for arm64-v8a and x86_64, both real APKs pass ABI/content and Android v3 debug-signature checks, and V2417A launched the separate C# Activity. The smoke APKs do not register a runtime with RuntimeVulkan and do not carry license notices.
+Next: define the signed .rvpackage manifest/container, embed and review the required notices, and test signature, safe extraction, atomic publication, and rollback. Then connect CoreCLR hosting and an actual compiler adapter to RuntimeVulkan before exposing script execution.

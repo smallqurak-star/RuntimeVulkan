@@ -1,0 +1,11 @@
+Stage 4 Android trim-signal smoke check
+
+Device: V2417A, Android 16 / API 36
+Build: Android Debug APK, arm64-v8a
+Command: `adb shell am send-trim-memory com.runtimevulkan.android RUNNING_LOW`
+
+The app process remained PID 6964. Runtime diagnostics still reported `Renderer=running`, and the frame counter continued increasing (25,091 in the captured screen). The Android display size remained at its physical 1260x2800 size.
+
+Evidence: `stage4-after-trim.png`.
+
+Limitations: this injects a trim callback level; it does not create real memory pressure, verify OS reclamation, or test process kill/restart recovery. Low-memory acceptance remains open.

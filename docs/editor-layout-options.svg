@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="790" viewBox="0 0 1880 790" role="img" aria-labelledby="title desc">
+  <title id="title">Android 横屏游戏引擎编辑器布局对比</title>
+  <desc id="desc">三种 UE 风格布局：Outliner 和 Details 右侧分区、视口优先加右侧标签、以及宽屏三栏和窄屏底部抽屉适配。</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14171b"/><stop offset="1" stop-color="#20252a"/></linearGradient>
+    <linearGradient id="vp" x2="0" y2="1"><stop stop-color="#303943"/><stop offset="1" stop-color="#171d22"/></linearGradient>
+    <linearGradient id="cubeTop" x2="0" y2="1"><stop stop-color="#e1e7eb"/><stop offset="1" stop-color="#aeb9c2"/></linearGradient>
+    <pattern id="grid" width="34" height="25" patternUnits="userSpaceOnUse" patternTransform="skewX(-25) scale(1,.72)">
+      <path d="M34 0H0V25" fill="none" stroke="#75818a" stroke-opacity=".27" stroke-width="1"/>
+    </pattern>
+    <style>
+      .font{font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+      .title{fill:#f4f6f8;font-size:28px;font-weight:700}
+      .sub{fill:#aeb8c1;font-size:15px}
+      .option{fill:#e9eef2;font-size:20px;font-weight:650}
+      .caption{fill:#aeb8c1;font-size:14px}
+      .tiny{fill:#bdc6cd;font-size:8px}
+      .micro{fill:#aeb7be;font-size:7px}
+      .panel{fill:#20262c;stroke:#39424a;stroke-width:1}
+      .panelHead{fill:#293139}
+      .accent{fill:#79d8c5}
+      .muted{fill:#8d9aa4}
+      .line{stroke:#3b454e;stroke-width:1}
+      .card{fill:#1c2227;stroke:#3b454d;stroke-width:1.2}
+    </style>
+  </defs>
+  <rect width="1880" height="790" rx="28" fill="url(#bg)"/>
+  <text class="font title" x="48" y="55">编辑器排版对比</text>
+  <text class="font sub" x="48" y="82">同一个 3D 场景，不同的面板组织方式。选择更接近你熟悉的 UE 工作区。</text>
+
+  <!-- Option A -->
+  <g transform="translate(40 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="23" y="36" fill="#12201d" font-size="16" font-weight="700">A</text>
+    <text class="font option" x="55" y="36">UE5 工作区</text>
+    <text class="font caption" x="20" y="67">右侧层级 + 属性上下分区，底部资源与控制台</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="28" rx="7" fill="#252c32"/>
+      <circle cx="15" cy="14" r="5" fill="#4ecab3"/>
+      <text class="font tiny" x="27" y="17">File   Edit   View   Window</text>
+      <rect x="319" y="7" width="82" height="15" rx="4" fill="#343d44"/>
+      <text class="font micro" x="330" y="18">Move  Rotate  Scale</text>
+      <rect x="1" y="29" width="374" height="216" fill="url(#vp)"/>
+      <rect x="1" y="154" width="374" height="91" fill="url(#grid)"/>
+      <path d="M0 196L375 169M0 220L375 196M0 241L375 221" stroke="#aab4bb" stroke-opacity=".12"/>
+      <g transform="translate(174 108)">
+        <polygon points="0,18 27,3 54,18 27,33" fill="url(#cubeTop)"/>
+        <polygon points="0,18 27,33 27,64 0,49" fill="#87949e"/>
+        <polygon points="27,33 54,18 54,49 27,64" fill="#63717b"/>
+      </g>
+      <path d="M201 177V143M201 177H226M201 177L187 187" stroke-width="2" fill="none" stroke="#f17875"/>
+      <path d="M201 177V143" stroke="#79d8c5" stroke-width="2"/>
+      <rect x="376" y="29" width="163" height="105" class="panel"/>
+      <rect x="376" y="29" width="163" height="20" class="panelHead"/>
+      <text class="font tiny" x="386" y="42">World Outliner</text>
+      <text class="font micro" x="390" y="64">▾  Scene</text>
+      <text class="font micro" x="399" y="80">◇  Camera</text>
+      <rect x="390" y="87" width="135" height="15" rx="3" fill="#34534f"/>
+      <text class="font micro" x="399" y="98" fill="#a8eee0">◆  Cube</text>
+      <rect x="376" y="135" width="163" height="110" class="panel"/>
+      <rect x="376" y="135" width="163" height="20" class="panelHead"/>
+      <text class="font tiny" x="386" y="148">Details</text>
+      <text class="font micro" x="388" y="170">Transform</text>
+      <text class="font micro" x="393" y="188">Location   0   0   0</text>
+      <text class="font micro" x="393" y="204">Rotation   0   0   0</text>
+      <text class="font micro" x="393" y="220">Scale      1   1   1</text>
+      <rect x="1" y="246" width="538" height="57" class="panel"/>
+      <rect x="1" y="246" width="538" height="19" class="panelHead"/>
+      <text class="font tiny" x="12" y="259">Content Browser</text>
+      <text class="font tiny" x="445" y="259">Console</text>
+      <path d="M425 247V303" class="line"/>
+      <g fill="#47545e">
+        <rect x="16" y="273" width="25" height="20" rx="3"/><rect x="51" y="273" width="25" height="20" rx="3"/><rect x="86" y="273" width="25" height="20" rx="3"/><rect x="121" y="273" width="25" height="20" rx="3"/>
+      </g>
+      <g class="font micro"><text x="20" y="287">Scene</text><text x="54" y="287">Mesh</text><text x="89" y="287">Mat</text><text x="124" y="287">Tex</text></g>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">最像桌面 UE：所有常用面板同时可见。</text>
+    <text class="font caption" x="20" y="450">代价：手机横屏下侧边栏会挤压视口。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">宽屏时：完整停靠布局</text>
+    <text class="font tiny" x="38" y="538">窄屏时：右侧 Outliner / Details 收进抽屉</text>
+    <text class="font tiny" x="38" y="562">底部：Content Browser 与 Console</text>
+  </g>
+
+  <!-- Option B -->
+  <g transform="translate(650 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="23" y="36" fill="#12201d" font-size="16" font-weight="700">B</text>
+    <text class="font option" x="55" y="36">UE 视口优先</text>
+    <text class="font caption" x="20" y="67">主视口最大化，层级与属性在右侧切换</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="28" rx="7" fill="#252c32"/>
+      <circle cx="15" cy="14" r="5" fill="#4ecab3"/>
+      <text class="font tiny" x="27" y="17">Project   Scene   Play</text>
+      <rect x="391" y="6" width="136" height="16" rx="5" fill="#343d44"/>
+      <text class="font micro" x="400" y="18">Move  Rotate  Scale</text>
+      <rect x="1" y="29" width="34" height="216" fill="#252c32"/>
+      <rect x="7" y="42" width="22" height="22" rx="5" fill="#35514d"/><text class="font tiny" x="14" y="57" fill="#a8eee0">↖</text>
+      <rect x="7" y="71" width="22" height="22" rx="5" fill="#343d44"/><text class="font tiny" x="14" y="86">✥</text>
+      <rect x="7" y="100" width="22" height="22" rx="5" fill="#343d44"/><text class="font tiny" x="14" y="115">◉</text>
+      <rect x="36" y="29" width="359" height="216" fill="url(#vp)"/>
+      <rect x="36" y="154" width="359" height="91" fill="url(#grid)"/>
+      <g transform="translate(188 108)">
+        <polygon points="0,18 27,3 54,18 27,33" fill="url(#cubeTop)"/><polygon points="0,18 27,33 27,64 0,49" fill="#87949e"/><polygon points="27,33 54,18 54,49 27,64" fill="#63717b"/>
+      </g>
+      <rect x="396" y="29" width="143" height="216" class="panel"/>
+      <rect x="396" y="29" width="143" height="24" class="panelHead"/>
+      <rect x="401" y="33" width="65" height="17" rx="4" fill="#35514d"/>
+      <text class="font micro" x="410" y="45" fill="#a8eee0">Outliner</text>
+      <text class="font micro" x="478" y="45">Details</text>
+      <text class="font micro" x="407" y="72">▾  Scene</text><text class="font micro" x="418" y="90">◇  Camera</text>
+      <rect x="405" y="98" width="123" height="16" rx="3" fill="#34534f"/><text class="font micro" x="418" y="110" fill="#a8eee0">◆  Cube</text>
+      <text class="font micro" x="407" y="137">Selected: Cube</text><path d="M406 146H529" class="line"/>
+      <text class="font micro" x="407" y="164">Position   0   0   0</text><text class="font micro" x="407" y="181">Rotation   0   0   0</text><text class="font micro" x="407" y="198">Scale      1   1   1</text>
+      <rect x="1" y="246" width="538" height="57" class="panel"/>
+      <rect x="1" y="246" width="538" height="19" class="panelHead"/>
+      <rect x="234" y="250" width="72" height="12" rx="6" fill="#59656e"/><text class="font micro" x="315" y="260">Content Drawer</text>
+      <g fill="#47545e"><rect x="18" y="273" width="25" height="20" rx="3"/><rect x="53" y="273" width="25" height="20" rx="3"/><rect x="88" y="273" width="25" height="20" rx="3"/></g>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">视口优先：适合触控操作与观察场景。</text>
+    <text class="font caption" x="20" y="450">右侧标签切换层级/属性，底部抽屉放资源。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">主视口占大部分空间</text>
+    <text class="font tiny" x="38" y="538">左侧：移动 / 旋转 / 缩放工具栏</text>
+    <text class="font tiny" x="38" y="562">右侧：Outliner 与 Details 标签页</text>
+  </g>
+
+  <!-- Option C -->
+  <g transform="translate(1260 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="23" y="36" fill="#12201d" font-size="16" font-weight="700">C</text>
+    <text class="font option" x="55" y="36">UE 自适应工作区</text>
+    <text class="font caption" x="20" y="67">宽屏三栏；窄屏面板收进底部工作区</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="28" rx="7" fill="#252c32"/>
+      <circle cx="15" cy="14" r="5" fill="#4ecab3"/><text class="font tiny" x="27" y="17">File   Edit   Window</text>
+      <rect x="397" y="7" width="130" height="15" rx="4" fill="#343d44"/><text class="font micro" x="406" y="18">Move  Rotate  Scale</text>
+      <rect x="1" y="29" width="116" height="216" class="panel"/>
+      <rect x="1" y="29" width="116" height="20" class="panelHead"/><text class="font tiny" x="10" y="42">World Outliner</text>
+      <text class="font micro" x="9" y="67">▾  Scene</text><text class="font micro" x="19" y="84">◇  Camera</text>
+      <rect x="10" y="92" width="99" height="15" rx="3" fill="#34534f"/><text class="font micro" x="19" y="103" fill="#a8eee0">◆  Cube</text>
+      <rect x="118" y="29" width="291" height="216" fill="url(#vp)"/><rect x="118" y="154" width="291" height="91" fill="url(#grid)"/>
+      <g transform="translate(234 108)"><polygon points="0,18 27,3 54,18 27,33" fill="url(#cubeTop)"/><polygon points="0,18 27,33 27,64 0,49" fill="#87949e"/><polygon points="27,33 54,18 54,49 27,64" fill="#63717b"/></g>
+      <rect x="410" y="29" width="129" height="216" class="panel"/><rect x="410" y="29" width="129" height="20" class="panelHead"/><text class="font tiny" x="419" y="42">Details</text>
+      <text class="font micro" x="420" y="68">Transform</text><text class="font micro" x="420" y="87">Position</text><text class="font micro" x="426" y="102">X 0   Y 0   Z 0</text>
+      <text class="font micro" x="420" y="126">Rotation</text><text class="font micro" x="426" y="141">X 0   Y 0   Z 0</text><text class="font micro" x="420" y="165">Scale</text><text class="font micro" x="426" y="180">1   1   1</text>
+      <rect x="1" y="246" width="538" height="57" class="panel"/><rect x="1" y="246" width="538" height="19" class="panelHead"/>
+      <rect x="8" y="249" width="91" height="13" rx="4" fill="#35514d"/><text class="font micro" x="18" y="259" fill="#a8eee0">Content Browser</text><text class="font micro" x="111" y="259">Console</text><text class="font micro" x="164" y="259">Timeline</text>
+      <g fill="#47545e"><rect x="12" y="273" width="25" height="20" rx="3"/><rect x="47" y="273" width="25" height="20" rx="3"/><rect x="82" y="273" width="25" height="20" rx="3"/><rect x="117" y="273" width="25" height="20" rx="3"/></g>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+      <rect x="365" y="214" width="163" height="23" rx="7" fill="#15332f" stroke="#4ecab3" stroke-width=".7"/><text class="font micro" x="376" y="229" fill="#a8eee0">Phone: panel tabs in bottom sheet</text>
+    </g>
+    <text class="font caption" x="20" y="424">宽屏保留 UE 三栏与底部 Dock。</text>
+    <text class="font caption" x="20" y="450">手机横屏收纳侧栏，避免视口过窄。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">平板 / 展开态：左层级 + 中视口 + 右属性</text>
+    <text class="font tiny" x="38" y="538">底部：Content Browser / Console / Timeline</text>
+    <text class="font tiny" x="38" y="562">手机：面板集中到可拖动的底部工作区</text>
+  </g>
+  <text class="font sub" x="48" y="773">选 A / B / C 即可；之后我再按你的选择细化按钮、工具栏和各面板内容。</text>
+</svg>

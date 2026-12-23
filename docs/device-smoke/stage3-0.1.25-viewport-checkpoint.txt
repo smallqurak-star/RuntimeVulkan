@@ -1,0 +1,44 @@
+Stage 3 viewport touch checkpoint
+Patch date: 2026-12-08
+Latest source/build: APP/engine 0.1.25, versionCode 26
+App patch revision: r25
+Engine patch revision: r23
+Physical device: V2417A (10CF4B10ZD002U8), Android 16/API 36, arm64-v8a, landscape
+
+Build and automated validation
+- :app:testDebugUnitTest: 81/81 passed.
+- :app:assembleDebug: passed.
+- :app:assembleDebugAndroidTest: passed.
+- :app:assembleRelease: passed (unsigned release artifact).
+- :app:connectedDebugAndroidTest: 13/13 passed on RuntimeVulkan_API31 (API 31, x86_64, SwiftShader).
+- :engine-runtime:externalNativeBuildDebug: passed.
+- :engine-runtime:packageEnginePatch: passed.
+- Production Compose input tests cover horizontal and vertical orbit direction, two-finger pan/pinch, and single-to-two-to-single pointer rebaselining. JVM coverage also verifies that a large upward orbit drag clamps above the horizon.
+
+Artifacts
+- Debug APK SHA-256: E1F900E82400D0A6CF6441413D4B89356B07BA2C0052A948840FD7AAAD76E793
+- Unsigned Release APK SHA-256: E92A2CD53C0AA14769451EAE74491B29141BEFFB3872BA1781A8C5FE7F7627EF
+- Engine patch: runtimevulkan-engine-0.1.25-23.rvengine
+- Engine patch SHA-256: 44DA0A9871FE9A09069EBF950F8BBB61475E459CF9D6133F866468932D327690
+
+Project preservation
+- Pre-install backup: android/build/device-backup/stage3-before-app024-update-2026-12-08.tar
+- Main.scene SHA-256 before install: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450
+- Main.scene SHA-256 after install/open, instrumentation cleanup/restore, and physical viewport inspection: 3a46f8c084e4798bb1c29ac94c4e58a0b750d94b10e9f0ef08425abe6d244450
+- No transform was saved during this checkpoint. The current one-Sphere `Main.scene` was preserved byte-for-byte; the older Plane-containing recovery artifact remains separate. Only the editor reference ground remains non-persistent.
+
+Physical V2417A checks
+- .1.25 was installed and versionCode 26 was verified.
+- The editor opened from the project library. Evidence: stage3-0.1.25-home.png and stage3-0.1.25-editor-before-gesture.png.
+- A single-finger left swipe changed the orbit view. Evidence: stage3-0.1.25-after-left-swipe.png.
+- A large single-finger upward swipe moved the grid toward the horizon without flipping the camera below it. The production orbit pitch lower bound is 0.12 radians. Evidence: stage3-0.1.25-after-up-swipe.png.
+- Relaunching the installed `.1.25` app returned directly to the editor with the Android status and navigation bars absent from the captured `2800x1260` frame. Evidence: stage3-0.1.25-current-reopened.png. The OEM insets API still caused the separate `SystemBarsVisibilityTest` batch to fail/timeout; this screenshot is visual evidence only and does not replace that automated result.
+- ADB shell input on this device exposes only single-pointer injection. No low-level multi-touch sendevent injection was used. Physical two-finger pan/pinch, pointer transitions, gizmo/ring drags, close zoom, safe-area and width checks remain open.
+
+Instrumentation note
+- The V2417A connected test batch contained two discovered tests. NativeVulkanSmokeTest.runtimeServiceCreatesRendersResizesAndReattachesSurface passed. SystemBarsVisibilityTest.statusAndNavigationBarsAreHidden failed after 614.059 seconds with no failure detail; the test task then cleaned the package. The app and project were reinstalled/restored from the exact pre-test backup before the physical viewport checks.
+- This partial V2417A result must not be described as a full real-device instrumentation pass. The 13/13 result belongs to the API 31 x86_64/SwiftShader validation AVD.
+
+Stage status
+- Stage 3 automation is complete for the covered pointer paths, but Stage 3 physical acceptance remains open for multi-touch, pointer transitions, gizmo/ring hit accuracy, close zoom, safe areas and alternate widths.
+- Stage 4 Vulkan device/queue/swapchain, resize, background recovery, TextureView recreation and synthetic fault recovery have prior evidence. Physical rotation, real low-memory recovery and real driver fault coverage remain open.

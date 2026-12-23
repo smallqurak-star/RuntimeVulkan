@@ -1,0 +1,54 @@
+RuntimeVulkan Stage 5 continuation checkpoint
+Date: 2026-12-08 (client date)
+Device: V2417A / serial 10CF4B10ZD002U8
+
+Build identity
+- APP version: 0.1.36
+- Engine version: 0.1.36
+- versionCode: 37
+- App patch revision: r36
+- Engine patch revision: 34
+- Patch date in version.properties: 2026-12-08
+- Debug APK SHA-256: CCECC518351AB3923FF8F2F249EE2AF5032B4B32B56BF424BB032FD7455E34DD
+- Unsigned Release APK SHA-256: 574B97BE8E61A06E76960DF77158C0AE9E71DE084125664FBA2DDA669D05EBD0
+- Engine patch SHA-256: BDE7666DAD53B714A2C3BFFEABC6420059D397984D9ACC02067CDC20FD26B194
+
+Build and test evidence
+- :app:testDebugUnitTest passed; 108 JVM tests were reported.
+- :app:assembleDebug passed.
+- :app:assembleRelease passed.
+- :engine-runtime:externalNativeBuildDebug passed; the C++ runtime package ABI header was compiled by the Android NDK.
+- :engine-runtime:packageEnginePatch passed.
+- gradlew.bat --stop was run after the build; jps -lv showed only Jps.
+- Desktop CTest remains blocked by the local Visual Studio environment missing Windows CRT headers/runtime DLLs and is not counted as a pass.
+
+V2417A verification
+- ADB was already online and was not restarted; no network configuration was changed.
+- The synchronized Debug APK installed successfully with install -r -d.
+- package inspection reported versionCode 37 and versionName 0.1.36.
+- MainActivity was the top resumed activity after launch.
+- The project library screenshot is stage5-0.1.36-v2417a-home-20261208.png.
+- The editor screenshot is stage5-0.1.36-v2417a-editor-20261208.png.
+- A real single-pointer upward swipe changed the camera view; the world-origin depth-tested grid, X/Y/Z labels, and arrowheads remained visible. Evidence is stage5-0.1.36-v2417a-up-swipe-grid-20261208.png.
+- No scene object was changed or saved during this verification.
+
+Pinned managed-runtime target
+- Project configuration remains the user-facing `managed-adapter` choice.
+- Deployment maps that choice to runtime ID `dotnet-coreclr-android`.
+- Runtime version is pinned to `11.0.1`.
+- Compiler entry is pinned to `.NET SDK` / `dotnet-sdk` `11.0.101`.
+- Target framework is `net11.0-android`.
+- Supported package ABIs are `arm64-v8a` and `x86_64`.
+- The repository has no Android workload installed and ships no CoreCLR package; the pin is a compatibility target, not an available runtime.
+
+Stage 5 implementation in this checkpoint
+- `ScriptRuntimeDeploymentPolicy` resolves a project choice only against explicit package and compiler registries.
+- Package lookup uses the actual pinned runtime ID, not the project enum value.
+- A managed package must match the pinned runtime/compiler identity, expected script ABI, target ABI path, and registered compiler adapter before a `READY` plan is returned.
+- The policy returns a deterministic plan and artifact hash; it does not scan, extract, load, execute, or hot-reload managed code.
+- docs/SCRIPTING-RUNTIME-ADR.md records the future signed installer, atomic publication, rollback, ABI negotiation, and failure behavior.
+
+Known limits and next task
+- No CLR/CoreCLR runtime package, C# compiler package, assembly loader, debugger, or managed hot reload is shipped.
+- Physical two-finger/pointer-transition/close-pinch, physical gizmo/ring drags, rotation, real low-memory recovery, and real driver-fault acceptance remain open.
+- The next Stage 5 increment must build, sign, hash, and install the pinned runtime/compiler package for each supported ABI before execution is exposed.

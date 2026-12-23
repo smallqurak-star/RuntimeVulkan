@@ -1,0 +1,16 @@
+Stage 4 TextureView destruction/recreation device check
+
+Device: V2417A, Android 16 / API 36, Mali-G720-Immortalis MC12
+Build: Android Debug APK, arm64-v8a (retested after the resize-extent fix)
+Action: Pressed the Debug-only "重建视图" control while the runtime was active.
+
+Observed logcat sequence:
+1. Vulkan scene detached.
+2. Native continuous frame loop stopped after 2127 frames.
+3. A fresh Surface attached and Vulkan device/queue creation succeeded.
+4. Scene swapchain recreated at 2800x1260.
+5. Native continuous frame loop started again.
+
+The runtime diagnostics panel remained interactive after recreation. Retest log showed detach, a fresh attach, swapchain recreation at 2800x1260, and frame-loop restart. Evidence: stage4-textureview-recreated.png.
+
+Limitations: this forces Compose to remove and recreate TextureView on the tested Android 16 device. It does not validate orientation-driven size changes, API 31 behavior, low-memory pressure, or a real driver-reported Vulkan error.

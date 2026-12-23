@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="790" viewBox="0 0 1880 790" role="img" aria-labelledby="title desc">
+  <title id="title">Unity Hub 风格的新建项目模板页布局对比</title>
+  <desc id="desc">三种模板页排版：左侧列表右侧预览、卡片网格加下方详情、顶部分类加卡片网格和右侧预览。</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14171b"/><stop offset="1" stop-color="#20252a"/></linearGradient>
+    <linearGradient id="preview" x2="0" y2="1"><stop stop-color="#657b89"/><stop offset="1" stop-color="#253039"/></linearGradient>
+    <style>
+      .font{font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+      .title{fill:#f4f6f8;font-size:28px;font-weight:700}
+      .sub{fill:#aeb8c1;font-size:15px}
+      .option{fill:#e9eef2;font-size:20px;font-weight:650}
+      .caption{fill:#aeb8c1;font-size:14px}
+      .small{fill:#c5cdd3;font-size:10px}
+      .tiny{fill:#b9c3ca;font-size:8px}
+      .micro{fill:#aeb7be;font-size:7px}
+      .panel{fill:#20262c;stroke:#39424a;stroke-width:1}
+      .head{fill:#293139}
+      .line{stroke:#3b454e;stroke-width:1}
+      .card{fill:#1c2227;stroke:#3b454d;stroke-width:1.2}
+      .accent{fill:#79d8c5}
+      .selected{fill:#253e3a;stroke:#4ecab3;stroke-width:1.2}
+    </style>
+    <g id="thumbTouch">
+      <rect width="70" height="42" rx="4" fill="url(#preview)"/>
+      <path d="M0 31L70 24M0 37L70 30" stroke="#9dacb5" stroke-opacity=".35"/>
+      <path d="M13 25l10-6 10 6-10 6z" fill="#d4dce1"/><path d="M13 25l10 6v8l-10-6z" fill="#929fa7"/><path d="M23 31l10-6v8l-10 6z" fill="#697780"/>
+    </g>
+    <g id="thumbPhysics">
+      <rect width="70" height="42" rx="4" fill="url(#preview)"/>
+      <path d="M0 31L70 24M0 37L70 30" stroke="#9dacb5" stroke-opacity=".35"/>
+      <rect x="13" y="18" width="12" height="12" fill="#c4cdd2"/><rect x="28" y="12" width="12" height="12" fill="#8dd8c9"/><circle cx="51" cy="25" r="7" fill="#d6b77d"/>
+    </g>
+    <g id="thumbCharacter">
+      <rect width="70" height="42" rx="4" fill="url(#preview)"/>
+      <path d="M0 31L70 24M0 37L70 30" stroke="#9dacb5" stroke-opacity=".35"/>
+      <circle cx="31" cy="11" r="5" fill="#d9e0e4"/><path d="M25 17q6-5 12 0l3 12h-18z" fill="#8bd5c5"/><path d="M26 28l-3 10m14-10 3 10" stroke="#d9e0e4" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1880" height="790" rx="28" fill="url(#bg)"/>
+  <text class="font title" x="48" y="55">新建项目：模板页排版</text>
+  <text class="font sub" x="48" y="82">必选项目模式之后进入模板页。三种方案都能预览模板说明、目标平台和包含的资源。</text>
+
+  <!-- 1: list and preview -->
+  <g transform="translate(40 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">1</text>
+    <text class="font option" x="55" y="36">模板列表 + 详情预览</text>
+    <text class="font caption" x="20" y="67">像向导：左边选模板，右边看清内容</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/>
+      <text class="font tiny" x="13" y="19">New Project</text>
+      <text class="font micro" x="337" y="19">Mode  ✓    Template  2    Configure  3</text>
+      <rect x="1" y="31" width="188" height="272" class="panel"/>
+      <text class="font small" x="13" y="51">Templates</text>
+      <rect x="9" y="61" width="172" height="36" rx="5" class="selected"/><use href="#thumbTouch" x="16" y="67"/><text class="font tiny" x="96" y="78" fill="#e8f4f1">Mobile Touch 3D</text><text class="font micro" x="96" y="90">Selected</text>
+      <rect x="9" y="104" width="172" height="36" rx="5" class="panel"/><use href="#thumbPhysics" x="16" y="110"/><text class="font tiny" x="96" y="121">Physics Interaction</text><text class="font micro" x="96" y="133">3D · Android</text>
+      <rect x="9" y="147" width="172" height="36" rx="5" class="panel"/><use href="#thumbCharacter" x="16" y="153"/><text class="font tiny" x="96" y="164">Character &amp; Animation</text><text class="font micro" x="96" y="176">3D · Android</text>
+      <text class="font micro" x="13" y="207">Filter: All templates</text>
+      <rect x="190" y="31" width="349" height="272" fill="#1b2126"/>
+      <text class="font small" x="207" y="53">Mobile Touch 3D</text>
+      <rect x="207" y="64" width="315" height="116" rx="5" fill="url(#preview)"/>
+      <path d="M207 151L522 126M207 165L522 140M236 180L261 64M281 180L298 64M326 180L335 64M371 180L372 64M416 180L409 64M461 180L446 64" stroke="#c6d0d6" stroke-opacity=".19"/>
+      <path d="M333 119l19-11 20 11-20 11z" fill="#dce3e7"/><path d="M333 119l19 11v27l-19-11z" fill="#929fa7"/><path d="M352 130l20-11v27l-20 11z" fill="#65747d"/>
+      <text class="font tiny" x="207" y="199">Touch-first 3D starter project</text>
+      <text class="font micro" x="207" y="215">Platform: Android 12+  ·  Includes: scene, controls, sample assets</text>
+      <text class="font micro" x="207" y="230">Landscape camera, touch input map, starter materials</text>
+      <rect x="451" y="267" width="71" height="24" rx="6" fill="#4ecab3"/><text class="font tiny" x="467" y="283" fill="#10211e">Continue</text>
+    </g>
+    <text class="font caption" x="20" y="424">清楚、稳妥，适合先读说明再决定。</text>
+    <text class="font caption" x="20" y="450">模板多时用左侧列表快速浏览。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">左：模板名称和缩略图</text><text class="font tiny" x="38" y="538">右：场景预览、平台、资源清单</text><text class="font tiny" x="38" y="562">底部按钮：继续配置项目</text>
+  </g>
+
+  <!-- 2: grid and detail below -->
+  <g transform="translate(650 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">2</text>
+    <text class="font option" x="55" y="36">模板卡片网格</text>
+    <text class="font caption" x="20" y="67">一次看到多个模板，选中后下方展开详情</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project</text>
+      <text class="font micro" x="337" y="19">Mode  ✓    Template  2    Configure  3</text>
+      <rect x="12" y="42" width="161" height="112" rx="6" class="selected"/><use href="#thumbTouch" x="20" y="50"/><text class="font tiny" x="20" y="107" fill="#e8f4f1">Mobile Touch 3D</text><text class="font micro" x="20" y="124">3D · Android</text><circle cx="158" cy="53" r="7" fill="#4ecab3"/><path d="M154 53l3 3 5-6" fill="none" stroke="#10211e" stroke-width="1.5"/>
+      <rect x="183" y="42" width="161" height="112" rx="6" class="panel"/><use href="#thumbPhysics" x="191" y="50"/><text class="font tiny" x="191" y="107">Physics Interaction</text><text class="font micro" x="191" y="124">3D · Android</text>
+      <rect x="354" y="42" width="174" height="112" rx="6" class="panel"/><use href="#thumbCharacter" x="362" y="50"/><text class="font tiny" x="362" y="107">Character &amp; Animation</text><text class="font micro" x="362" y="124">3D · Android</text>
+      <rect x="12" y="163" width="516" height="121" rx="5" class="panel"/><text class="font small" x="25" y="184">Mobile Touch 3D</text><text class="font micro" x="25" y="202">Touch-first 3D starter project, configured for landscape Android devices.</text><text class="font micro" x="25" y="219">Includes an editable sample scene, touch controls, materials and resources.</text><text class="font micro" x="25" y="236">Target: Android 12+  ·  Graphics: Vulkan  ·  Orientation: Landscape</text>
+      <rect x="25" y="249" width="80" height="22" rx="4" fill="#303a41"/><text class="font micro" x="42" y="263">Preview scene</text>
+      <rect x="443" y="256" width="72" height="23" rx="6" fill="#4ecab3"/><text class="font tiny" x="460" y="272" fill="#10211e">Continue</text>
+    </g>
+    <text class="font caption" x="20" y="424">比较速度快，模板名称和类型一目了然。</text>
+    <text class="font caption" x="20" y="450">详情在下方展开，不另占一整列。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">上：模板预览卡片</text><text class="font tiny" x="38" y="538">下：当前模板的说明和资源</text><text class="font tiny" x="38" y="562">选好后继续填写项目名称和位置</text>
+  </g>
+
+  <!-- 3: categories + grid + fixed detail -->
+  <g transform="translate(1260 112)">
+    <rect class="card" width="580" height="628" rx="16"/>
+    <circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">3</text>
+    <text class="font option" x="55" y="36">分类 + 网格 + 预览栏</text>
+    <text class="font caption" x="20" y="67">分类筛选、卡片浏览和详情同时可见</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="#111519" stroke="#53606a"/>
+      <rect x="1" y="1" width="538" height="30" rx="7" class="head"/><text class="font tiny" x="13" y="19">New Project</text><text class="font micro" x="337" y="19">Mode  ✓    Template  2    Configure  3</text>
+      <rect x="1" y="31" width="538" height="34" fill="#1d2429"/>
+      <rect x="11" y="39" width="53" height="18" rx="5" fill="#35514d"/><text class="font micro" x="24" y="51" fill="#a8eee0">Mobile</text>
+      <text class="font micro" x="76" y="51">3D</text><text class="font micro" x="116" y="51">Physics</text><text class="font micro" x="175" y="51">Animation</text><text class="font micro" x="252" y="51">All</text>
+      <rect x="1" y="65" width="315" height="238" fill="#171c20"/>
+      <rect x="10" y="76" width="143" height="91" rx="5" class="selected"/><use href="#thumbTouch" x="17" y="83"/><text class="font micro" x="17" y="139" fill="#e8f4f1">Mobile Touch 3D</text><text class="font micro" x="17" y="154">Android · Landscape</text>
+      <rect x="162" y="76" width="143" height="91" rx="5" class="panel"/><use href="#thumbPhysics" x="169" y="83"/><text class="font micro" x="169" y="139">Physics Interaction</text><text class="font micro" x="169" y="154">Android · 3D</text>
+      <rect x="10" y="178" width="143" height="91" rx="5" class="panel"/><use href="#thumbCharacter" x="17" y="185"/><text class="font micro" x="17" y="241">Character &amp; Animation</text><text class="font micro" x="17" y="256">Android · 3D</text>
+      <rect x="317" y="65" width="222" height="238" class="panel"/><text class="font tiny" x="330" y="84">Mobile Touch 3D</text>
+      <rect x="330" y="93" width="196" height="93" rx="4" fill="url(#preview)"/><path d="M330 161L526 143M330 173L526 156M348 186L365 93M382 186L394 93M416 186L424 93M450 186L454 93M484 186L485 93" stroke="#c6d0d6" stroke-opacity=".18"/><path d="M409 132l14-8 15 8-15 9z" fill="#dce3e7"/><path d="M409 132l14 9v23l-14-9z" fill="#929fa7"/><path d="M423 141l15-9v23l-15 9z" fill="#65747d"/>
+      <text class="font micro" x="330" y="201">Touch-first 3D starter scene</text><text class="font micro" x="330" y="216">Android 12+ · Vulkan</text><text class="font micro" x="330" y="231">Includes controls and resources</text>
+      <rect x="445" y="267" width="81" height="24" rx="6" fill="#4ecab3"/><text class="font tiny" x="464" y="283" fill="#10211e">Continue</text>
+    </g>
+    <text class="font caption" x="20" y="424">模板和筛选项多时最方便。</text>
+    <text class="font caption" x="20" y="450">右侧预览固定显示，选中后信息即时变化。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/>
+    <text class="font tiny" x="38" y="514">上：Mobile / 3D / Physics / Animation 分类</text><text class="font tiny" x="38" y="538">中：模板网格；右：固定预览详情</text><text class="font tiny" x="38" y="562">适合后续模板数量持续增加</text>
+  </g>
+  <text class="font sub" x="48" y="773">选 1 / 2 / 3；选中后再进入项目名称与保存位置设置。</text>
+</svg>

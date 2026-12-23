@@ -4,7 +4,7 @@ This project is being built as a 3D engine, not a 2D sample. Current milestone: 
 
 ## Vulkan compatibility
 
-- Minimum API level: Vulkan 1.0.
+- Minimum API level: Vulkan 1.0; primary development target: Vulkan 1.3.
 - Negotiated loader/device support: up to Vulkan 1.4.
 - Renderer baseline: Vulkan 1.0 core calls and required KHR surface/swapchain extensions.
 - Shader target: Vulkan 1.0 / SPIR-V 1.0.

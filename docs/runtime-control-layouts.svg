@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="790" viewBox="0 0 1880 790" role="img" aria-labelledby="title desc">
+  <title id="title">游戏运行页控制面板排版对比</title>
+  <desc id="desc">全屏游戏预览中呼出控制后的三种排版：中央暂停层、右侧控制抽屉、底部可拖动工作区。</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14171b"/><stop offset="1" stop-color="#20252a"/></linearGradient>
+    <linearGradient id="game" x2="0" y2="1"><stop stop-color="#617d89"/><stop offset="1" stop-color="#18272b"/></linearGradient>
+    <style>
+      .font{font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+      .title{fill:#f4f6f8;font-size:28px;font-weight:700}
+      .sub{fill:#aeb8c1;font-size:15px}
+      .option{fill:#e9eef2;font-size:20px;font-weight:650}
+      .caption{fill:#aeb8c1;font-size:14px}
+      .tiny{fill:#b9c3ca;font-size:8px}
+      .micro{fill:#aeb7be;font-size:7px}
+      .panel{fill:#20262c;stroke:#39424a;stroke-width:1}
+      .head{fill:#293139}
+      .card{fill:#1c2227;stroke:#3b454d;stroke-width:1.2}
+      .accent{fill:#79d8c5}
+      .line{stroke:#3b454e;stroke-width:1}
+    </style>
+    <g id="landscape">
+      <rect width="70" height="42" rx="4" fill="url(#game)"/>
+      <path d="M0 32Q15 26 30 31T70 27V42H0z" fill="#203437"/>
+      <path d="M9 30l8-14 8 14M51 29l6-11 7 11" fill="#405d58"/>
+      <circle cx="40" cy="10" r="6" fill="#b8c99e"/><path d="M39 16h5l3 11-4 1-2-6-1 11h-4l1-11-4 6-3-2 6-10z" fill="#d6dec5"/>
+    </g>
+  </defs>
+  <rect width="1880" height="790" rx="28" fill="url(#bg)"/>
+  <text class="font title" x="48" y="55">游戏运行：呼出控制后的布局</text>
+  <text class="font sub" x="48" y="82">游戏默认沉浸全屏；按系统返回键或菜单后显示控制、性能、日志和单步操作。</text>
+
+  <!-- 1 modal overlay -->
+  <g transform="translate(40 112)">
+    <rect class="card" width="580" height="628" rx="16"/><circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">1</text>
+    <text class="font option" x="55" y="36">中央暂停面板</text><text class="font caption" x="20" y="67">游戏画面压暗，控制卡片置于中央</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="url(#game)" stroke="#53606a"/><use href="#landscape" x="20" y="60" transform="scale(2.2 3.4) translate(0 -17)"/>
+      <rect width="540" height="304" rx="8" fill="#070a0c" fill-opacity=".48"/>
+      <rect x="150" y="43" width="240" height="216" rx="12" fill="#252c32" stroke="#56626b"/>
+      <text class="font tiny" x="171" y="67" fill="#e8eef1">Paused</text><text class="font micro" x="171" y="83">Touch Demo · Android</text><path d="M169 94H371" class="line"/>
+      <rect x="170" y="107" width="94" height="31" rx="6" fill="#4ecab3"/><text class="font tiny" x="202" y="127" fill="#10211e">Resume</text>
+      <rect x="271" y="107" width="98" height="31" rx="6" fill="#39434a"/><text class="font tiny" x="303" y="127">Step</text>
+      <rect x="170" y="146" width="199" height="29" rx="5" fill="#39434a"/><text class="font tiny" x="245" y="165">Stop</text>
+      <rect x="170" y="186" width="199" height="22" rx="4" fill="#1b2126"/><text class="font micro" x="181" y="201">Performance   60 FPS   16.7 ms</text>
+      <rect x="170" y="213" width="199" height="28" rx="4" fill="#1b2126"/><text class="font micro" x="181" y="230">Diagnostics   0 errors   2 warnings</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">最明确：暂停后集中管理运行状态。</text><text class="font caption" x="20" y="450">会遮挡部分游戏画面。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/><text class="font tiny" x="38" y="514">中央：继续 / 单步 / 停止</text><text class="font tiny" x="38" y="538">下方：帧率和错误摘要</text><text class="font tiny" x="38" y="562">适合暂停状态下的操作</text>
+  </g>
+
+  <!-- 2 side drawer -->
+  <g transform="translate(650 112)">
+    <rect class="card" width="580" height="628" rx="16"/><circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">2</text>
+    <text class="font option" x="55" y="36">右侧控制抽屉</text><text class="font caption" x="20" y="67">保留大部分游戏画面，控制项从右侧滑入</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="url(#game)" stroke="#53606a"/><use href="#landscape" x="12" y="47" transform="scale(2.8 4.1) translate(0 -13)"/>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+      <rect x="340" y="1" width="199" height="302" rx="0" fill="#20262c" stroke="#53606a"/>
+      <rect x="340" y="1" width="199" height="32" class="head"/><text class="font tiny" x="352" y="21" fill="#e8eef1">Runtime Controls</text><text class="font micro" x="512" y="21">×</text>
+      <rect x="348" y="39" width="58" height="20" rx="5" fill="#35514d"/><text class="font micro" x="359" y="52" fill="#a8eee0">Control</text><text class="font micro" x="414" y="52">Stats</text><text class="font micro" x="460" y="52">Logs</text>
+      <rect x="350" y="72" width="82" height="29" rx="5" fill="#4ecab3"/><text class="font tiny" x="376" y="91" fill="#10211e">Resume</text><rect x="438" y="72" width="87" height="29" rx="5" fill="#39434a"/><text class="font tiny" x="465" y="91">Step</text>
+      <rect x="350" y="108" width="175" height="28" rx="5" fill="#39434a"/><text class="font tiny" x="418" y="126">Stop</text>
+      <path d="M350 148H525" class="line"/><text class="font micro" x="351" y="168">Runtime   Running</text><text class="font micro" x="351" y="187">Frame rate   60 FPS</text><text class="font micro" x="351" y="206">Frame time   16.7 ms</text><text class="font micro" x="351" y="225">Memory      184 MB</text>
+      <rect x="350" y="244" width="175" height="42" rx="5" fill="#1b2126"/><text class="font micro" x="360" y="261">0 errors  ·  2 warnings</text><text class="font micro" x="360" y="276">Tap Logs to inspect output</text>
+    </g>
+    <text class="font caption" x="20" y="424">游戏画面仍可见，信息按标签查看。</text><text class="font caption" x="20" y="450">适合边观察边查状态。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/><text class="font tiny" x="38" y="514">右侧：控制 / 性能 / 日志标签</text><text class="font tiny" x="38" y="538">继续、单步、停止按钮常驻</text><text class="font tiny" x="38" y="562">游戏视口保留约三分之二宽度</text>
+  </g>
+
+  <!-- 3 bottom sheet -->
+  <g transform="translate(1260 112)">
+    <rect class="card" width="580" height="628" rx="16"/><circle cx="28" cy="30" r="15" fill="#4ecab3"/><text class="font" x="24" y="36" fill="#12201d" font-size="16" font-weight="700">3</text>
+    <text class="font option" x="55" y="36">底部运行工作区</text><text class="font caption" x="20" y="67">从底部上拉，控制与诊断集中在抽屉</text>
+    <g transform="translate(20 88)">
+      <rect width="540" height="304" rx="8" fill="url(#game)" stroke="#53606a"/><use href="#landscape" x="15" y="43" transform="scale(2.7 3.2) translate(0 -12)"/>
+      <rect x="1" y="164" width="538" height="139" rx="10" fill="#20262c" stroke="#53606a"/>
+      <rect x="238" y="170" width="64" height="5" rx="3" fill="#77848c"/>
+      <rect x="15" y="184" width="84" height="20" rx="5" fill="#35514d"/><text class="font micro" x="31" y="197" fill="#a8eee0">Controls</text><text class="font micro" x="113" y="197">Stats</text><text class="font micro" x="160" y="197">Logs</text>
+      <rect x="15" y="213" width="112" height="31" rx="5" fill="#4ecab3"/><text class="font tiny" x="52" y="233" fill="#10211e">Resume</text><rect x="134" y="213" width="93" height="31" rx="5" fill="#39434a"/><text class="font tiny" x="166" y="233">Step</text><rect x="234" y="213" width="93" height="31" rx="5" fill="#39434a"/><text class="font tiny" x="268" y="233">Stop</text>
+      <rect x="343" y="210" width="180" height="73" rx="5" fill="#1b2126"/><text class="font micro" x="354" y="228">60 FPS   ·   16.7 ms</text><text class="font micro" x="354" y="244">0 errors  ·  2 warnings</text><text class="font micro" x="354" y="261">Tap tabs for details</text>
+      <rect x="1" y="1" width="538" height="302" rx="8" fill="none" stroke="#53606a"/>
+    </g>
+    <text class="font caption" x="20" y="424">呼出方式和编辑器底部面板一致。</text><text class="font caption" x="20" y="450">抽屉可收起、半屏或全屏。</text>
+    <rect x="20" y="486" width="540" height="102" rx="10" fill="#242c32"/><text class="font tiny" x="38" y="514">底部：Controls / Stats / Logs</text><text class="font tiny" x="38" y="538">继续、单步、停止操作常驻</text><text class="font tiny" x="38" y="562">可拖动调整，游戏画面继续可见</text>
+  </g>
+  <text class="font sub" x="48" y="773">选 1 / 2 / 3；系统返回键或菜单负责呼出和收起。</text>
+</svg>

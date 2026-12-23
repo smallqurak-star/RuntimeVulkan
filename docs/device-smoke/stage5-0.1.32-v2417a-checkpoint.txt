@@ -1,0 +1,51 @@
+RuntimeVulkan Stage 5 continuation checkpoint
+Date: 2026-12-08
+Device: V2417A / serial 10CF4B10ZD002U8
+Application: com.runtimevulkan.android
+
+Build identity
+--------------
+APP version: 0.1.32
+APP versionCode: 33
+Engine version: 0.1.32
+Engine versionCode: 33
+App patch revision: r32
+Engine patch revision: r30
+Debug APK SHA-256: 3041A45C2F29F0EB0D822272CC90649A0AB627E0EC0D014EBE3C3FBE72605A3D
+Unsigned Release APK SHA-256: 21146606C305F91C9D5D0E8C5D0036A83C7E54D2D10404F322865BD97F4A90F0
+Engine patch SHA-256: C238B0AB65614279BC19F3271F90734F182271024AD438CF6F8C3D4E210DF0A9
+
+Build and test evidence
+-----------------------
+- :app:testDebugUnitTest passed with 93 JVM tests.
+- Android native Debug build passed.
+- Debug APK, unsigned Release APK, and engine patch packaging passed.
+- Gradle was stopped with gradlew.bat --stop after the build; jps showed only Jps.
+- The Debug APK was installed on V2417A without restarting ADB and without changing network configuration.
+- Package inspection reported versionCode 33 and versionName 0.1.32.
+
+Stage 5 implementation in this checkpoint
+------------------------------------------
+- `ScriptCompilerAdapter` is a runtime-independent seam. It receives a deterministic `ScriptBuildPlan`.
+- `ScriptOutputTransaction` stages artifacts outside the published output directory and atomically replaces the complete output directory.
+- Failed compilation, unsafe paths, and cancellation roll back staging and preserve the prior published output.
+- Compiler diagnostics carry severity, phase, code, source path, line, column, and message.
+- `UP_TO_DATE` plans skip the adapter without touching the published output.
+- No CLR, Mono, CoreCLR, C# compiler, assembly loader, debugger, or hot reload is bundled or invoked.
+
+Physical V2417A evidence
+-----------------------
+- The editor reopened in landscape after installation.
+- A non-saving single-pointer upward orbit changed the camera view while the expanded world-origin grid remained present.
+- World y=0, depth-tested scene occlusion policy, origin axes, XYZ labels, and arrowheads remained visible:
+  - stage5-0.1.32-v2417a-editor-open-20261208.png
+  - stage5-0.1.32-v2417a-up-swipe-grid-20261208.png
+- No scene was saved or replaced during this check.
+
+Known limits and next task
+--------------------------
+- Stock ADB input on this device cannot inject physical two-finger events; physical multi-touch, pointer transitions,
+  close pinch, physical gizmo/ring drags, safe-area/layout-width acceptance, real rotation, real low-memory recovery,
+  and real driver-fault coverage remain open.
+- The next Stage 5 increment resolves project `scriptRuntime` to a registered compiler adapter and returns a deterministic
+  managed-runtime-unavailable diagnostic when no pinned runtime is installed. A real runtime/compiler remains unselected.
