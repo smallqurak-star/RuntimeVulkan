@@ -40,3 +40,9 @@ ctest --test-dir D:\RuntimeVulkan\build -C Debug --output-on-failure
 - `assets/shaders/`：Vulkan 1.0 兼容着色器源码。
 - `tests/`：无 GPU 的核心测试，使用临时测试资源，不打包为演示资产。
 - `docs/`：架构、范围和实施进度。
+
+## 许可证
+
+RuntimeVulkan 的自有源代码和项目文档采用 GNU General Public License v3.0（GPL-3.0-only）授权，完整条款见 [`LICENSE`](LICENSE)。
+
+仓库中的第三方组件仍适用其各自的许可证。特别是 `android/gradle/wrapper/` 下的 Gradle Wrapper 文件由 Gradle 项目提供，并保留 Apache License 2.0 许可。使用或再分发这些组件时，请同时遵守对应文件及其上游项目的许可证要求。
