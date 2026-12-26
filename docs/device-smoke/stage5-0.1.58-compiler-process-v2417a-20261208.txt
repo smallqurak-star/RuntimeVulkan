@@ -1,0 +1,59 @@
+RuntimeVulkan Stage 5 compiler process boundary
+Patch date: 2026-12-08
+Build and device verification session: 2026-12-08
+
+Compiler process boundary
+- Added ScriptCompilerProcessSpec and ScriptCompilerProcessAdapter.
+- The executable must be an explicit absolute canonical file.
+- Arguments are passed as an argument vector; reserved engine-owned options
+  cannot be overridden by additional arguments.
+- ProcessBuilder's inherited environment is cleared. Only explicit allowlisted
+  keys can be supplied.
+- The process receives a transaction staging directory, never the published
+  output directory.
+- Expected artifacts are safe relative paths and the complete staged file set
+  must match exactly. Symlinks and unsupported entries are rejected.
+- stdout/stderr are drained concurrently with byte caps; excess bytes are
+  discarded while streams continue draining.
+- Timeout and cancellation terminate the direct child. Android grandchild
+  supervision is not implemented and is a blocker for real SDK use.
+- No adapter is registered at app startup. Tests use an injected fake process
+  factory and do not launch a real .NET compiler.
+
+Verification
+- :app:testDebugUnitTest --offline --no-daemon: BUILD SUCCESSFUL.
+- 188 JVM tests total; 0 failures; 0 errors; 2 Windows symlink-capability skips.
+- Tests cover explicit argv/staging path, allowlisted environment, reserved
+  argument rejection, successful expected output, unexpected outputs, nonzero
+  exit, timeout, cancellation before and after exit, output limit, and old
+  output preservation.
+- :app:assembleDebug :app:assembleRelease
+  :engine-runtime:packageEnginePatch --offline --no-daemon: BUILD SUCCESSFUL.
+- Release trust-root preflight: intentionally unconfigured; managed execution
+  remains disabled.
+
+Artifacts
+- APP/engine: 0.1.58, versionCode 59.
+- Debug APK: 68,309,692 bytes.
+- Debug APK SHA-256:
+  D6D7B6FFD564834FA85C4D6EBCA4348F74F7C8413F589E11266298C52BE6166F
+- Unsigned Release APK SHA-256:
+  D9B8B65DB2241C099A164030BCDDA21B54CE660958FA1E64E099B2BC3CDE9045
+- Engine patch: runtimevulkan-engine-0.1.58-56.rvengine
+- Engine patch SHA-256:
+  D86BB50E3DA881BB0246693C5D9D5865A07EDF212531F76E47F809C4EA13C844
+
+V2417A
+- Serial 10CF4B10ZD002U8 stayed in ADB state `device`.
+- Debug APK installed with `adb install -r`; package reported versionCode 59,
+  versionName 0.1.58, ABI arm64-v8a, and launched into the project library.
+- Both project scene hashes matched before and after installation:
+  9efb5f6f4e2bc1fb75987b1666ceb9b4f4984e00066e5b679b164dbfc76a526a
+  5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+- Screenshot: stage5-0.1.58-v2417a-home-20261208.png.
+
+Next
+- Define the exact .NET SDK command/response-file schema and validate it using
+  an Android-compatible single-process worker or add child-process supervision.
+- Keep the compiler unregistered at app startup and managed execution disabled
+  until production trust root, bridge inventory, and host integration pass.

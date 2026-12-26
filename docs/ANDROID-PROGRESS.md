@@ -1,17 +1,38 @@
 # Android 3D Editor Progress
 
 ## Current checkpoint
-### Latest verified build (`0.1.56`)
-APP/engine `0.1.56`, versionCode 57, app patch `r56`, engine patch revision 54.
-Debug APK `83E5C6CDEAD73E7C620AA636C35B37B7297F5F366ED583F7A25055938A7403A8`; unsigned Release APK `CE4FFFBBF6CD6049F240CF81CA3ABCB933FD8845D04C65C4E481957952B6A856`; engine patch `0FCA32F5A0FE1D9E4857CE2C3C9C7C6345A7DADBFE5F1CE5D6BC432EFCC10FDD`.
-176 JVM tests passed; V2417A versionCode 57 / versionName `0.1.56` launched and both scene hashes remained unchanged. Compiler production admission now checks pinned runtime/compiler identity, ABI target, and `net11.0-android` TFM; managed execution remains disabled.
+### Latest verified build (`0.1.63`)
+APP/engine `0.1.63`, versionCode 64, app patch `r63`, engine patch revision 61.
+Debug APK `B2EF53C054BFA24D9710F1F580F717C78B8DC722234DA8E6BB7FA4A62CCE9D34`; unsigned Release APK `5E8CCD52246923C09FD966092E6A30B930EE0A8A0E1F05322CB9C52E7C0FAFE6`; engine patch `9FAD96DA047BFF5AE5388580CBABBA748CC4DB5CDF37AFFA7E644F3560A5B75D`.
+213 tests passed, 0 failures/errors, 3 Windows symlink-capability skips. Offline Debug/Release/engine-patch passed. V2417A installed/launched versionCode 64 / `0.1.63`; screenshot at `docs/device-smoke/stage5-0.1.63-v2417a-home-20261208.png`; both saved scene hashes matched before/after installation.
+The snapshot store now copies inputs into a per-request app-private directory and verifies streaming size/hash before publication. Tests cover copy/failure/cancellation/conflict/symlink-home. It is not connected to a Service/read-only FD and same-UID code can still mutate the copy. Per the user, the current diagnostic APK is restored to SDK 11.0.101 Roslyn; no cached .NET 6 compiler files are used. PE checks identify the SDK DLLs as Windows AMD64/PE32+ ReadyToRun (ILOnly=false). On V2417A, CoreCLR initializes, then loading the local `Microsoft.CodeAnalysis.dll` returns `BadImageFormatException (0x8007000b)` with matching device/local hash. No Android compile output is verified. Windows fixture compile-only success is not Android evidence. Redistribution review and Android-compatible payload remain open. See `docs/device-smoke/stage5-0.1.63-v2417a-20261208.txt` and `docs/SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`.
+
+### Historical `.1.62` build-only checkpoint
+APP/engine `0.1.62`, versionCode 63, app patch `r62`, engine patch revision 60. This build passed 206 tests (0 failures/errors, 2 Windows symlink-capability skips) and was superseded by `.1.63` before a phone installation. See `docs/device-smoke/stage5-0.1.62-build-adb-offline-20261208.txt`.
+
+### Historical `.1.61` checkpoint
+APP/engine `0.1.61`, versionCode 62, app patch `r61`, engine patch revision 59.
+Debug APK `46D19D9EC9E7007E8F02D3459662CF8E63FBCD705767797FD29A1E124C8EB294`; unsigned Release APK `01C36BF998622BE4C614EA8F01691E9D0AA3CFF056538DD6A7E2AE644D8A2572`; engine patch `FB390D92CD3DC96AA9AAFE2BD63F687CE770992B7FFD4E1EC938BA4DA26C52A5`.
+205 tests passed, 0 failures/errors, 2 Windows symlink-capability skips. Offline Debug/Release/engine patch passed. V2417A versionCode 62 / `0.1.61` launched; both saved scene hashes matched before/after install.
+Wire review follow-up kept DTO and codec count limits identical, required canonical artifact/diagnostic separators, re-hashed request inputs before wire encoding, and documented the remaining immutable-snapshot race.
+
+### Historical `.1.60` checkpoint
+
+### Historical `.1.59` checkpoint
+### Historical `.1.58` build
+APP/engine `0.1.58`, versionCode 59, app patch `r58`, engine patch revision 56.
+Debug APK `D6D7B6FFD564834FA85C4D6EBCA4348F74F7C8413F589E11266298C52BE6166F`; unsigned Release APK `D9B8B65DB2241C099A164030BCDDA21B54CE660958FA1E64E099B2BC3CDE9045`; engine patch `D86BB50E3DA881BB0246693C5D9D5865A07EDF212531F76E47F809C4EA13C844`.
+188 JVM tests passed, with 0 failures/errors and 2 Windows symlink-capability skips. Debug/Release and engine-patch builds passed. V2417A versionCode 59 / versionName `0.1.58` launched; both scene hashes matched across installation.
+The explicit process adapter validates canonical executable/argv, a cleared allowlisted environment, staging-only output, exact no-symlink artifact sets, bounded concurrent output, timeout/cancellation, and rollback. It is not registered at app startup and does not invoke the real .NET SDK. Android grandchild supervision remains a production integration blocker; trust root is unconfigured and managed execution stays disabled.
+The installed .NET SDK/workload audited for the smoke APK is Windows-hosted; it does not establish a usable Android SDK/MSBuild process. Next prove the isolated on-device CompilerWorker and offline compiler/reference package before any real compile invocation. See `docs/SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`.
+Evidence: `docs/device-smoke/stage5-0.1.58-compiler-process-v2417a-20261208.txt`.
+
+### Historical `.1.56` checkpoint
 
 ### Historical `.1.55` checkpoint
 
 
-- **Current focus:** Stage 3/4 physical acceptance gaps; Stage 5 compiler-adapter production boundary and pinned .NET/CoreCLR package contract
-**State:** In progress  
-**Latest verified build (patch date 2026-12-08):** APP and built-in engine are `0.1.55`, versionCode 56; app patch revision `r55`, engine patch revision 53. Debug APK SHA-256: `6DE586FAC65ACABE13D8291470DFC2A1494072D41DEBECA8E838A6DA4EAE162F`; unsigned Release APK SHA-256: `089DAD99FE6DE18EBADBA5B616B16EF3569338B4DA80873973436F2355B6A44F`; engine update `runtimevulkan-engine-0.1.55-53.rvengine` SHA-256: `4D0B4603BA48EB3E5B6698B0A002A5708396F403A9B9F09FEE24AED2CA9FD6E7`. The current source test suite reports 165 tests, 0 failures, 0 errors, and 2 skipped because the Windows host did not permit creation of symlink fixtures. Offline native Debug, unsigned Release, APK, engine-patch, and `checkReleaseTrustRoot` preflight all passed; preflight logged that release runtime trust is intentionally unconfigured and managed execution remains disabled. V2417A versionCode 56 / versionName `0.1.55` launched successfully after the authorized ADB restart; both saved scene hashes matched before and after install (`94346279ad69af87ae478058f24771350382bb8103b52efc6e4e4061057923c8` and `5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06`). ADB is online. `EngineApp` resolves the debug/release trust-root resource boundary during metadata-only startup inspection; debug remains unconfigured, release requires a future reviewed `assets/runtime-package-trust-root.txt` resource, and no managed code loads or executes. Runtime registration requires a usable trust root and verified active metadata, and returns `METADATA_REGISTERED` only as a non-executing state. Managed execution stays disabled. The verifier accepts legacy v1 archives and validates v2 signed Android host-layout entries; the producer emits v2 with explicit host-root, and the private installer extracts/rehashes v2 host files and stores them in an install receipt. Production APK trust-root embedding, bridge approval, compiler/runtime integration, and actual managed execution remain. Earlier screenshots and viewport notes remain historical, not new gesture acceptance. Stage 3/4 physical acceptance gaps and desktop CTest's missing Windows CRT headers/runtime DLLs remain open. User-selected grid policy C remains.
+**Historical `.1.55` summary:** Stage 3/4 physical acceptance gaps remain open. Stage 5 was in progress with the runtime package trust/startup metadata gates in place; the release trust root and managed execution were intentionally disabled. See the version-specific artifact and device evidence in the checkpoint history below.
 
 ### Current continuation checkpoint (.1.41)
 

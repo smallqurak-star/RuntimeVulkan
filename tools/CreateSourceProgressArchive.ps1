@@ -1,3 +1,7 @@
+param(
+    [string]$DeviceValidationStatus = 'Not run'
+)
+
 $ErrorActionPreference = 'Stop'
 
 Add-Type -AssemblyName System.IO.Compression
@@ -88,7 +92,8 @@ APK SHA-256: $apkHash
 APK size: $((Get-Item -LiteralPath $apk).Length) bytes
 Included: source, documentation, device-smoke evidence, current checkpoint, latest Debug APK
 Excluded: .git, build/bin/obj/.gradle caches, historical APKs/backups, engine patch binaries, runtime binaries, package caches, local.properties, signing/private-key files
-The latest Debug APK was built and device-validated before packaging; packaging itself performs no build or install.
+Device validation: $DeviceValidationStatus
+The latest Debug APK was built before packaging; packaging itself performs no build or install.
 "@
     $manifestEntry = $zip.CreateEntry('PACKAGE-MANIFEST.txt', [System.IO.Compression.CompressionLevel]::Optimal)
     $writer = [System.IO.StreamWriter]::new(

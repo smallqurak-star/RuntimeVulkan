@@ -2,14 +2,36 @@
 
 ## Current delivery
 
-Versioned checkpoints below the latest `.1.56` entry are historical and superseded by it.
+Versioned checkpoints below the latest `.1.63` entry are historical and superseded by it.
+**Latest verified checkpoint (`0.1.63`, patch date `2026-12-08`):** APP/engine versionCode 64, app patch `r63`, engine patch revision 61.
+Debug APK SHA-256 `B2EF53C054BFA24D9710F1F580F717C78B8DC722234DA8E6BB7FA4A62CCE9D34`; unsigned Release APK SHA-256 `5E8CCD52246923C09FD966092E6A30B930EE0A8A0E1F05322CB9C52E7C0FAFE6`; engine patch SHA-256 `9FAD96DA047BFF5AE5388580CBABBA748CC4DB5CDF37AFFA7E644F3560A5B75D`.
+All 213 JVM tests pass (0 failures/errors, 3 Windows symlink-capability skips); offline Debug/Release and engine-patch builds passed. V2417A reports versionCode 64 / versionName `0.1.63`; the project hub launched and both saved-scene hashes remained unchanged.
+The snapshot store copies and hashes a planned input set into an app-private per-request directory, then marks it ready after atomic publication. It is not immutable against same-UID mutation and is not wired to read-only FD IPC. Per the user's instruction, the probe is back on SDK 11.0.101 only. Those Roslyn binaries are Windows AMD64 PE32+ ReadyToRun; V2417A CoreCLR initializes but returns `BadImageFormatException` loading them, with matching local/device hashes. No Android compile output is verified. Production compiler registration and managed execution stay disabled; license approval remains open.
+See `docs/device-smoke/stage5-0.1.63-v2417a-20261208.txt`, `docs/device-smoke/stage5-0.1.63-v2417a-home-20261208.png`, `docs/SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`, and `docs/WORKSPACE-CHECKPOINT-2026-12-08.md`.
 
-**Latest verified checkpoint (`0.1.56`, patch date `2026-12-08`):** APP/engine versionCode `57`, app patch `r56`, engine patch revision `54`.
+
+### Historical `.1.60` checkpoint
+Debug APK SHA-256 `8890E8B7B0CEC355B79989D63968A8069ED815949CF965CAB1A219AFC18397BA`; unsigned Release APK SHA-256 `BA5971D9F7605C4F80334AECADB61DA0456FC647F206741A7A3D3E2CA9A5B300`; engine patch SHA-256 `3D86D90939DF55051F6D8BF3EDFE861AE6B205AA108ED76BEF886A7938EBAC40`.
+All 203 JVM tests pass (0 failures/errors, 2 Windows symlink-capability skips). Offline Debug/Release/engine patch builds passed. Release trust remains unconfigured.
+V2417A reports versionCode 61 / versionName `0.1.60`; app launched into project library and both scene hashes matched before/after installation.
+The CompilerWorker DTO contract and deterministic bounded `RVWK` wire codec are implemented. The codec carries metadata only; it does not implement Binder, CoreCLR startup, Roslyn loading, or C# compilation. The Android CompilerWorker feasibility gate remains.
+See `docs/device-smoke/stage5-0.1.60-worker-wire-codec-v2417a-20261208.txt`, `docs/SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`, and `docs/WORKSPACE-CHECKPOINT-2026-12-08.md`.
+
+### Historical `.1.58` checkpoint
+Debug APK SHA-256 `D6D7B6FFD564834FA85C4D6EBCA4348F74F7C8413F589E11266298C52BE6166F`; unsigned Release APK SHA-256 `D9B8B65DB2241C099A164030BCDDA21B54CE660958FA1E64E099B2BC3CDE9045`; engine patch SHA-256 `D86BB50E3DA881BB0246693C5D9D5865A07EDF212531F76E47F809C4EA13C844`.
+All 188 JVM tests pass (0 failures/errors, 2 Windows symlink-capability skips). Debug/Release and engine-patch builds passed; the release trust root is intentionally unconfigured.
+V2417A reports versionCode 59 / versionName `0.1.58`, launches into the project library, and both saved scene hashes match across installation.
+The explicit compiler-process boundary now enforces canonical executable/argv, a cleared allowlisted environment, staging-only output, exact no-symlink artifact sets, bounded concurrent output drain, timeout/cancellation, and rollback. The fake-process tests do not launch .NET. Direct-child-only termination leaves Android grandchild supervision as a real-SDK integration blocker; no adapter is registered at startup and managed execution stays disabled.
+The local .NET SDK is Windows-hosted, so it is not accepted as proof of an on-device `dotnet build` host. The next Stage 5 task is to prove an isolated Android CompilerWorker and its offline compiler/reference package before any real compiler registration. See `docs/SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`.
+Evidence: `docs/device-smoke/stage5-0.1.58-compiler-process-v2417a-20261208.txt`, `docs/device-smoke/stage5-0.1.58-v2417a-home-20261208.png`, and `docs/SCRIPT-COMPILER-PRODUCTION-BOUNDARY.md`.
+
+
+### Historical `.1.56` checkpoint
 Debug APK SHA-256 `83E5C6CDEAD73E7C620AA636C35B37B7297F5F366ED583F7A25055938A7403A8`; unsigned Release APK SHA-256 `CE4FFFBBF6CD6049F240CF81CA3ABCB933FD8845D04C65C4E481957952B6A856`; engine patch SHA-256 `0FCA32F5A0FE1D9E4857CE2C3C9C7C6345A7DADBFE5F1CE5D6BC432EFCC10FDD`.
 The current source test suite has 176 tests, 0 failures/errors, and 2 host-capability skips. Offline Debug, unsigned Release, synchronized APK, and engine-patch builds passed, including the release trust-root preflight.
 V2417A reports versionCode `57` / versionName `0.1.56` installed and launched; both saved scene hashes match before and after install.
 The compiler production policy admits only the pinned runtime/compiler identity, Android ABI target, and `net11.0-android` framework, while output remains transactional. Managed execution remains disabled until trust root, host bridge, and real compiler/runtime adapter gates are independently reviewed.
-See `docs/device-smoke/stage5-0.1.56-v2417a-home-20261223.png`, `docs/SCRIPT-COMPILER-PRODUCTION-BOUNDARY.md`, and `docs/WORKSPACE-CHECKPOINT-2026-12-08.md`.
+See `docs/device-smoke/stage5-0.1.56-v2417a-home-20261208.png`, `docs/SCRIPT-COMPILER-PRODUCTION-BOUNDARY.md`, and `docs/WORKSPACE-CHECKPOINT-2026-12-08.md`.
 
 ### Historical `.1.55` checkpoint
 

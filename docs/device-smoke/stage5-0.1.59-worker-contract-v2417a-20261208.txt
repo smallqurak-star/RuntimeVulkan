@@ -1,0 +1,68 @@
+RuntimeVulkan Stage 5 CompilerWorker request contract
+Verification date: 2026-12-08
+
+Implemented contract
+- Added a versioned Android CompilerWorker request/completion data contract.
+- Requests pin protocol version, request/cancellation UUIDs, runtime/compiler
+  identity, ABI, TFM, engine API version, project root, staging directory,
+  input fingerprint, and per-input kind/path/size/SHA-256.
+- Validation rejects unsupported pin/ABI/TFM, unsafe or non-canonical paths,
+  symlinked inputs, missing inputs, duplicate descriptors, malformed hashes,
+  and input-count/byte-limit violations.
+- Snapshot verification re-hashes every source/reference input before compile.
+- The input fingerprint is recomputed using ScriptBuildPlanner's exact kind,
+  path, byte count, SHA-256, separator, and ordering scheme.
+- Successful completion validates request identity and exact expected artifact
+  paths. Failed/cancelled completion cannot claim publishable output.
+- This is a transport DTO/validation contract only: no Android Service/Binder,
+  CoreCLR worker, Roslyn package, or script execution is wired.
+
+Host placement audit
+- Read-only Windows host audit found SDK 11.0.101 and Android workload
+  37.2.31/11.0.100. The smoke project's dotnet publish commands are host-side.
+- Installed SDK Roslyn files are about 44.5 MB; .NET reference pack about
+  46.7 MB; Android.Ref.37 about 206.3 MB. These are raw local install sizes,
+  not proposed APK sizes.
+- No Roslyn NuGet package was found in the local NuGet cache. The installed
+  csc runtimeconfig requests net10.0 with .NET runtime 11.0.1 and major
+  roll-forward. Android CoreCLR compatibility is unproven.
+- No restore, build, download, or network operation was performed by the
+  inventory audit.
+- `docs/SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md` selects an isolated on-device
+  CompilerWorker as the preferred direction, pending package compatibility,
+  licensing, memory, and real device proof. It explicitly rejects interpreting
+  the Windows SDK as an Android CLI host.
+
+Verification
+- :app:testDebugUnitTest --offline --no-daemon: BUILD SUCCESSFUL.
+- 194 JVM tests total; 0 failures; 0 errors; 2 Windows symlink-capability skips.
+- :app:assembleDebug :app:assembleRelease
+  :engine-runtime:packageEnginePatch --offline --no-daemon: BUILD SUCCESSFUL.
+- Release trust root remains intentionally unconfigured; managed execution
+  remains disabled.
+
+Artifacts
+- APP/engine: 0.1.59, versionCode 60.
+- Debug APK: 68,326,076 bytes.
+- Debug APK SHA-256:
+  987B1E90940B925F54C4F56C22115AD6DECF8A1571CC826D641C367362FF42D7
+- Unsigned Release APK SHA-256:
+  C021B699E9F02E42D13A93C311AF092334F4C42994E92A1536D8D1950C7AC75D
+- Engine patch: runtimevulkan-engine-0.1.59-57.rvengine
+- Engine patch SHA-256:
+  3F28B7337D18D7158537ED9480CB263C1A016A31719CD7A37411EED41DD485E2
+
+V2417A
+- Serial 10CF4B10ZD002U8 stayed in ADB state `device`.
+- Debug APK installed with `adb install -r`; versionCode 60 / versionName
+  0.1.59 / arm64-v8a observed and app launched into project library.
+- Scene hashes before and after install were identical:
+  9efb5f6f4e2bc1fb75987b1666ceb9b4f4984e00066e5b679b164dbfc76a526a
+  5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+- Screenshot: stage5-0.1.59-v2417a-home-20261208.png.
+
+Next
+- Prove the pinned Roslyn/compiler package under an isolated Android CoreCLR
+  worker using local hash-pinned references, without restore/network access.
+- If compatibility, licensing, memory, or worker supervision fails, stop and
+  revise the host decision before integrating the real compiler.

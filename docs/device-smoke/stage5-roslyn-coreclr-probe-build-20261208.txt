@@ -1,0 +1,79 @@
+Stage 5 isolated Roslyn/CoreCLR diagnostic build
+Date: 2026-12-08
+
+Scope:
+  Diagnostic-only code in tools/coreclr-native-probe and
+  tools/coreclr-android-host-probe. No RuntimeVulkan app registration,
+  project-scene access, network restore, or gameplay script invocation.
+
+Local managed build:
+  SDK: 11.0.101
+  Roslyn assemblies: local SDK sdk/11.0.101/Roslyn/bincore
+  NuGet.Config: package sources cleared
+  Build: successful, 0 warnings, 0 errors
+
+Windows CoreCLR run:
+  Fixed fixture compiled using the host TPA list.
+  Emitted assembly: 2,560 bytes
+  SHA-256: 0c60eec8805d3c32447bf7d1b0cbe84ea2a29507dfd62a5a0bc7a96500a6ca08
+  Assembly loaded for name/type metadata checks; generated method was not invoked.
+  Exit code: 0
+
+Android diagnostic APK:
+  Path: tools/coreclr-android-host-probe/app/build/outputs/apk/debug/app-debug.apk
+  Package ID: com.runtimevulkan.coreclrhostprobe
+  ABI: arm64-v8a
+  Size: 58,027,998 bytes
+  SHA-256: BA1A7E5A08D90DEF8C0BE1C447C2ECB0A88272CC525139B677A1ABF4A4B24E3D
+  Build: successful, offline Gradle
+  Device run: NOT TESTED; V2417A was absent after the authorized ADB restart.
+
+Limitations:
+  Windows compilation does not prove Android CoreCLR/Roslyn compatibility.
+  The fixture references runtime implementation assemblies from the host TPA,
+  not a reviewed production engine API reference pack.
+  Roslyn/SDK redistribution and notice requirements remain unreviewed; this
+  APK is local diagnostic output and is excluded from the source handoff.
+  The existing .NET-for-Android APK checker requires libmonodroid.so and is
+  not applicable to this custom C++ CoreCLR host APK.
+
+Next:
+  Resolve or replace the local SDK Roslyn assemblies that fail Android load
+  with BadImageFormatException. Re-run compile/output/load under the exact
+  pinned Android CoreCLR, then audit the dependency/license graph and select
+  a proper pinned engine reference set before package/worker integration.
+
+Follow-up device result (2026-12-08 checkpoint)
+  The diagnostic package was installed/launched on V2417A, later reinstalled
+  with native stage logging, and uninstalled. Native logs show CoreCLR library
+  loading, export lookup, error-writer setup, and coreclr_initialize all
+  return successfully. The latest reflection API harness entered managed code,
+  then caught BadImageFormatException (0x8007000b) when loading the local SDK
+  Microsoft.CodeAnalysis.dll. The APK/device SHA-256 values match, so transfer
+  corruption is not the cause. No Android Roslyn compile or assembly load was
+  verified. Earlier static API/JIT and direct csc.dll attempts aborted with
+  SIGABRT before output.
+
+Latest local diagnostic APK (includes csc.dll and its SDK runtimeconfig/deps):
+  Size: 60,415,003 bytes
+  SHA-256: 04EEE98C038C28D4AAF918BD3DE36F10EA7CDD89FF5A780C5FEA9E57C16CBE53
+  The APK is local diagnostics only, not part of the RuntimeVulkan handoff
+  artifact and not cleared for redistribution. Latest Windows fixture compile
+  output is 2,560 bytes, SHA-256
+  46d61fa42aaee10d266d6e12e686c69f4529e10b448069e590b40fabd8c9bdf0; this
+  harness intentionally does not load the emitted fixture.
+
+User-selected SDK continuation
+  The user explicitly asked to keep the original SDK/Roslyn version and not
+  substitute the cached .NET 6 dotnet-format assemblies. The diagnostic source
+  and probe APK are restored to SDK 11.0.101 Roslyn/bincore only.
+  Windows PE checks report Microsoft.CodeAnalysis.dll,
+  Microsoft.CodeAnalysis.CSharp.dll, and csc.dll as AMD64 / PE32+ with
+  ILOnly=false and a ReadyToRun native header. They are Windows x64 diagnostic
+  inputs, not Android ARM64 portable IL.
+  Rebuilt API-only diagnostic APK: 60,414,790 bytes
+  SHA-256: AD5A95AF10D3022E235C45C2E35363B5D84C87673279694232A10270C2B30986
+  V2417A CoreCLR initialized and returned from execute; loading the pinned SDK
+  11 Microsoft.CodeAnalysis.dll produced BadImageFormatException 0x8007000b.
+  Device file hashes match local. The separate probe package was uninstalled;
+  RuntimeVulkan 0.1.63 remains installed and both scene hashes are unchanged.

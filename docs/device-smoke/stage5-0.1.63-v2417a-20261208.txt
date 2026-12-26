@@ -1,0 +1,70 @@
+RuntimeVulkan Stage 5 / V2417A checkpoint
+Project date: 2026-12-08
+Device reported model: V2417A / PD2417, arm64-v8a
+
+Build
+  APP/engine version: 0.1.63
+  versionCode: 64
+  app patch: r63
+  engine patch: r61
+  Offline Gradle tasks: testDebugUnitTest, assembleDebug, assembleRelease,
+    packageEnginePatch
+  JVM tests: 213 total, 0 failures, 0 errors, 3 host-capability skips
+  Debug APK size: 68,375,228 bytes
+  Debug APK SHA-256: B2EF53C054BFA24D9710F1F580F717C78B8DC722234DA8E6BB7FA4A62CCE9D34
+  Unsigned Release APK size: 49,629,425 bytes
+  Unsigned Release APK SHA-256: 5E8CCD52246923C09FD966092E6A30B930EE0A8A0E1F05322CB9C52E7C0FAFE6
+  Engine patch: runtimevulkan-engine-0.1.63-61.rvengine
+  Engine patch size: 1,418,476 bytes
+  Engine patch SHA-256: 9FAD96DA047BFF5AE5388580CBABBA748CC4DB5CDF37AFFA7E644F3560A5B75D
+  Release trust root is intentionally unconfigured; managed execution remains disabled.
+
+Main app
+  Installed with `adb install -r`, then launched with `monkey`.
+  Device package reports versionCode=64, versionName=0.1.63, ABI arm64-v8a.
+  Project hub was visible; screenshot: stage5-0.1.63-v2417a-home-20261208.png
+  Existing saved scene hashes before and after app update:
+    0614bcd1-9d55-4c31-b67b-301db0e47a55/Scenes/Main.scene
+      9efb5f6f4e2bc1fb75987b1666ceb9b4f4984e00066e5b679b164dbfc76a526a
+    e941d760-2f0f-4f4a-83dd-87be768a0ccb/Scenes/Main.scene
+      5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+  Both remained unchanged after the separate probe app was removed.
+
+Isolated Roslyn/CoreCLR attempt
+  Probe package: com.runtimevulkan.coreclrhostprobe (distinct package ID).
+  The APK was installed and launched after the main app update.
+  It staged the managed harness, local SDK Roslyn/csc assemblies, and Android
+  runtime files into that package's private data directory.
+  Native logs proved `dlopen`, host export lookup, error-writer setup, and
+  `coreclr_initialize` all succeeded. With the latest API harness,
+  `coreclr_execute_assembly` returned normally, but loading the local SDK
+  `Microsoft.CodeAnalysis.dll` returned `BadImageFormatException`
+  (`0x8007000b`). No Android source compile or output DLL succeeded. The
+  device copies of `Microsoft.CodeAnalysis.dll` and
+  `Microsoft.CodeAnalysis.CSharp.dll` match their local SDK SHA-256 values:
+    C42EE727F3830429B37503A5D35116316D7B189ECC17E807841F881CBD8C8332
+    A5E7128EA8D75B8091EE039F8487AF2D5AEFBE21992ACF6DC1BE6DE6385786A4
+  Earlier static API/JIT and direct SDK `csc.dll` attempts terminated with
+  SIGABRT in `libcoreclr.so` before compiler output. Per the user's explicit
+  direction, the current diagnostic source/build uses only SDK 11.0.101, not
+  the cached .NET 6 Roslyn copy. The rebuilt probe APK is 60,414,790 bytes
+  (SHA-256
+  `AD5A95AF10D3022E235C45C2E35363B5D84C87673279694232A10270C2B30986`).
+  The probe package was uninstalled after these attempts. RuntimeVulkan
+  remained installed and returned to the foreground; its project files were
+  not modified.
+
+Windows-only Roslyn control
+  Local SDK 11.0.101, NuGet sources cleared, 0 warnings / 0 errors.
+  Fixed fixture compiled; the latest JIT-isolation harness does not load it.
+  Output size: 2,560 bytes
+  Output SHA-256: 46d61fa42aaee10d266d6e12e686c69f4529e10b448069e590b40fabd8c9bdf0
+  Repeat run produced the same metadata and output hash.
+  This result is not Android compatibility evidence.
+
+Next Stage 5 item
+  Explain/replace the BadImageFormatException while loading the SDK Roslyn
+  assemblies under this Android CoreCLR host. Keep the production compiler
+  unregistered. No Android C# compile success is claimed. Then review Roslyn
+  redistribution/third-party notices and the target reference set before any
+  runtime package integration.

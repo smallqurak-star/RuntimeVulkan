@@ -5,16 +5,28 @@ plugins {
 val userProfile = System.getenv("USERPROFILE") ?: error("USERPROFILE is not set")
 val runtimeRoot = file("$userProfile/.nuget/packages/microsoft.netcore.app.runtime.android-arm64/11.0.1/runtimes/android-arm64")
 val managedOutput = file("../../coreclr-native-probe/managed/bin/Release/net11.0")
+val roslynDirectory = file("${System.getenv("ProgramFiles")}\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore")
 val generatedRoot = layout.buildDirectory.dir("generated/coreclr-host-inputs")
 val generatedAssets = generatedRoot.map { it.dir("assets") }
 val generatedJniLibs = generatedRoot.map { it.dir("jniLibs") }
 
-val stageCoreClrInputs = tasks.register<Copy>("stageCoreClrInputs") {
+val stageCoreClrInputs = tasks.register<Sync>("stageCoreClrInputs") {
     from(runtimeRoot.resolve("lib/net11.0")) {
         into("assets/runtime/android-arm64/lib/net11.0")
     }
     from(managedOutput) {
-        include("CoreClrManagedProbe.dll", "CoreClrManagedProbe.deps.json", "CoreClrManagedProbe.runtimeconfig.json")
+        include(
+            "CoreClrManagedProbe.dll",
+            "CoreClrManagedProbe.deps.json",
+            "CoreClrManagedProbe.runtimeconfig.json",
+        )
+        into("assets/app")
+    }
+    from(roslynDirectory) {
+        include(
+            "Microsoft.CodeAnalysis.dll",
+            "Microsoft.CodeAnalysis.CSharp.dll",
+        )
         into("assets/app")
     }
     from(runtimeRoot.resolve("lib/net11.0/System.Private.CoreLib.dll")) {
@@ -23,6 +35,9 @@ val stageCoreClrInputs = tasks.register<Copy>("stageCoreClrInputs") {
     from(runtimeRoot.resolve("native")) {
         include("*.so")
         into("jniLibs/arm64-v8a")
+    }
+    from(runtimeRoot.resolve("native")) {
+        include("*.so")
         into("assets/runtime/android-arm64/native")
     }
     into(generatedRoot)

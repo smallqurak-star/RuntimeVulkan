@@ -1,6 +1,6 @@
 RuntimeVulkan Stage 5 compiler-adapter production boundary
 Patch date: 2026-12-08
-Built and verified during the 2026-12-23 workspace session.
+Built and verified during the 2026-12-08 workspace session.
 
 Implementation
 - Added ScriptCompilerProductionPolicy.
@@ -43,7 +43,7 @@ V2417A device
 - Saved Main.scene hashes before/after installation:
   94346279ad69af87ae478058f24771350382bb8103b52efc6e4e4061057923c8
   5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
-- Screenshot: stage5-0.1.56-v2417a-home-20261223.png.
+- Screenshot: stage5-0.1.56-v2417a-home-20261208.png.
 
 Boundary status
 - The compiler policy is admission-only; it does not ship a compiler process.

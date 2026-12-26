@@ -7,5 +7,17 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RuntimeVulkanDotNetRoot Condition="'$(RuntimeVulkanDotNetRoot)' == ''">$(ProgramFiles)\dotnet</RuntimeVulkanDotNetRoot>
+    <RuntimeVulkanRoslynDirectory>$(RuntimeVulkanDotNetRoot)\sdk\11.0.101\Roslyn\bincore</RuntimeVulkanRoslynDirectory>
   </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeAnalysis">
+      <HintPath>$(RuntimeVulkanRoslynDirectory)\Microsoft.CodeAnalysis.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp">
+      <HintPath>$(RuntimeVulkanRoslynDirectory)\Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
 </Project>

@@ -1,0 +1,34 @@
+RuntimeVulkan Stage 5 build checkpoint
+Date: 2026-12-08
+
+APP and built-in engine version: 0.1.62
+Version code: 63
+App patch revision: 62
+Engine patch revision: 60
+Patch date: 2026-12-08
+
+Offline Gradle command:
+  :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+  :engine-runtime:packageEnginePatch --offline --no-daemon
+
+Result: BUILD SUCCESSFUL.
+JVM tests: 206, failures 0, errors 0, skipped 2 (Windows symlink capability).
+Release trust-root preflight: intentionally unconfigured; managed execution stays disabled.
+
+Debug APK: android/app/build/outputs/apk/debug/app-debug.apk
+Size: 68,358,844 bytes
+SHA-256: 2C51D05100872D3FA79259B91FECA5C58D01D54E617CE4A37E3C1AB352D48547
+
+Unsigned Release APK: android/app/build/outputs/apk/release/app-release-unsigned.apk
+Size: 49,613,037 bytes
+SHA-256: 5BCB33CFBE0EC5E2EE6D04551C58A0CE3698A851520C4853A8529930CDDD1B04
+
+Engine patch: android/engine-runtime/build/outputs/engine-patch/runtimevulkan-engine-0.1.62-60.rvengine
+Size: 1,418,478 bytes
+SHA-256: E1E9EB6D1C2405E0A0E561BE7135036D7C9DA26726C75A6F80BC3C964662F305
+
+Device outcome:
+  V2417A was offline before the authorized ADB service restart.
+  The service restarted, but `adb devices -l` returned an empty list.
+  APK install/launch and scene-hash checks were not run.
+  No device project data was read, written, or restored.

@@ -1,0 +1,54 @@
+RuntimeVulkan Stage 5 CompilerWorker wire codec
+Verification date: 2026-12-08
+
+Implemented
+- Added a deterministic bounded binary codec for CompilerWorker request and
+  completion metadata. This codec does not transfer source/assembly bytes and
+  does not implement Binder/service transport.
+- Envelope: RVWK magic, wire format version, message type, reserved flags,
+  declared payload length, and a maximum encoded size of 16 MiB.
+- Uses fixed explicit enum tags, big-endian fixed-width numbers, strict
+  length-prefixed UTF-8, canonical input/artifact ordering, and rejects NUL,
+  malformed UTF-8, unsupported tags/flags, truncation, oversized fields,
+  invalid counts, length mismatch, and trailing bytes.
+- The Android Service transport must not inline source snapshots or a
+  maximum-size message in Binder. The current ADR requires a bounded private
+  manifest/snapshot file via read-only ParcelFileDescriptor or a reviewed
+  chunk protocol. No actual transport is wired.
+
+Verification
+- :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+  :engine-runtime:packageEnginePatch --offline --no-daemon: BUILD SUCCESSFUL.
+- 203 JVM tests total; 0 failures; 0 errors; 2 Windows symlink-capability skips.
+- Wire tests cover request/completion round-trip, deterministic ordering,
+  malformed envelopes, truncated/trailing data, bad tags, invalid UTF-8,
+  oversized lengths/counts, and fixed pin/fingerprint validation.
+- Release trust root remains intentionally unconfigured; managed execution is
+  disabled.
+
+Artifacts
+- APP/engine: 0.1.60, versionCode 61.
+- Debug APK: 68,358,840 bytes.
+- Debug APK SHA-256:
+  8890E8B7B0CEC355B79989D63968A8069ED815949CF965CAB1A219AFC18397BA
+- Unsigned Release APK SHA-256:
+  BA5971D9F7605C4F80334AECADB61DA0456FC647F206741A7A3D3E2CA9A5B300
+- Engine patch: runtimevulkan-engine-0.1.60-58.rvengine
+- Engine patch SHA-256:
+  3D86D90939DF55051F6D8BF3EDFE861AE6B205AA108ED76BEF886A7938EBAC40
+
+V2417A
+- Serial 10CF4B10ZD002U8 remained in ADB state `device`.
+- Debug APK installed with `adb install -r`, package versionCode 61,
+  versionName 0.1.60, ABI arm64-v8a, and launched into project library.
+- Both Main.scene hashes matched before and after installation:
+  9efb5f6f4e2bc1fb75987b1666ceb9b4f4984e00066e5b679b164dbfc76a526a
+  5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06
+- Screenshot: stage5-0.1.60-v2417a-home-20261208.png.
+
+Next
+- Prove the on-device CoreCLR plus pinned Roslyn/managed compiler dependency
+  bundle in an isolated process, including license review, memory/disk budget,
+  offline operation, and cancellation.
+- Do not register the worker at app startup until that proof, runtime trust,
+  and Android host/bridge integration are complete.

@@ -1,30 +1,32 @@
 # RuntimeVulkan Workspace Checkpoint
 
 **Checkpoint date:** 2026-12-08  
-**Project version:** APP and built-in engine `0.1.56`, versionCode `57`  
-**Patch state:** app patch `r56`; engine patch revision `54`; patch date `2026-12-08`
+**Project version:** APP and built-in engine `0.1.63`, versionCode `64`  
+**Patch state:** app patch `r63`; engine patch revision `61`; patch date `2026-12-08`
 
 ## Delivered Snapshot
 
-The handoff archive contains the current workspace source and documentation,
-device-smoke evidence, and the newly built `.1.56` Android Debug APK. The APK
-and engine patch were rebuilt offline; V2417A was reconnected after an
-authorized ADB restart, the APK installed/launched, and the project scene
-hashes remained unchanged.
+The handoff archive is regenerated from the current workspace and includes the
+newly built `.1.63` Android Debug APK. The APK and engine patch were rebuilt
+offline. The APK installed and launched on V2417A; the project hub screenshot
+was captured, and both existing `Main.scene` hashes were unchanged. The
+separate CoreCLR/Roslyn diagnostic APK was exercised and uninstalled afterward;
+the current API harness reports `BadImageFormatException` loading the local
+SDK Roslyn assembly, while earlier static/JIT and csc attempts aborted.
 
 | Item | Value |
 | --- | --- |
 | APK package | `com.runtimevulkan.android` |
-| APK version | `0.1.56` / versionCode `57` |
+| APK version | `0.1.63` / versionCode `64` |
 | APK variant / ABIs | Debug / `arm64-v8a`, `x86_64` |
-| APK size | `68,260,540` bytes |
-| APK SHA-256 | `83E5C6CDEAD73E7C620AA636C35B37B7297F5F366ED583F7A25055938A7403A8` |
+| APK size | `68,375,228` bytes |
+| APK SHA-256 | `B2EF53C054BFA24D9710F1F580F717C78B8DC722234DA8E6BB7FA4A62CCE9D34` |
 | Source APK path | `android/app/build/outputs/apk/debug/app-debug.apk` |
 | Archive APK path | `artifacts/runtimevulkan-android-debug.apk` |
-| Unsigned Release APK SHA-256 | `CE4FFFBBF6CD6049F240CF81CA3ABCB933FD8845D04C65C4E481957952B6A856` |
-| Engine patch | `runtimevulkan-engine-0.1.56-54.rvengine` |
-| Engine patch size | `1,418,477` bytes |
-| Engine patch SHA-256 | `0FCA32F5A0FE1D9E4857CE2C3C9C7C6345A7DADBFE5F1CE5D6BC432EFCC10FDD` |
+| Unsigned Release APK SHA-256 | `5E8CCD52246923C09FD966092E6A30B930EE0A8A0E1F05322CB9C52E7C0FAFE6` |
+| Engine patch | `runtimevulkan-engine-0.1.63-61.rvengine` |
+| Engine patch size | `1,418,476` bytes |
+| Engine patch SHA-256 | `9FAD96DA047BFF5AE5388580CBABBA748CC4DB5CDF37AFFA7E644F3560A5B75D` |
 
 The engine patch is recorded for traceability but is not included in the
 source-plus-APK archive. Historical APKs, device backup archives, Gradle/NDK
@@ -32,17 +34,53 @@ build outputs, test output, package caches, and signing keys are excluded.
 
 ## Verified State
 
-- The current Android JVM test run reports 176 tests, 0 failures, 0 errors,
-  and 2 host-capability skips for Windows symlink fixtures. The suite covers
+- The current Android JVM test run reports 213 tests, 0 failures, 0 errors,
+  and 3 host-capability skips for Windows symlink fixtures. The suite covers
   trust-root asset/build/startup gates, metadata-only active package inspection,
   startup coordinator, bridge policy, runtime registration, and CoreCLR/v2
-  installer checks.
+  installer checks. Process-boundary tests cover command-vector isolation,
+  staging-only output, allowlisted environment, reserved-option rejection,
+  output-set/symlink checks, cancellation, timeout, output limits, and rollback.
+  CompilerWorker request/completion DTO, private input snapshot, and RVWK wire
+  tests cover pinned identity, exact planner fingerprint, streamed input
+  rehash/copy, cancellation cleanup, existing-request preservation, symlink
+  home rejection, exact output sets, deterministic round-trip, and malformed/
+  oversized packet rejection. Android Service/read-only FD transport is not
+  implemented.
 - Offline native Debug, unsigned Release, Debug APK, and engine patch packaging
-  passed. The release trust-root preflight logged that runtime trust is
-  intentionally unconfigured. After the authorized ADB restart, the
-  synchronized `0.1.56` APK installed/launched on V2417A; versionCode `57`,
-  versionName `0.1.56`, and `arm64-v8a` were observed, and both saved scene
-  hashes remained unchanged.
+  passed for `0.1.63`. The release trust-root preflight logged that runtime
+  trust is intentionally unconfigured. V2417A reports versionCode `64`,
+  versionName `0.1.63`, and `arm64-v8a`; the app installed and launched. Scene
+  hashes before/after installation are unchanged:
+  `9efb5f6f4e2bc1fb75987b1666ceb9b4f4984e00066e5b679b164dbfc76a526a` and
+  `5b94235c6b2beb48d9be00e2fee68273699595c6b9eb72d216661f772a265c06`.
+  The isolated probe package was later installed, crashed, and uninstalled;
+  its distinct app data did not overlap RuntimeVulkan project data.
+- The versioned CompilerWorker request/completion contract and deterministic
+  bounded `RVWK` metadata codec validate runtime/compiler identity, ABI, TFM,
+  canonical project/staging paths, scoped source/reference hashes and byte
+  bounds, shared record caps, planner fingerprint equivalence, and exact
+  successful artifacts. `encodeRequest` rehashes its inputs and rejects stale
+  content. `CompilerWorkerInputSnapshotStore` copies inputs into an app-private,
+  per-request directory and checks size/hash while copying; it reserves each
+  request directory, atomically publishes the completed `inputs` directory,
+  and writes a `READY` receipt. This separates the worker copy from later
+  project edits but is not immutable against same-UID app code. A worker must
+  still receive read-only file descriptors and re-verify the same snapshot
+  before compile. The codec rejects unsupported version/type/tags/flags,
+  malformed UTF-8, noncanonical paths, oversized fields, declared-length
+  mismatch, truncation, and trailing bytes.
+  It does not carry source bytes or implement Binder. There is no production
+  Android Service/FD transport, embedded Roslyn in RuntimeVulkan, or worker
+  registration. The diagnostic Roslyn fixture compiles under Windows CoreCLR;
+  the latest harness does not load it. On V2417A, CoreCLR initialization and
+  managed entry succeed, then `Microsoft.CodeAnalysis.dll` loading returns
+  `BadImageFormatException (0x8007000b)`. Device and local SDK DLL hashes match,
+  but no Android compile output exists. Per the user, the probe was restored
+  to original SDK `11.0.101`; the .NET 6 cached Roslyn assemblies are not used.
+  SDK 11 Roslyn files are Windows AMD64 PE32+ ReadyToRun, so Android ARM64
+  compatibility remains a blocker. No license approval exists. See
+  `SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`.
 - The deterministic runtime-package producer passed six offline checks for
   pinned arm64/x64 inputs, deterministic archive output, notices/signatures,
   ABI mismatch, and source tampering.
@@ -55,16 +93,10 @@ build outputs, test output, package caches, and signing keys are excluded.
   directory. With CoreLib placed beside the native library, the standalone
   probe reported `CORECLR_INITIALIZE_OK`, managed exit code `0`, and a marker
   file.
-- The separate Android host-probe APK installed and ran on V2417A after the
-  device returned online. Its Activity reported `CORECLR_INITIALIZE_OK`,
-  managed exit code `0`, `MANAGED_MARKER_OK`, and `HOST_PROBE_EXIT=0`. `run-as`
-  verified the native library, automatically staged CoreLib, and marker in the
-  app-private directory. The probe APK and temporary directories were removed
-  afterward; RuntimeVulkan main remained installed and unchanged.
-- APP and engine were synchronized to `0.1.50` / versionCode `51`, with app
-  patch `r50` and engine patch revision `48`. The new main Debug APK and
-  engine patch are recorded above and the current archive contains the new
-  Debug APK.
+- Current build, phone installation, unchanged scene hashes, and the separate
+  Roslyn probe crash are recorded in
+  `docs/device-smoke/stage5-0.1.63-v2417a-20261208.txt` and the screenshot
+  `docs/device-smoke/stage5-0.1.63-v2417a-home-20261208.png`.
 
 Detailed evidence and current gaps are recorded in
 [`ANDROID-PROGRESS.md`](ANDROID-PROGRESS.md),
@@ -81,7 +113,7 @@ CoreCLR device-smoke notes.
 | 2 | Passed | Continue format migration compatibility |
 | 3 | In progress | Physical multi-touch, pointer transitions, close zoom, gizmo/ring hit-drag, safe-area and viewport-width acceptance |
 | 4 | In progress | Physical rotation, real memory-pressure recovery, and real driver-fault coverage |
-| 5 | In progress | Connect v2 host-file extraction/receipts, pin a production APK trust root, define bridge policy, and connect a real compiler/runtime adapter |
+| 5 | In progress | Resolve SDK 11 Windows x64 ReadyToRun Roslyn incompatibility on Android ARM64 without substituting .NET 6; review redistribution/notices and references; connect private snapshots over read-only IPC; keep startup registration disabled |
 | 6-8 | Not started | Continue the staged engine/editor/asset/publishing plan |
 | 9-10 | Not started | Formal programmable rendering and production-scale functionality backlog |
 
@@ -94,10 +126,22 @@ decision ledger and acceptance plan remain in
 ## Resume Point
 
 Use the successful isolated shell and Activity probes as the host baseline.
-The compiler adapter production boundary is now explicit and tested: the
-runtime/compiler pin, Android target ABI, and target framework must match
-before an adapter is admitted, and output remains transactional. Next identify
-the complete Android bridge/runtime file set and connect a real compiler
-process only after the release trust root, host loading, cancellation, resource
-limits, and diagnostics are reviewed. Keep managed execution disabled until
-those independent gates are complete.
+The compiler admission policy and explicit process adapter are implemented
+without startup registration. The process wrapper uses an explicit canonical
+executable and argument vector, cleared/allowlisted environment, bounded
+concurrent output capture, timeout/cancellation, staging-only output, and an
+exact no-symlink artifact set. It can terminate the direct child only; Android
+grandchild supervision remains a blocker before real compiler integration.
+The request/completion metadata contract and deterministic bounded `RVWK` wire
+codec are now tested. A separate private snapshot store copies inputs and
+rehashes them before marking the per-request copy ready; no Binder/read-only FD
+service consumes it yet, and same-UID code can still change the copy.
+The local .NET SDK smoke is Windows-hosted and does not establish an Android
+SDK/MSBuild host. Native diagnostics on V2417A show CoreCLR initialization
+succeeds but `coreclr_execute_assembly` aborts in `libcoreclr.so` before a
+compiler result. Next isolate the first managed entry/JIT failure and inspect
+the native abort cause, then pin the on-device compiler/reference package and
+verify offline operation and cancellation. See
+[`SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`](SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md).
+Do not register it until the release trust root, CoreCLR host, and bridge
+inventory are reviewed. Managed execution remains disabled.

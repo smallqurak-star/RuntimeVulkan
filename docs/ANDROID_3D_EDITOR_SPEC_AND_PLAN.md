@@ -167,7 +167,7 @@
 | FPS/诊断 | 基础真实数据已接入 | Vulkan 帧率、端到端帧耗时、进程 PSS、GPU/API/Surface/对象/帧数；无 GPU 硬件时间戳，日志列表尚未接入 Android logcat 流 |
 | C++ Android/Vulkan | 基础路径已实现并真机验证 | arm64-v8a logical device/graphics-present queue/swapchain、带深度的 Primitive 绘制、后台 stop/resume、TextureView 重建和显示尺寸 resize；API 31 x86_64/SwiftShader 原生 Surface 烟测通过；物理旋转、真实低内存和真实设备/驱动丢失仍待验收 |
 | C# 脚本 | Stage 5 基础契约已实现 | C++20 侧已有代际安全脚本句柄、纯 C/C# ABI 值布局和 stale-handle 测试；实际 .NET/Mono/CoreCLR 运行时、引擎绑定、程序集生命周期、异常诊断仍未接入 |
-| 编译/调试/构建 | 未实现 | 需有编译任务、诊断、断点调试、构建配置和设备部署 |
+| 编译/调试/构建 | 编译契约与外部进程隔离边界已实现；真实编译仍未实现 | 已有固定 runtime/compiler/ABI/TFM 准入、显式 executable+argv、staging-only 输出、准确产物集合、取消/超时/输出限制和回滚；尚无 pinned dotnet 命令协议、真实 SDK 调用、程序集验证、断点调试、构建配置或设备部署 |
 | 代码/资源热重载 | 未实现 | 需有增量编译、依赖追踪、状态迁移、失败回滚和 GPU 资源寿命规则 |
 | Android/Windows 互通 | 未实现端到端 | 有模式选择和场景格式共用方向；项目清单、资源 ID 和 Windows 侧导入尚未统一 |
 | 实机验证 | 部分执行 | V2417A / Android 16 横屏已验证首屏、模式/模板选择、项目配置滚动、新建、编辑器、运行页及 SAF 项目包往返；平板/折叠屏与 API 31 仍待验证 |
@@ -241,6 +241,8 @@ Stage 4 已接入 Android NDK/C++20/JNI、Vulkan device/graphics-present queue/s
 3. 实现项目脚本配置、程序集发现、编译目标、增量输入、取消、编译诊断和构建 ID。
 4. 实现断点、调用栈、局部变量、对象检查和脚本异常映射；暂停与单帧步进连接实际模拟帧。
 5. 验收：坏代码有定位诊断；热重载前后脚本状态按契约迁移；托管/原生对象销毁无悬挂引用。
+
+**阶段 5 当前进度（2026-12-08，APP/engine `0.1.63`）：** 已有固定 runtime/compiler/ABI/TFM 准入策略、未注册的进程隔离 adapter、版本化 CompilerWorker request/completion DTO、确定性 `RVWK` wire codec，以及 private per-request 输入快照存储。快照创建时重新验证请求，把源码/程序集复制到项目目录之外的 app-private 请求目录，复制时核对字节数与 SHA-256；独占请求目录、原子发布 inputs 子目录、READY receipt、取消/失败清理均有测试。它不是抵御同 UID 修改的绝对不可变存储，Android worker 仍未收到只读 FD，也没有绑定 Binder/Service。213 个 JVM 测试通过（3 个 Windows symlink-capability skip）；APP/engine `.1.63` 已在 V2417A 安装并启动，两个场景 hash 前后相同。遵循用户要求，探针继续固定 SDK `11.0.101`，不使用 .NET 6 Roslyn。PE 检查确认 SDK 11 DLL 是 Windows AMD64 PE32+ ReadyToRun，非 Android ARM64 portable IL。V2417A CoreCLR 初始化成功，但加载 `Microsoft.CodeAnalysis.dll` 收到 `BadImageFormatException (0x8007000b)`，本地与设备 DLL hash 相同；Android 尚未产出 C# 编译 DLL。Roslyn/ref-pack 许可未批准，release trust root 未配置；生产编译器注册和托管执行保持关闭。下一步在 .NET 11 版本线上解决 Android-compatible compiler payload 与 reference set，再接入已验证快照的只读 IPC。详见 [`SCRIPT-COMPILER-PRODUCTION-BOUNDARY.md`](SCRIPT-COMPILER-PRODUCTION-BOUNDARY.md)、[`SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md`](SCRIPT-COMPILER-HOST-PLACEMENT-ADR.md)、[`device-smoke/stage5-0.1.63-v2417a-20261208.txt`](device-smoke/stage5-0.1.63-v2417a-20261208.txt) 和 [`WORKSPACE-CHECKPOINT-2026-12-08.md`](WORKSPACE-CHECKPOINT-2026-12-08.md)。
 
 ### 阶段 6：构建、部署和发布
 

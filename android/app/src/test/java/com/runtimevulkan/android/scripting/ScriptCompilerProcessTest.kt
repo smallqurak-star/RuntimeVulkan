@@ -6,6 +6,7 @@ import java.io.InputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -36,12 +37,61 @@ class ScriptCompilerProcessTest {
 
             assertEquals(executable.canonicalFile, spec.executable)
             assertEquals(root.canonicalFile, spec.workingDirectory)
+            assertTrue(spec.environment.isEmpty())
             assertTrue(spec.arguments.contains("--deterministic"))
             val outputIndex = spec.arguments.indexOf("--output-directory")
             assertTrue(outputIndex >= 0)
             assertEquals(transaction.stagingDirectory.canonicalPath, spec.arguments[outputIndex + 1])
             assertTrue(spec.arguments.contains("net11.0-android"))
             assertFalse(spec.arguments.contains(output.canonicalPath))
+        }
+    }
+
+    @Test
+    fun processSpecAllowsOnlyExplicitCompilerEnvironmentKeys() {
+        val executable = temporaryFolder.newFile("compiler")
+        val root = temporaryFolder.newFolder("project")
+        val output = root.resolve("Library/ScriptAssemblies")
+        ScriptOutputTransaction.begin(output).use { transaction ->
+            val valid = ScriptCompilerProcessSpecBuilder.forRequest(
+                executable = executable,
+                request = request(root),
+                transaction = transaction,
+                environment = mapOf("DOTNET_ROOT" to root.path),
+            )
+            assertEquals(root.path, valid.environment["DOTNET_ROOT"])
+
+            try {
+                ScriptCompilerProcessSpecBuilder.forRequest(
+                    executable = executable,
+                    request = request(root),
+                    transaction = transaction,
+                    environment = mapOf("PATH" to "unreviewed"),
+                )
+                fail("Expected non-allowlisted process environment to be rejected")
+            } catch (error: IllegalArgumentException) {
+                assertTrue(error.message!!.contains("non-allowlisted"))
+            }
+        }
+    }
+
+    @Test
+    fun processSpecRejectsAdditionalArgumentsThatOverrideEngineOptions() {
+        val root = temporaryFolder.newFolder("project")
+        val executable = temporaryFolder.newFile("compiler")
+        val output = root.resolve("Library/ScriptAssemblies")
+        ScriptOutputTransaction.begin(output).use { transaction ->
+            try {
+                ScriptCompilerProcessSpecBuilder.forRequest(
+                    executable = executable,
+                    request = request(root),
+                    transaction = transaction,
+                    additionalArguments = listOf("--output-directory", "outside"),
+                )
+                org.junit.Assert.fail("Expected reserved process arguments to be rejected")
+            } catch (error: IllegalArgumentException) {
+                assertTrue(error.message!!.contains("reserved engine options"))
+            }
         }
     }
 
@@ -64,6 +114,31 @@ class ScriptCompilerProcessTest {
         assertEquals(ScriptCompileStatus.SUCCEEDED, result.status)
         assertTrue(result.committed)
         assertEquals("compiled", output.resolve("Game.dll").readText())
+    }
+
+    @Test
+    fun unexpectedProcessOutputIsRejectedAndNotPublished() {
+        val root = temporaryFolder.newFolder("project")
+        val output = root.resolve("Library/ScriptAssemblies").apply { mkdirs() }
+        output.resolve("Game.dll").writeText("old")
+        val adapter = adapter(
+            executable = temporaryFolder.newFile("compiler"),
+            expectedArtifacts = listOf("Game.dll"),
+            processFactory = ScriptCompilerProcessFactory { spec ->
+                staging(spec).apply {
+                    resolve("Game.dll").writeText("new")
+                    resolve("unexpected.tmp").writeText("untracked")
+                }
+                FakeProcess(exitCode = 0)
+            },
+        )
+
+        val result = ScriptCompilerRunner.run(adapter, request(root, output))
+
+        assertEquals(ScriptCompileStatus.FAILED, result.status)
+        assertEquals("SCRIPT_COMPILER_PROCESS_OUTPUT_SET_MISMATCH", result.diagnostics.single().code)
+        assertEquals("old", output.resolve("Game.dll").readText())
+        assertFalse(output.resolve("unexpected.tmp").exists())
     }
 
     @Test
@@ -126,6 +201,48 @@ class ScriptCompilerProcessTest {
     }
 
     @Test
+    fun cancellationObservedAfterProcessExitStillPreventsPublication() {
+        val root = temporaryFolder.newFolder("project")
+        val cancellation = ScriptBuildCancellationSource()
+        val adapter = adapter(
+            executable = temporaryFolder.newFile("compiler"),
+            expectedArtifacts = listOf("Game.dll"),
+            processFactory = ScriptCompilerProcessFactory { spec ->
+                staging(spec).resolve("Game.dll").writeText("compiled")
+                FakeProcess(exitCode = 0, stdout = "done", onStdoutRead = cancellation::cancel)
+            },
+        )
+
+        val result = ScriptCompilerRunner.run(adapter, request(root), cancellation)
+
+        assertEquals(ScriptCompileStatus.CANCELLED, result.status)
+        assertFalse(result.committed)
+        assertFalse(root.resolve("Library/ScriptAssemblies/Game.dll").exists())
+        assertEquals("SCRIPT_COMPILE_CANCELLED", result.diagnostics.single().code)
+    }
+
+    @Test
+    fun preCancelledRequestDoesNotStartAProcess() {
+        val root = temporaryFolder.newFolder("project")
+        val cancellation = ScriptBuildCancellationSource().apply { cancel() }
+        var started = false
+        val adapter = adapter(
+            executable = temporaryFolder.newFile("compiler"),
+            expectedArtifacts = listOf("Game.dll"),
+            processFactory = ScriptCompilerProcessFactory {
+                started = true
+                FakeProcess(exitCode = 0)
+            },
+        )
+
+        val result = ScriptCompilerRunner.run(adapter, request(root), cancellation)
+
+        assertEquals(ScriptCompileStatus.CANCELLED, result.status)
+        assertFalse(started)
+        assertEquals("SCRIPT_COMPILE_CANCELLED", result.diagnostics.single().code)
+    }
+
+    @Test
     fun outputLimitFailsBeforePublishing() {
         val root = temporaryFolder.newFolder("project")
         val adapter = adapter(
@@ -141,6 +258,25 @@ class ScriptCompilerProcessTest {
 
         assertEquals(ScriptCompileStatus.FAILED, result.status)
         assertEquals("SCRIPT_COMPILER_PROCESS_OUTPUT_LIMIT", result.diagnostics.single().code)
+    }
+
+    @Test
+    fun unsafeExpectedArtifactIsRejectedBeforeProcessFactoryRuns() {
+        var started = false
+        try {
+            adapter(
+                executable = temporaryFolder.newFile("compiler"),
+                expectedArtifacts = listOf("../escape.dll"),
+                processFactory = ScriptCompilerProcessFactory {
+                    started = true
+                    FakeProcess(exitCode = 0)
+                },
+            )
+            org.junit.Assert.fail("Expected unsafe expected artifact to be rejected")
+        } catch (error: IllegalArgumentException) {
+            assertTrue(error.message!!.contains("unsafe path"))
+        }
+        assertFalse(started)
     }
 
     private fun adapter(
@@ -179,8 +315,14 @@ class ScriptCompilerProcessTest {
         stdout: String = "",
         stderr: String = "",
         private val pollsBeforeExit: Int = 0,
+        private val onStdoutRead: () -> Unit = {},
     ) : ScriptCompilerProcess {
-        override val stdout: InputStream = ByteArrayInputStream(stdout.toByteArray())
+        override val stdout: InputStream = object : ByteArrayInputStream(stdout.toByteArray()) {
+            override fun read(): Int = super.read().also { if (it >= 0) onStdoutRead() }
+
+            override fun read(buffer: ByteArray, offset: Int, length: Int): Int =
+                super.read(buffer, offset, length).also { if (it > 0) onStdoutRead() }
+        }
         override val stderr: InputStream = ByteArrayInputStream(stderr.toByteArray())
         private var polls = 0
         var destroyed = false
